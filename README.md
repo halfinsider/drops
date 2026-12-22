@@ -1,8 +1,10 @@
-# Half Insider Drops
+# Half Insider Drops / 半个内行资料库
 
-Verified primary source links, copy-ready prompts, and reproducible test notes for **Half Insider (@halfinsider)** videos.
+Bilingual verified primary source links, visual captures, copy-ready prompts, and reproducible test notes for **Half Insider (@halfinsider)** videos.
 
-Live site: https://halfinsider.github.io/drops/
+- English Hub: https://halfinsider.github.io/drops/
+- 中文总目录: https://halfinsider.github.io/drops/zh/
 
-- [OpenAI Voyager & GPT-Ada (1.8GB Demo + 3 Verbatim 3D Prompts)](https://halfinsider.github.io/drops/voyager/)
-- [Argus v0.9.2 (Open-Source Rust Windows Task Manager + 3-Step Lag Checklist)](https://halfinsider.github.io/drops/argus/)
+## Latest Drops
+- OpenAI Voyager & GPT-Ada: [English](https://halfinsider.github.io/drops/voyager/) · [中文](https://halfinsider.github.io/drops/zh/voyager/)
+- Argus v0.9.2 (30-Day History Task Manager): [English](https://halfinsider.github.io/drops/argus/) · [中文](https://halfinsider.github.io/drops/zh/argus/)

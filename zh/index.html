@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>半个内行资料库 — 前沿 AI 一手原文与开源工具实测包</title>
+  <meta name="description" content="半个内行（Half Insider）每期视频配套官方直链、素材截图、完整提示词与开源工具下载清单，支持中英双语一键切换。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/zh/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="半个内行资料库 — 前沿 AI 一手原文与开源工具实测包">
+  <meta property="og:description" content="半个内行（Half Insider）每期视频配套官方直链、素材截图、完整提示词与开源工具下载清单，支持中英双语一键切换。">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/zh/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/voyager-char-studio.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="半个内行资料库 — 前沿 AI 一手原文与开源工具实测包">
+  <meta name="twitter:description" content="半个内行（Half Insider）每期视频配套官方直链、素材截图、完整提示词与开源工具下载清单，支持中英双语一键切换。">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/voyager-char-studio.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "半个内行资料库", "url": "https://halfinsider.github.io/drops/zh/"}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 72px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 28px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+h1 { font-size: clamp(27px, 4.8vw, 42px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16.5px; color: #cbd5e1; margin: 0 0 24px; max-width: 760px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: block; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 16px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; }
+.link-desc { font-size: 14px; color: var(--muted); margin: 0; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); margin-top: 10px; word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 21px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 16px 20px; margin: 20px 0; font-size: 15px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; line-height: 1.55; color: #e2e8f0;
+}
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/zh/">半个内行<span>资料库</span></a>
+      <nav class="nav" aria-label="Primary links">
+        <a href="https://halfinsider.github.io/drops/zh/">全部资料</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><a href="https://halfinsider.github.io/drops/" title="Switch to English">EN</a><span class="active">中文</span></div>
+      </nav>
+    </header>
+    
+<span class="pill">一手验真资料库</span>
+<h1>半个内行 · 视频配套原文、素材与提示词库</h1>
+<p class="lead">每期视频对应的官方一手直链、实机素材截图、可一键复制的完整提示词、开源免费工具下载入口与真实测速数据——零广告、零追踪。</p>
+
+<h2>最新一期资料包</h2>
+<div class="grid">
+  <a class="card link-card" href="https://halfinsider.github.io/drops/zh/voyager/">
+    <img class="card-thumb" src="../assets/img/voyager-char-studio.webp" alt="OpenAI Voyager CRITTERZ 角色工作台官方实录封面">
+    <span class="pill">12-22 · S+ 突发深拆</span>
+    <div class="link-title" style="margin-top:10px;">OpenAI Voyager 与 GPT-Ada</div>
+    <p class="link-desc">1.8GB CRITTERZ 免费电脑试玩下载入口、虚幻引擎 5.9 600 个可破坏物体实机截图，以及三套官方原文一键复制 3D 提示词。</p>
+    <div class="link-url">/drops/zh/voyager/ →</div>
+  </a>
+  <a class="card link-card" href="https://halfinsider.github.io/drops/zh/argus/">
+    <img class="card-thumb" src="../assets/img/argus-main-zh.webp" alt="Argus 免费开源任务管理器中文暗黑界面预览">
+    <span class="pill lime">12-22 · 开源神器实测</span>
+    <div class="link-title" style="margin-top:10px;">Argus v0.9.2（30 天历史回溯）</div>
+    <p class="link-desc">免费开源 Rust 任务管理器，本机 24 小时抓 34 次真实尖峰、739ms 冷启动对比、拖入查文件占用与本地 AI 只读 MCP 指南。</p>
+    <div class="link-url">/drops/zh/argus/ →</div>
+  </a>
+</div>
+
+    <footer>
+      <span>半个内行 Half Insider (@halfinsider) · 一手验真前沿科技与开源实测</span>
+      <span>零追踪脚本 · GitHub Pages 静态托管</span>
+    </footer>
+  </main>
+  
+</body>
+</html>

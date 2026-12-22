@@ -4,16 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenAI Voyager &amp; GPT-Ada — 1.8GB Demo &amp; Official 3D Prompts</title>
-  <meta name="description" content="Direct verified links to OpenAI Voyager, the 1.8GB CRITTERZ Mac &amp; Windows demo, Unreal Engine 5.9 highlights, and all 3 verbatim 3D asset prompts.">
+  <meta name="description" content="Verified links to OpenAI Voyager, the 1.8GB CRITTERZ Mac &amp; Windows demo, Unreal Engine 5.9 captures, and all 3 verbatim 3D asset prompts.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://halfinsider.github.io/drops/voyager/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/voyager/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/voyager/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/voyager/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="OpenAI Voyager &amp; GPT-Ada — 1.8GB Demo &amp; Official 3D Prompts">
-  <meta property="og:description" content="Direct verified links to OpenAI Voyager, the 1.8GB CRITTERZ Mac &amp; Windows demo, Unreal Engine 5.9 highlights, and all 3 verbatim 3D asset prompts.">
+  <meta property="og:description" content="Verified links to OpenAI Voyager, the 1.8GB CRITTERZ Mac &amp; Windows demo, Unreal Engine 5.9 captures, and all 3 verbatim 3D asset prompts.">
   <meta property="og:url" content="https://halfinsider.github.io/drops/voyager/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/voyager-char-studio.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenAI Voyager &amp; GPT-Ada — 1.8GB Demo &amp; Official 3D Prompts">
-  <meta name="twitter:description" content="Direct verified links to OpenAI Voyager, the 1.8GB CRITTERZ Mac &amp; Windows demo, Unreal Engine 5.9 highlights, and all 3 verbatim 3D asset prompts.">
+  <meta name="twitter:description" content="Verified links to OpenAI Voyager, the 1.8GB CRITTERZ Mac &amp; Windows demo, Unreal Engine 5.9 captures, and all 3 verbatim 3D asset prompts.">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/voyager-char-studio.webp">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "OpenAI Voyager & GPT-Ada: 1.8GB Demo & Official 3D Prompts", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Half Insider"}, "url": "https://halfinsider.github.io/drops/voyager/"}</script>
   <style>
 :root {
@@ -34,45 +39,68 @@ html, body {
   padding: 0;
   background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
   color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.65;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 72px; }
 .topbar {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 28px;
 }
-.brand { font-weight: 800; letter-spacing: 0.08em; font-size: 14px; color: #f8fafc; }
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; }
 .brand span { color: var(--lime); margin-left: 8px; }
-.nav { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
+.nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
 .pill {
-  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
   text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
   background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
 }
 .pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
-.pill.rose { background: rgba(255, 92, 108, 0.14); border-color: rgba(255, 92, 108, 0.5); color: #fda4af; }
-h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 14px 0 12px; letter-spacing: -0.02em; }
-.lead { font-size: 17px; color: #cbd5e1; margin: 0 0 28px; max-width: 720px; }
+h1 { font-size: clamp(27px, 4.8vw, 42px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16.5px; color: #cbd5e1; margin: 0 0 24px; max-width: 760px; }
 h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
 }
 .card:hover { border-color: rgba(56, 189, 248, 0.55); }
-.link-card { display: block; color: inherit; }
+.link-card { display: block; color: inherit; overflow: hidden; }
 .link-card:hover { text-decoration: none; transform: translateY(-2px); }
-.link-title { font-weight: 700; font-size: 16px; color: #ffffff; margin-bottom: 6px; }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 16px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; }
 .link-desc { font-size: 14px; color: var(--muted); margin: 0; }
 .link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); margin-top: 10px; word-break: break-all; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin: 16px 0; }
 .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
 .stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.stat-v { font-size: 22px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.stat-v { font-size: 21px; font-weight: 800; color: var(--lime); margin-top: 4px; }
 .caveat {
   background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
   border-radius: 14px; padding: 16px 20px; margin: 20px 0; font-size: 15px; color: #ffe4e6;
@@ -82,7 +110,7 @@ h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px 
   margin: 16px 0; overflow: hidden;
 }
 .prompt-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   background: var(--surface-2); padding: 12px 16px; border-bottom: 1px solid var(--border);
 }
 .prompt-head strong { font-size: 14px; color: #f8fafc; }
@@ -113,22 +141,44 @@ footer {
         <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><span class="active">EN</span><a href="https://halfinsider.github.io/drops/zh/voyager/" title="Chinese version (ZH)">ZH</a></div>
       </nav>
     </header>
     
 <span class="pill">DEC 22, 2026 · S+ DEEP DIVE</span>
 <h1>OpenAI Voyager &amp; GPT-Ada: 1.8GB Demo &amp; Exact 3D Prompts</h1>
-<p class="lead">Primary source links, the public 1.8 GB CRITTERZ research preview download, verified Unreal Engine 5.9 numbers, and all three verbatim 3D asset production prompts published by OpenAI on December 21, 2026.</p>
+<p class="lead">Verified primary source links, the public 1.8 GB CRITTERZ research preview download, Unreal Engine 5.9 fracture highlights, official visual captures, and all three verbatim 3D asset production prompts published by OpenAI on December 21, 2026.</p>
+
+<div class="gallery hero-first">
+  <figure class="shot">
+    <a href="../assets/img/voyager-char-studio.webp" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/voyager-char-studio.webp" alt="CRITTERZ Character Studio built with Codex showing Skye 3D rig and Export GLB controls">
+    </a>
+    <figcaption>Official capture: CRITTERZ Character Studio built in Codex — independent facial controls, wind/wetness tests &amp; one-click Export GLB.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="../assets/img/voyager-ue59-smash.webp" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/voyager-ue59-smash.webp" alt="Unreal Engine 5.9 Chaos Physics wood floor fracture demo generated with GPT-Ada">
+    </a>
+    <figcaption>Unreal Engine 5.9 destructible scene — Chaos Physics nested fragments with aligned inner wood grain across ~600 objects.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="../assets/img/voyager-ue59-island.webp" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/voyager-ue59-island.webp" alt="Unreal Engine 5.9 playable 3D island harbor town built with GPT-Ada">
+    </a>
+    <figcaption>Playable 3D coastal town environment from the official Unreal Engine 5.9 showcase.</figcaption>
+  </figure>
+</div>
 
 <div class="stats">
-  <div class="stat"><div class="stat-k">Prototype Build Time</div><div class="stat-v">2 Games / 2 Weeks</div></div>
-  <div class="stat"><div class="stat-k">Public Research Preview</div><div class="stat-v">~1.8 GB (Mac &amp; Win)</div></div>
-  <div class="stat"><div class="stat-k">UE 5.9 Fracture Asset</div><div class="stat-v">1 Week → 4 Hours</div></div>
-  <div class="stat"><div class="stat-k">Destructible Scale</div><div class="stat-v">~600 Unique Objects</div></div>
+  <div class="stat"><div class="stat-k">Prototype Speed</div><div class="stat-v">2 Games / 2 Weeks</div></div>
+  <div class="stat"><div class="stat-k">Public Research Build</div><div class="stat-v">1.8 GB (Mac &amp; Win)</div></div>
+  <div class="stat"><div class="stat-k">UE 5.9 Fracture Duck</div><div class="stat-v">1 Week → 4 Hours</div></div>
+  <div class="stat"><div class="stat-k">Destructible Scale</div><div class="stat-v">600 Unique Objects</div></div>
 </div>
 
 <div class="caveat">
-  <strong>Clear Caveat:</strong> GPT-Ada itself is currently <strong>invite-only</strong> for OpenAI Voyager enterprise and studio partners. Regular users cannot run the model yet — only the 1.8 GB CRITTERZ playable research preview and the official 3D asset prompts below are public.
+  <strong>Clear Caveat:</strong> GPT-Ada itself is currently <strong>invite-only</strong> for OpenAI Voyager enterprise and studio partners. Regular users cannot run the model yet — only the 1.8 GB CRITTERZ research preview and the official 3D asset prompts below are public.
 </div>
 
 <h2>1. Verified Official Links &amp; 1.8GB Demo</h2>
@@ -208,7 +258,7 @@ Return the GLB and a preview.mp4 of the full effect in action with audio.</pre>
 <h2>3. Verified Technical Facts Recap</h2>
 <ul class="clean">
   <li><strong>CRITTERZ (Unreal Engine):</strong> Built in roughly 2 weeks with Native Foreign from film footage and 2D concept art; Codex built Character Studio for granular facial rigging and GLB export.</li>
-  <li><strong>Original UE 5.9 World:</strong> One wooden duck fracturing into 16 large chunks and 37 smaller fragments with continuous wood grain across inner faces took 4 hours instead of a full artist week, then scaled to ~600 distinct destructible objects using Chaos Physics.</li>
+  <li><strong>Original UE 5.9 World:</strong> One wooden duck fracturing into 16 large chunks and 37 smaller fragments with continuous wood grain across inner faces took 4 hours instead of 1 week, then scaled to 600 distinct destructible objects using Chaos Physics.</li>
   <li><strong>Asset Scaling:</strong> OpenAI also published comparisons scaling GPT-Ada reasoning effort up to a 12-hour Persistent run for cleaner topology, rigs, and VFX polish.</li>
 </ul>
 

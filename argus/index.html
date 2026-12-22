@@ -7,13 +7,18 @@
   <meta name="description" content="Official GitHub downloads for Argus v0.9.2 (Rust, AGPL-3.0), 3-step PC lag troubleshooting checklist, 739ms vs 2970ms benchmarks, and read-only MCP notes.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://halfinsider.github.io/drops/argus/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/argus/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/argus/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/argus/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Argus v0.9.2 — Open-Source 30-Day History Task Manager Guide">
   <meta property="og:description" content="Official GitHub downloads for Argus v0.9.2 (Rust, AGPL-3.0), 3-step PC lag troubleshooting checklist, 739ms vs 2970ms benchmarks, and read-only MCP notes.">
   <meta property="og:url" content="https://halfinsider.github.io/drops/argus/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/argus-main-en.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Argus v0.9.2 — Open-Source 30-Day History Task Manager Guide">
   <meta name="twitter:description" content="Official GitHub downloads for Argus v0.9.2 (Rust, AGPL-3.0), 3-step PC lag troubleshooting checklist, 739ms vs 2970ms benchmarks, and read-only MCP notes.">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/argus-main-en.webp">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Argus v0.9.2: Open-Source Rust Windows Task Manager with 30-Day History", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Half Insider"}, "url": "https://halfinsider.github.io/drops/argus/"}</script>
   <style>
 :root {
@@ -34,45 +39,68 @@ html, body {
   padding: 0;
   background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
   color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.65;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 72px; }
 .topbar {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 28px;
 }
-.brand { font-weight: 800; letter-spacing: 0.08em; font-size: 14px; color: #f8fafc; }
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; }
 .brand span { color: var(--lime); margin-left: 8px; }
-.nav { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
+.nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
 .pill {
-  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
   text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
   background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
 }
 .pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
-.pill.rose { background: rgba(255, 92, 108, 0.14); border-color: rgba(255, 92, 108, 0.5); color: #fda4af; }
-h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 14px 0 12px; letter-spacing: -0.02em; }
-.lead { font-size: 17px; color: #cbd5e1; margin: 0 0 28px; max-width: 720px; }
+h1 { font-size: clamp(27px, 4.8vw, 42px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16.5px; color: #cbd5e1; margin: 0 0 24px; max-width: 760px; }
 h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
 }
 .card:hover { border-color: rgba(56, 189, 248, 0.55); }
-.link-card { display: block; color: inherit; }
+.link-card { display: block; color: inherit; overflow: hidden; }
 .link-card:hover { text-decoration: none; transform: translateY(-2px); }
-.link-title { font-weight: 700; font-size: 16px; color: #ffffff; margin-bottom: 6px; }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 16px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; }
 .link-desc { font-size: 14px; color: var(--muted); margin: 0; }
 .link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); margin-top: 10px; word-break: break-all; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin: 16px 0; }
 .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
 .stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.stat-v { font-size: 22px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.stat-v { font-size: 21px; font-weight: 800; color: var(--lime); margin-top: 4px; }
 .caveat {
   background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
   border-radius: 14px; padding: 16px 20px; margin: 20px 0; font-size: 15px; color: #ffe4e6;
@@ -82,7 +110,7 @@ h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px 
   margin: 16px 0; overflow: hidden;
 }
 .prompt-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   background: var(--surface-2); padding: 12px 16px; border-bottom: 1px solid var(--border);
 }
 .prompt-head strong { font-size: 14px; color: #f8fafc; }
@@ -113,12 +141,34 @@ footer {
         <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><span class="active">EN</span><a href="https://halfinsider.github.io/drops/zh/argus/" title="Chinese version (ZH)">ZH</a></div>
       </nav>
     </header>
     
 <span class="pill lime">DEC 22, 2026 · OPEN-SOURCE LAB</span>
 <h1>Argus v0.9.2: Open-Source Rust Windows Task Manager with 30-Day History</h1>
-<p class="lead">Verified GitHub download links, our 3-step lag-hunting checklist, same-machine benchmark numbers, and local read-only MCP setup notes for Argus (AGPL-3.0, zero telemetry).</p>
+<p class="lead">Verified GitHub downloads, our 24-hour dual-GPU rig audit (34 real spikes), official speed benchmarks, a 3-step lag-hunting checklist, and opt-in local read-only MCP setup for Argus (AGPL-3.0, zero telemetry).</p>
+
+<div class="gallery hero-first">
+  <figure class="shot">
+    <a href="../assets/img/argus-main-en.webp" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/argus-main-en.webp" alt="Argus open-source Rust Windows Task Manager dark interface">
+    </a>
+    <figcaption>Official Argus dark UI (built in Rust + GPUI) showing live CPU, RAM, disk, network, and GPU graphs.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="../assets/img/argus-spikes-en.webp" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/argus-spikes-en.webp" alt="Live 24-hour Windows rig Argus history audit showing 34 resource spikes">
+    </a>
+    <figcaption>Live 24h test on our Windows rig: 34 logged spikes including 93.1% RAM (vmmemWSL 72.7%) and 100% CPU (python 83.5%).</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="../assets/img/argus-bench-en.webp" target="_blank" rel="noopener noreferrer">
+      <img src="../assets/img/argus-bench-en.webp" alt="Argus vs Windows Task Manager cold launch and sorting benchmark card">
+    </a>
+    <figcaption>Same-machine official comparison: 739 ms vs 2,970 ms cold launch, 28–52 ms tab switch &amp; sort, and 30-day history retention.</figcaption>
+  </figure>
+</div>
 
 <div class="stats">
   <div class="stat"><div class="stat-k">History Retention</div><div class="stat-v">30 Days (vs 60s)</div></div>
@@ -147,9 +197,9 @@ footer {
 
 <h2>2. Three-Step Checklist to Find What Froze Your PC</h2>
 <ul class="clean">
-  <li><strong>Step 1 — Enable Tray Recording:</strong> Launch Argus and keep it minimized in the system tray (enable start-with-Windows if you want continuous 30-day local logs).</li>
+  <li><strong>Step 1 — Enable Tray Recording:</strong> Launch Argus and keep it minimized in the system tray (enable start-with-Windows for continuous 30-day local logs).</li>
   <li><strong>Step 2 — Jump to the Lag Window:</strong> Open the <em>History</em> tab, choose 1-day, 3-day, or 7-day range, and click directly on the CPU, RAM, disk, network, or GPU spike.</li>
-  <li><strong>Step 3 — Pin &amp; Fix the Culprit:</strong> Read the busiest processes listed for that exact timestamp. For stuck files, drag the file straight into the Argus window to list holding handles; for port conflicts, search the port under <em>Connections</em>.</li>
+  <li><strong>Step 3 — Pin &amp; Fix the Culprit:</strong> Read the busiest processes listed for that timestamp. For stuck files, drag the file straight into the Argus window to list holding handles; for port conflicts, search the port under <em>Connections</em>.</li>
 </ul>
 
 <h2>3. Optional Read-Only MCP for Local AI Queries</h2>
