@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ep#01: CEOs Hit Brakes &amp; 8-Min 25× Cost Trap | Half Insider Drops</title>
+  <meta name="description" content="13 verified breakthroughs from Nov 30–Dec 2: Anthropic &amp; OpenAI same-day pause/control statements, Meta $299 Muse Charm, Amazon 1.1T Ergo, Netflix GlowNet, Requesty 25× cache audit, BEN3, CellGemma, and nvdriver V100 caveat.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/ep01/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/ep01/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/ep01/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/ep01/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ep#01: CEOs Hit Brakes &amp; 8-Min 25× Cost Trap | Half Insider Drops">
+  <meta property="og:description" content="13 verified breakthroughs from Nov 30–Dec 2: Anthropic &amp; OpenAI same-day pause/control statements, Meta $299 Muse Charm, Amazon 1.1T Ergo, Netflix GlowNet, Requesty 25× cache audit, BEN3, CellGemma, and nvdriver V100 caveat.">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/ep01/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/ep01-01.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ep#01: CEOs Hit Brakes &amp; 8-Min 25× Cost Trap | Half Insider Drops">
+  <meta name="twitter:description" content="13 verified breakthroughs from Nov 30–Dec 2: Anthropic &amp; OpenAI same-day pause/control statements, Meta $299 Muse Charm, Amazon 1.1T Ergo, Netflix GlowNet, Requesty 25× cache audit, BEN3, CellGemma, and nvdriver V100 caveat.">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/ep01-01.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ep#01: CEOs Hit Brakes, 8-Min 25× Cost Trap & BEN3 Open Matting — 13 Verified Drops", "description": "13 verified breakthroughs from Nov 30–Dec 2: Anthropic & OpenAI same-day pause/control statements, Meta $299 Muse Charm, Amazon 1.1T Ergo, Netflix GlowNet, Requesty 25× cache audit, BEN3, CellGemma, and nvdriver V100 caveat.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en", "image": "https://halfinsider.github.io/drops/assets/img/ep01-01.webp", "author": {"@type": "Organization", "name": "Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/">HALF INSIDER<span>DROPS</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/">All Drops</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://x.com/halfinsiderlab" target="_blank" rel="noopener noreferrer">X</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">Douyin</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><span class="active">EN</span><a href="https://halfinsider.github.io/drops/zh/ep01/" title="Chinese version (ZH)">ZH</a></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill">2026-12-03 · #01 · EP #01 · 13 VERIFIED DROPS</span>
+<h1>Ep#01: CEOs Hit Brakes, 8-Min 25× Cost Trap &amp; BEN3 Open Matting — 13 Verified Drops</h1>
+<p class="lead">13 verified breakthroughs from Nov 30–Dec 2: Anthropic &amp; OpenAI same-day pause/control statements, Meta $299 Muse Charm, Amazon 1.1T Ergo, Netflix GlowNet, Requesty 25× cache audit, BEN3, CellGemma, and nvdriver V100 caveat.</p>
+<div class="watch-bar"><span class="wl-lbl">Watch this video:</span><a class="watch-btn" href="https://youtube.com/shorts/Xut26hARBEA" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7714994918820728082" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.bilibili.com/video/BV1yqkrz7EDZ/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7714986045644852514" target="_blank" rel="noopener noreferrer">Douyin ↗</a></div>
+<h2>All 13 Verified Primary-Source Drops</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-01.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-01.webp" alt="Anthropic &amp; OpenAI CEOs Hit the Brakes on the Same Day: 6-Week Training Pause + Control Pledge" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#01</span>
+                  <span class="drop-tag">Frontier Pause · Same Day</span>
+                  <span class="drop-date">2026-11-30</span>
+                </div>
+                <h3 class="drop-title">Anthropic &amp; OpenAI CEOs Hit the Brakes on the Same Day: 6-Week Training Pause + Control Pledge</h3>
+                <p class="drop-summary">On Nov 30, Anthropic CEO Dario Amodei announced a 6-week delay to next-gen frontier training until January for a safety cooling period, the same day OpenAI&#x27;s CEO &amp; President published &#x27;People must remain in control of the future&#x27;.</p>
+                <p class="drop-metric">Key numbers: Anthropic: 6-week frontier training delay | OpenAI: same-day control &amp; capability-cap manifesto</p>
+                <p class="drop-caveat">Caveat: Both statements are voluntary lab commitments rather than binding laws.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener noreferrer">Dario Amodei: We Must Pace the Frontier (Pt. 2) ↗</a><a class="src-pill" href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener noreferrer">OpenAI: People Must Remain in Control ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-02.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-02.webp" alt="Meta Launches $299 Clip-On AI Wearable &#x27;Muse Charm&#x27;" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#02</span>
+                  <span class="drop-tag">Hardware · $299 AI Pin</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">Meta Launches $299 Clip-On AI Wearable &#x27;Muse Charm&#x27;</h3>
+                <p class="drop-summary">Meta officially launched Muse Charm, a $299 clip-on collar AI wearable letting users converse with Meta&#x27;s assistant hands-free without wearing smart glasses.</p>
+                <p class="drop-metric">Key numbers: Price: $299 | Form factor: clip-on collar wearable</p>
+                <p class="drop-caveat">Caveat: Check regional shipping availability and battery/privacy specs on Meta&#x27;s help center.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.meta.com/help/muse-charm/3600515920108260" target="_blank" rel="noopener noreferrer">Meta Official Help Center: Muse Charm ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-03.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-03.webp" alt="Amazon Drops Its First Open-Weights Giant: 1.1T-Parameter &#x27;Ergo&#x27; (55B Active, 1M Context)" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#03</span>
+                  <span class="drop-tag">Open Weights · 1.1T MoE</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">Amazon Drops Its First Open-Weights Giant: 1.1T-Parameter &#x27;Ergo&#x27; (55B Active, 1M Context)</h3>
+                <p class="drop-summary">Amazon released Ergo, its first open-weights frontier MoE model featuring 1.1T total parameters, 55B active per token, and a 1M context window designed for enterprise self-hosting.</p>
+                <p class="drop-metric">Key numbers: 1.1T total / 55B active MoE | 1M context | Enterprise self-hosting</p>
+                <p class="drop-caveat">Caveat: 1.1T total parameters require multi-GPU server clusters even with 55B active.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer">Amazon Official Ergo Page ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-04.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-04.webp" alt="AWS Expands OpenAI Partnership &amp; Brings Claude On-Premises for the First Time Ever" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#04</span>
+                  <span class="drop-tag">Cloud · On-Prem Claude</span>
+                  <span class="drop-date">2026-12-01~02</span>
+                </div>
+                <h3 class="drop-title">AWS Expands OpenAI Partnership &amp; Brings Claude On-Premises for the First Time Ever</h3>
+                <p class="drop-summary">At AWS re:Invent 2026, OpenAI expanded its AWS infrastructure collaboration while AWS announced Anthropic&#x27;s Claude will run directly inside customers&#x27; private on-premises data centers for the first time.</p>
+                <p class="drop-metric">Key numbers: First-ever on-premises Claude deployment via AWS + expanded OpenAI re:Invent deal</p>
+                <p class="drop-caveat">Caveat: On-premises Claude targets large regulated enterprises using dedicated AWS hardware.</p>
+                <div class="drop-links"><a class="src-pill" href="https://openai.com/index/openai-aws-reinvent-2026" target="_blank" rel="noopener noreferrer">OpenAI x AWS re:Invent 2026 ↗</a><a class="src-pill" href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/" target="_blank" rel="noopener noreferrer">TechCrunch: Claude On-Premises ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-05.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-05.webp" alt="Netflix Reveals GlowNet: Restores 8-Bit Compressed Footage to 16-Bit Scene-Referred 4K HDR" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#05</span>
+                  <span class="drop-tag">Video Tech · 4K HDR</span>
+                  <span class="drop-date">2026-11-30</span>
+                </div>
+                <h3 class="drop-title">Netflix Reveals GlowNet: Restores 8-Bit Compressed Footage to 16-Bit Scene-Referred 4K HDR</h3>
+                <p class="drop-summary">Netflix TechBlog detailed GlowNet, splitting restoration into separate structure, scene, and color engines to convert compressed 8-bit SDR into production-grade 16-bit ACES HDR at 4K — ranking #1 with pro colorists.</p>
+                <p class="drop-metric">Key numbers: 8-bit SDR -&gt; 16-bit scene-referred ACES 4K HDR | #1 in pro colorist blind test</p>
+                <p class="drop-caveat">Caveat: Internal Netflix production pipeline — not released as open-source weights.</p>
+                <div class="drop-links"><a class="src-pill" href="https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da" target="_blank" rel="noopener noreferrer">Netflix TechBlog: GlowNet ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-06.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-06.webp" alt="30-Day Real Bill Audit: An 8-Minute Phone Break Makes Your Next AI Prompt 25x More Expensive" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#06</span>
+                  <span class="drop-tag">Bill Shock · 25x Cost</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">30-Day Real Bill Audit: An 8-Minute Phone Break Makes Your Next AI Prompt 25x More Expensive</h3>
+                <p class="drop-summary">Requesty&#x27;s 30-day API cost audit showed how Claude&#x27;s 5-minute prompt-cache TTL turns an 8-minute pause into a 25x per-turn price spike ($0.04 -&gt; $1.05) compared to finishing a task inside the 5-minute window.</p>
+                <p class="drop-metric">Key numbers: Per-prompt cost: $0.04 (cached) -&gt; $1.05 (expired after 8-min break, 25x)</p>
+                <p class="drop-caveat">Caveat: Applies to pay-per-token API users on 5-minute TTL tiers; flat-rate chat subscriptions aren&#x27;t billed per miss.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener noreferrer">Requesty Blog: 5-Min Prompt Cache Audit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-07.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-07.webp" alt="Open-Source RoboHome Turns Any Home Floor Plan into a Furnished 3D Robot Training Gym" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#07</span>
+                  <span class="drop-tag">Open Robotics · 3D Sim</span>
+                  <span class="drop-date">2026-11-30</span>
+                </div>
+                <h3 class="drop-title">Open-Source RoboHome Turns Any Home Floor Plan into a Furnished 3D Robot Training Gym</h3>
+                <p class="drop-summary">Roboparty open-sourced RoboHome, converting ordinary 2D home floor plans into physics-ready furnished 3D scenes for training household robots.</p>
+                <p class="drop-metric">Key numbers: 2D floor plan -&gt; physics-ready 3D home environment | Open source on GitHub</p>
+                <p class="drop-caveat">Caveat: Generated scenes require simulation frameworks (e.g. Isaac/MuJoCo) for actual policy training.</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/Roboparty/RoboHome" target="_blank" rel="noopener noreferrer">GitHub: Roboparty/RoboHome ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-08.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-08.webp" alt="MIT Open-Source BEN3 Drops Hair-Level Image &amp; Video Matting with Live Web Demo" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#08</span>
+                  <span class="drop-tag">Open Matting · MIT</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">MIT Open-Source BEN3 Drops Hair-Level Image &amp; Video Matting with Live Web Demo</h3>
+                <p class="drop-summary">PramaLLC open-sourced BEN3 (MIT + Meta DINOv3 backbone), delivering crisp hair-level background removal for both photos and video with a live browser demo.</p>
+                <p class="drop-metric">Key numbers: MIT License | Photo + video hair-level matting | Live browser demo</p>
+                <p class="drop-caveat">Caveat: Check DINOv3 upstream backbone license notes alongside BEN3&#x27;s MIT wrapper before commercial resale.</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/PramaLLC/BEN3" target="_blank" rel="noopener noreferrer">GitHub: PramaLLC/BEN3 ↗</a><a class="src-pill" href="https://huggingface.co/PramaLLC/BEN3" target="_blank" rel="noopener noreferrer">Hugging Face: PramaLLC/BEN3 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-09.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-09.webp" alt="Google DeepMind Open-Sources CellGemma: 564M Cell States Predicting Drug Responses" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#09</span>
+                  <span class="drop-tag">Open Bio · Apache-2.0</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">Google DeepMind Open-Sources CellGemma: 564M Cell States Predicting Drug Responses</h3>
+                <p class="drop-summary">Google DeepMind released Apache-2.0 CellGemma, trained across 564 million cellular states to predict how cells respond to candidate oncology and therapeutic compounds.</p>
+                <p class="drop-metric">Key numbers: 564M cell states | Apache 2.0 open license | Drug-response prediction</p>
+                <p class="drop-caveat">Caveat: Computational biology research model — predictions require laboratory validation.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener noreferrer">Google DeepMind CellGemma Blog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-10.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-10.webp" alt="ComfyUI v0.47.0 Ships Native Kling 4.0 4K HDR &amp; MiniMax H3 Model Merge Support" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#10</span>
+                  <span class="drop-tag">Local Video · ComfyUI</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">ComfyUI v0.47.0 Ships Native Kling 4.0 4K HDR &amp; MiniMax H3 Model Merge Support</h3>
+                <p class="drop-summary">ComfyUI v0.47.0 landed with native 4K HDR video workflow support including Kling 4.0 integration and ModelMergeMiniMaxH3 nodes for local creators.</p>
+                <p class="drop-metric">Key numbers: v0.47.0 | Native 4K HDR video + ModelMergeMiniMaxH3 nodes</p>
+                <p class="drop-caveat">Caveat: Back up custom nodes before upgrading major ComfyUI core releases.</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0" target="_blank" rel="noopener noreferrer">GitHub: ComfyUI v0.47.0 Release ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-11.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-11.webp" alt="Hugging Face Fall 2026 Report: 3M+ Models Hosted &amp; Chinese Open Labs Top Global Charts" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#11</span>
+                  <span class="drop-tag">Ecosystem · 3M Models</span>
+                  <span class="drop-date">2026-11-30</span>
+                </div>
+                <h3 class="drop-title">Hugging Face Fall 2026 Report: 3M+ Models Hosted &amp; Chinese Open Labs Top Global Charts</h3>
+                <p class="drop-summary">Hugging Face&#x27;s Fall 2026 State of Open Source report recorded over 3 million hosted models, with Chinese open-weight labs dominating global likes and downloads.</p>
+                <p class="drop-metric">Key numbers: 3,000,000+ hosted models | Chinese open labs lead global popularity rankings</p>
+                <p class="drop-caveat">Caveat: Rankings reflect Hugging Face community likes/downloads rather than enterprise closed-API share.</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener noreferrer">Hugging Face: State of OS Fall 2026 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-12.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-12.webp" alt="Take-Two Overnight DMCA Takedown Wipes Nearly 7,800 GTA VI PC-Port Repos on GitHub" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#12</span>
+                  <span class="drop-tag">Copyright · DMCA Wave</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">Take-Two Overnight DMCA Takedown Wipes Nearly 7,800 GTA VI PC-Port Repos on GitHub</h3>
+                <p class="drop-summary">Take-Two executed a sweeping DMCA takedown removing nearly 7,800 GTA VI reverse-engineering and PC-port repositories from GitHub overnight (HN 271 pts).</p>
+                <p class="drop-metric">Key numbers: ~7,800 GitHub repos taken down overnight | HN 271 pts</p>
+                <p class="drop-caveat">Caveat: Most removed repos were forks and mirrors of a handful of base reverse-engineering projects.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.ithome.com/1/035/396.htm" target="_blank" rel="noopener noreferrer">ITHome Report on Take-Two DMCA ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep01-13.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep01-13.webp" alt="Open-Source Rust NVIDIA Linux Kernel Driver &#x27;nvdriver&#x27; Hits 5,148 Stars — V100 Only So Far" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#13</span>
+                  <span class="drop-tag">Caveat · Early Driver</span>
+                  <span class="drop-date">2026-11-27 / 12-01</span>
+                </div>
+                <h3 class="drop-title">Open-Source Rust NVIDIA Linux Kernel Driver &#x27;nvdriver&#x27; Hits 5,148 Stars — V100 Only So Far</h3>
+                <p class="drop-summary">Clean-room Rust NVIDIA Linux kernel driver QuixiAI/nvdriver soared past 5,148 stars and topped Hacker News, but direct README inspection confirms hardware validation is limited to Tesla V100 — hold off on daily rigs.</p>
+                <p class="drop-metric">Key numbers: 5,148 stars in 5 days | Hardware verified: Tesla V100 only</p>
+                <p class="drop-caveat">Caveat: Early experimental kernel driver — do not replace production NVIDIA drivers on daily workstations.</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/QuixiAI/nvdriver" target="_blank" rel="noopener noreferrer">GitHub: QuixiAI/nvdriver ↗</a></div>
+              </div>
+            </article>
+            </div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/ep02/"><span class="p-dir">← Newer Drop</span><span class="p-ttl">2026-12-04 · Ep#02: NSA Quantum Alert &amp; Qwen4 Local</span></a></nav>
+
+    <footer>
+      <span>Half Insider (@halfinsider) · Verified Primary Links &amp; Reproducible Benchmarks</span>
+      <span>Zero trackers · Static GitHub Pages</span>
+    </footer>
+  </main>
+  
+</body>
+</html>

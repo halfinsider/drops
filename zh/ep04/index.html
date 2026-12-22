@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ep#04：Skydive 接管 Mac、370 亿解禁、86 亿 CPU 单｜半个内行资料库</title>
+  <meta name="description" content="覆盖 12.13–12.16 正片 9 条头条（Skydive / Flow Agent / Cloudflare 86 亿 CPU / Lyria 4 / DeepSeek V4.1-Flash）＋ 11 条开源加餐，全 20 条图文原链。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/zh/ep04/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/ep04/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/ep04/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/ep04/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ep#04：Skydive 接管 Mac、370 亿解禁、86 亿 CPU 单｜半个内行资料库">
+  <meta property="og:description" content="覆盖 12.13–12.16 正片 9 条头条（Skydive / Flow Agent / Cloudflare 86 亿 CPU / Lyria 4 / DeepSeek V4.1-Flash）＋ 11 条开源加餐，全 20 条图文原链。">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/zh/ep04/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/ep04-01.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ep#04：Skydive 接管 Mac、370 亿解禁、86 亿 CPU 单｜半个内行资料库">
+  <meta name="twitter:description" content="覆盖 12.13–12.16 正片 9 条头条（Skydive / Flow Agent / Cloudflare 86 亿 CPU / Lyria 4 / DeepSeek V4.1-Flash）＋ 11 条开源加餐，全 20 条图文原链。">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/ep04-01.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ep#04｜OpenAI Skydive 接管 Mac ＋ 370 亿解禁反涨 ＋ 86 亿 CPU 巨单（20 条图文资料）", "description": "覆盖 12.13–12.16 正片 9 条头条（Skydive / Flow Agent / Cloudflare 86 亿 CPU / Lyria 4 / DeepSeek V4.1-Flash）＋ 11 条开源加餐，全 20 条图文原链。", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "zh-Hans", "image": "https://halfinsider.github.io/drops/assets/img/ep04-01.webp", "author": {"@type": "Organization", "name": "半个内行 Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/zh/">半个内行<span>资料库</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/zh/">全部资料</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">B站</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">抖音</a>
+        <a href="https://www.zhihu.com/people/halfinsider" target="_blank" rel="noopener noreferrer">知乎</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><a href="https://halfinsider.github.io/drops/ep04/" title="Switch to English">EN</a><span class="active">中文</span></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill">2026-12-17 · #06 · Ep#04 · 20 条图文资料</span>
+<h1>Ep#04｜OpenAI Skydive 接管 Mac ＋ 370 亿解禁反涨 ＋ 86 亿 CPU 巨单（20 条图文资料）</h1>
+<p class="lead">覆盖 12.13–12.16 正片 9 条头条（Skydive / Flow Agent / Cloudflare 86 亿 CPU / Lyria 4 / DeepSeek V4.1-Flash）＋ 11 条开源加餐，全 20 条图文原链。</p>
+<div class="watch-bar"><span class="wl-lbl">观看本期原片：</span><a class="watch-btn" href="https://youtube.com/shorts/1s03ZoqD1WE" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7719946806003633415" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7719945859605040435" target="_blank" rel="noopener noreferrer">抖音 ↗</a></div>
+<h2>一、本期视频正片精讲（9 条核弹头条）</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-01.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-01.webp" alt="OpenAI Skydive 登陆 ChatGPT Mac：点击快 17–26 倍，11 分钟任务砍到 2 分钟" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#01</span>
+                  <span class="drop-tag">桌面代理 · 正式上线</span>
+                  <span class="drop-date">2026-12-14</span>
+                </div>
+                <h3 class="drop-title">OpenAI Skydive 登陆 ChatGPT Mac：点击快 17–26 倍，11 分钟任务砍到 2 分钟</h3>
+                <p class="drop-summary">OpenAI 于 12 月 14 日正式将实时桌面代理 Skydive 集成进 ChatGPT macOS 桌面应用。区别于旧版每做一步截一张静态图的慢吞吞模式，Skydive 持续观看用户桌面实时视频流，支持全程语音交互，用户随时可以开口打断、指正或亲自接管。</p>
+                <p class="drop-metric">一手硬数据：观察到首次点击响应提速：Default 模式快 17×、Fastest 模式快 26×｜OSWorld 2.1 单项复杂任务耗时：由旧版约 11 分钟压至约 2 分钟（官方称准确率相近）｜开放范围：指定地区 Pro 与全球 Business Premium 的 macOS 客户端</p>
+                <p class="drop-caveat">核验边界：Windows 版暂未开放；官方暂未公开底层实现源码；速度数据来自 OpenAI 官方 OSWorld 2.1 评测口径。</p>
+                <div class="drop-links"><a class="src-pill" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI 官方发布页（Meet Skydive） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-02.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-02.webp" alt="Google Labs 发布全新 Flow Agent：同对话直出 60 秒多镜视频，支持只换第 3 镜" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#02</span>
+                  <span class="drop-tag">AI 导演 · 单镜精修</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">Google Labs 发布全新 Flow Agent：同对话直出 60 秒多镜视频，支持只换第 3 镜</h3>
+                <p class="drop-summary">Google Labs 12 月 15 日发布重新设计的 Flow Agent 桌面网页预览版。创作者可在同一个对话框里完成脚本规划、多镜头视频生成、背景配乐与精细修改，最长直接生成 60 秒多镜头成片，并支持明确指令如「只换第 3 镜」「改标题」或「调整口播落点」。</p>
+                <p class="drop-metric">一手硬数据：单次多镜头成片上限：60 秒｜核心突破：局部单镜替换、改标题与调口播落点而不重做整片｜资格门槛：符合条件的 Google AI Ultra 桌面网页订阅用户预览</p>
+                <p class="drop-caveat">核验边界：属闭源云端预览产品，实际单次 Flow 点数消耗、未改镜头保留稳定性与商用条款仍待实测验证。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/" target="_blank" rel="noopener noreferrer">Google Labs 官方发布原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-03.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-03.webp" alt="Cloudflare 签下 7 年超 86 亿美元 AI 巨单：79 亿全买通用 CPU，押注千倍 Agent 并发" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#03</span>
+                  <span class="drop-tag">算力巨震 · 86 亿美元</span>
+                  <span class="drop-date">2026-12-14</span>
+                </div>
+                <h3 class="drop-title">Cloudflare 签下 7 年超 86 亿美元 AI 巨单：79 亿全买通用 CPU，押注千倍 Agent 并发</h3>
+                <p class="drop-summary">Cloudflare（NYSE: NET）12 月 14 日发布官方新闻稿及 SEC 8-K 文件，披露与一家未具名的美国头部 AI 公司签下为期 7 年、总值超 86 亿美元的战略协议。反常识之处在于，协议中高达 79 亿美元专门采购通用 CPU 算力基础设施而非 GPU，另有超 7.5 亿美元用于云与安全服务。</p>
+                <p class="drop-metric">一手硬数据：合同总额：&gt;$8.6B（7 年，年均超 $1.2B）｜CPU 算力占比：$7.9B（91.9%）＋云服务 &gt;$750M｜部署节奏：2027 Q2 交付约 45%、2027 年底全量就位｜新增资本开支：约 $2.3B（全由现有现金储备覆盖）</p>
+                <p class="drop-caveat">核验边界：客户名称保密未公开；实际收入确认随 2027 年分阶段部署进度释放，本文仅为行业动态整理不构成投资建议。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/" target="_blank" rel="noopener noreferrer">Cloudflare 官方新闻稿（2026-12-14） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-04.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-04.webp" alt="Sam Altman 亲赴华盛顿：提议设立美国联邦 AI 监管局与配套国际组织" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#04</span>
+                  <span class="drop-tag">政策交锋 · 华盛顿游说</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">Sam Altman 亲赴华盛顿：提议设立美国联邦 AI 监管局与配套国际组织</h3>
+                <p class="drop-summary">在 G20 峰会场边与多国政要交流后，OpenAI CEO Sam Altman 与总裁 Greg Brockman 于 12 月 15 日赴华盛顿会见国会议员与白宫官员，正式提出由美国政府新建专门的「联邦 AI 监管机构」及配套国际标准组织，避免前沿模型失控与各州法规碎片化。</p>
+                <p class="drop-metric">一手硬数据：监管对象：最顶尖前沿大模型（Frontier AI）｜核心权责：设立能力阈值红线、强制安全检查点、实地或独立专家审查权、未排险不得继续扩训｜同步诉求：替代碎片化州法，建立联邦统一安全底座</p>
+                <p class="drop-caveat">核验边界：目前仅属 OpenAI 单方面政策倡议，尚未进入国会正式立法程序，白宫与两党内部对监管力度分歧依然明显。</p>
+                <div class="drop-links"><a class="src-pill" href="https://fedscoop.com/openai-proposes-federal-ai-regulatory-agency-with-international-companion/" target="_blank" rel="noopener noreferrer">FedScoop 华盛顿一线报道（2026-12-15） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-05.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-05.webp" alt="Anthropic 上市后 3.03 亿股解禁反涨 4.88% 创历史新高：纳斯达克 100 买盘护航" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#05</span>
+                  <span class="drop-tag">资本大反转 · 370 亿解禁</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">Anthropic 上市后 3.03 亿股解禁反涨 4.88% 创历史新高：纳斯达克 100 买盘护航</h3>
+                <p class="drop-summary">12 月 15 日，11 月刚完成 813 亿美元巨无霸 IPO 的 Anthropic（NASDAQ: ANT）迎来上市后首个大规模解禁日，最多 3.03 亿股（约 1.74 亿 A 类股＋1.29 亿 N 类股，按前价约 370 亿美元）解除禁售。市场原本严阵以待砸盘风险，结果股价逆势收涨 4.88% 至 $129.22 创历史收盘新高。</p>
+                <p class="drop-metric">一手硬数据：解禁规模：至多 3.03 亿股（~$35B–$37B）｜12-15 收盘价：$129.22（+4.88%，盘中冲高 $131.84）｜关键催化剂：12 月 21 日极速纳入纳斯达克 100 指数，摩根大通估算被动基金被迫净买入约 $12.7B</p>
+                <p class="drop-caveat">核验边界：仅作公开市场事件记录，绝不构成任何证券买卖或投资建议。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.disruptionbanking.com/2026/12/16/how-did-anthropic-shares-hit-record-close-after-first-major-lock-up-release/" target="_blank" rel="noopener noreferrer">Disruption Banking 资本市场拆解（2026-12-16） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-06.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-06.webp" alt="Google DeepMind 发布音乐大模型 Lyria 4：哼唱旋律直扩 5 分钟，支持单轨改曲" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#06</span>
+                  <span class="drop-tag">AI 音乐 · 分轨共创</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">Google DeepMind 发布音乐大模型 Lyria 4：哼唱旋律直扩 5 分钟，支持单轨改曲</h3>
+                <p class="drop-summary">Google DeepMind 12 月 15 日推出新一代音乐生成与共创模型 Lyria 4，同步登陆 Flow Music 生态。创作者可以上传自己随手哼唱或弹奏的一段原生音频作为灵感起稿，模型先生成带精确时间戳的歌曲结构大纲，再直接产出完整歌曲，并支持按段落重写副歌或单独替换某一件乐器。</p>
+                <p class="drop-metric">一手硬数据：歌曲长度范围：45 秒至 5 分钟｜核心新功能：原生音频参考起稿、带时间戳 Song Plan、按段重写、单乐器分轨替换｜生态联动：接入 Google Flow Music</p>
+                <p class="drop-caveat">核验边界：闭源模型；官方明确提示在极密集混音中做极短局部修改、复杂拍号以及部分小语种咬字表现仍有局限。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" target="_blank" rel="noopener noreferrer">Google DeepMind 官方发布页（Lyria 4） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-07.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-07.webp" alt="Google 消费版 Gemini Agent 全面落地：同对话框前台聊天＋后台管日历写邮件" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#07</span>
+                  <span class="drop-tag">个人助手 · 前后台一体</span>
+                  <span class="drop-date">2026-12-14</span>
+                </div>
+                <h3 class="drop-title">Google 消费版 Gemini Agent 全面落地：同对话框前台聊天＋后台管日历写邮件</h3>
+                <p class="drop-summary">Google 12 月 14 日宣布向普通消费级用户推出全新主动式 Gemini Agent 标签页。用户无需切换应用，在同一个持续对话线程里前台聊天提问，Gemini 后台自动跨 Gmail、Google Calendar 等应用查收邮件、起草回复、建日程并推进后台差事；同步把 Gemini Live 升级扩展至全球 70 多种语言。</p>
+                <p class="drop-metric">一手硬数据：消费版 Agent 首批地区：美国、加拿大、澳大利亚、韩国｜Gemini Live 覆盖范围：全球 70+ 语种｜社区热度：Hacker News 收获约 482 分与 236 条深度讨论</p>
+                <p class="drop-caveat">核验边界：消费版 Agent 与 Gemini Live 的地域开放范围不同；跨账号隐私权限控制与误操作撤回机制需持续观察实测表现。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener noreferrer">Google 官方博客（Proactive Gemini Agent） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-08.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-08.webp" alt="DeepSeek 开源 V4.1-Flash-1214：100 万上下文＋原生并行工具调用＋OSWorld 83.3" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#08</span>
+                  <span class="drop-tag">开源核弹 · MIT 协议</span>
+                  <span class="drop-date">2026-12-14</span>
+                </div>
+                <h3 class="drop-title">DeepSeek 开源 V4.1-Flash-1214：100 万上下文＋原生并行工具调用＋OSWorld 83.3</h3>
+                <p class="drop-summary">DeepSeek 于 12 月 14 日在 Hugging Face 正式开源 DeepSeek-V4.1-Flash-1214（MIT 许可），系统性补齐前代 1017 版本的长程代理短板。在输出长度基本不变的前提下，新版原生支持并行工具调用（单轮同时发多路工具请求，大幅缩短端到端等待时间），并针对电脑操控与自研底层基建（含昇腾 950DT 算子）大幅强化。</p>
+                <p class="drop-metric">一手硬数据：协议：MIT｜上下文：1M tokens｜Terminal-Bench 4.1：39.2 → 61.1（追平 GPT 6.2 Sol 61.5）｜Terminal-Bench Science：11.3 → 46.5（反超 Kimi K3.1 Pro 38.1）｜OSWorld 2.1（离线 82 题）：83.3（直逼 Opus 5.5 的 87.2）｜SWE-sweep：13.1（反超 Opus 5.5 的 10.1）</p>
+                <p class="drop-caveat">核验边界：官方 README 诚实注明其整体综合实力仍落后于最顶尖闭源旗舰；OSWorld 2.1 为防联网作弊的官方离线 82 题子集口径。</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener noreferrer">Hugging Face 官方开源仓与基准说明 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-09.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-09.webp" alt="Ash 模型跑在 8GB Jetson 上：仿真训练零样本迁移真机驱动百元级 SO-101 机械臂" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#09</span>
+                  <span class="drop-tag">具身智能 · 桌面机械臂</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">Ash 模型跑在 8GB Jetson 上：仿真训练零样本迁移真机驱动百元级 SO-101 机械臂</h3>
+                <p class="drop-summary">Multiverse Computing 团队 12 月 15 日在 Hugging Face 博客发布实机双机位演示：把基于 π0.5 底座微调的 Ash 模型直接部署在一块仅 8GB 显存的 NVIDIA Jetson Orin Nano Super 边缘开发板上，搭配几百美元级别的开源桌面机械臂 SO-101 与两路普通摄像头，凭一条文本指令完成「捡起蓝笔放进杯子」和「递零食」两项真机任务。</p>
+                <p class="drop-metric">一手硬数据：部署板卡：8GB Jetson Orin Nano Super｜硬件底座：开源 SO-ARM100 / SO-101（8,525★）｜同团队在 RTX 5080 上的压缩对照：推理延迟 131→78 ms、显存 7.6→3.3 GB</p>
+                <p class="drop-caveat">核验边界：【透明边界】131→78 ms 与 7.6→3.3 GB 系作者在 5080 上的对照数；截至发布日作者尚未公开这两项任务的真机批量成功率，也未放出 SO-101 任务微调权重。</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm" target="_blank" rel="noopener noreferrer">Hugging Face 官方技术博客与双机位实拍 ↗</a></div>
+              </div>
+            </article>
+            </div><h2>二、视频时长有限未讲完的加餐猛料（11 条）</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-10.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-10.webp" alt="GitHub × 微软研究摊开真实账单：含失败重试每通过 1 题，Copilot Fusion 比 Opus 省 61%" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#10</span>
+                  <span class="drop-tag">编码成本 · 官方实测</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">GitHub × 微软研究摊开真实账单：含失败重试每通过 1 题，Copilot Fusion 比 Opus 省 61%</h3>
+                <p class="drop-summary">GitHub 与微软 AI for Good Lab 联合发布 Terminal-Bench 4.1 成本与能耗分析（66 题 × 5 次 = 330 次实跑，平均费用已计入失败尝试）。按每成功通过一次测试折算，Copilot Fusion Max 靠多模型级联路由（37,447 次请求中约 2/3 输出由低价模型完成）实现更高通过率与更低账单。</p>
+                <p class="drop-metric">一手硬数据：每通过一次有效成本（含失败）：Kimi K3.1 Pro $5.51（59.7% 通过）｜Copilot Fusion Max $8.45（71.2% 通过，较 Opus 省 61.1%）｜Opus 5.5 Max $21.75（65.8% 通过）｜总 Token 对比：Fusion 10.67M vs Opus 24.35M（少 56%）</p>
+                <p class="drop-caveat">核验边界：榜单快照为 2026-11-19；文中电能 Wh 为 B300 代理模型估算而非机房电表遥测；Fusion 私有逐模型路由日志未公开。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/" target="_blank" rel="noopener noreferrer">GitHub 官方博客研究原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-11.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-11.webp" alt="Google 发布 Gemini Decision 2：一次读完整段视频，120–170ms 返回多个结构化判断" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#11</span>
+                  <span class="drop-tag">极速多模态 · 视频判定</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">Google 发布 Gemini Decision 2：一次读完整段视频，120–170ms 返回多个结构化判断</h3>
+                <p class="drop-summary">Google 12 月 15 日推出专攻高吞吐结构化判定的前沿模型 Gemini Decision 2，并同步合入公开 Python SDK（`CreateDecisionRequest` / `/decisions` 接口）。提交一段视频或图文输入，一次调用即可并行返回是/否、分类标签与多档评分。</p>
+                <p class="drop-metric">一手硬数据：基准得分：79 分｜官方 API 实测延迟：120–170 ms｜支持单次调用输出多个并行结构化判定结果</p>
+                <p class="drop-caveat">核验边界：闭源 API 模型，120–170 ms 为官方指定 API 测试条件下的延迟表现。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">Google 官方发布页（Gemini Decision 2） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-12.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-12.webp" alt="ComfyUI v0.49.0 原生上线 DiT 无缝平铺：跨边环绕 RoPE 注意力支持 9 大模型族" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#12</span>
+                  <span class="drop-tag">开源画图 · 15.1 万星</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">ComfyUI v0.49.0 原生上线 DiT 无缝平铺：跨边环绕 RoPE 注意力支持 9 大模型族</h3>
+                <p class="drop-summary">ComfyUI 12 月 15 日正式发布 v0.49.0（合并 PR #18431），彻底解决传统 Conv2d 循环填充在现代 DiT 架构上失效的问题。通过 `torus_attention` 跨边缘重旋 RoPE 注意力、配合 VAE 潜空间 18 像素周期边缘填充与 `Offset Image` 50% 位移验收，原生直出完美无缝纹理。</p>
+                <p class="drop-metric">一手硬数据：项目热度：151,370★｜原生支持 9 大模型家族：Flux.1/3、Krea 2、Qwen Image / 2.1、Z-Image、Ideogram 4/4.6、MOSS-Image、MiniMax H3（图＋逐帧视频）</p>
+                <p class="drop-caveat">核验边界：启用平铺时 Model Sparse Attention 会自动回退为 dense 注意力；Flux 若裁掉背景 token 则跳过环绕。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0" target="_blank" rel="noopener noreferrer">ComfyUI v0.49.0 GitHub 官方发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-13.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-13.webp" alt="IBM Research 公开 ProgInf 在线 Demo：把提示词编译成自检程序，错哪步只重跑哪步" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#13</span>
+                  <span class="drop-tag">推理新范式 · IBM 开源</span>
+                  <span class="drop-date">2026-12-14</span>
+                </div>
+                <h3 class="drop-title">IBM Research 公开 ProgInf 在线 Demo：把提示词编译成自检程序，错哪步只重跑哪步</h3>
+                <p class="drop-summary">IBM Research 发布 Programmatic Inference（ProgInf）技术博客与公开 Hugging Face Space Demo，基于开源框架 Mellea：先用轻模型把用户复杂请求编译成带显式约束检查的程序，执行时 Python 验格式、模型验语义，一旦校验不通过只针对相关子调用重试。</p>
+                <p class="drop-metric">一手硬数据：底座框架：Mellea 开源仓库｜核心机制：确定性 Python 格式校验＋语义模型校验＋预算内局部重试｜首发 Demo 提交：2026-12-15 01:55 UTC</p>
+                <p class="drop-caveat">核验边界：当前放出的是公开在线 Demo 与 Mellea 底座，作者将独立 LoRA 适配器列为后续发布计划。</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/ibm-research/programmatic-inference" target="_blank" rel="noopener noreferrer">IBM Research 官方博客（Programmatic Inference） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-14.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-14.webp" alt="FreeVideo 连发 v0.6.27/28：长视频拆段生成自动透传场景、镜头与声音一致性约束" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#14</span>
+                  <span class="drop-tag">开源长视频 · 6,300★</span>
+                  <span class="drop-date">2026-12-14</span>
+                </div>
+                <h3 class="drop-title">FreeVideo 连发 v0.6.27/28：长视频拆段生成自动透传场景、镜头与声音一致性约束</h3>
+                <p class="drop-summary">Apache-2.0 开源视频工作流工具 FreeVideo（6,306★）连发 v0.6.27 与 v0.6.28，核心解决 AI 长视频分段拼接时“第二段开始人物、机位和环境音全飘了”的痛点，自动把全局场景、镜头和声音条件透传附着到每一段 ComfyUI 提示词中，并同步修复配音与图片边界问题。</p>
+                <p class="drop-metric">一手硬数据：仓库热度：6,306★（Apache-2.0）｜核心更新：全局一致性约束自动跨段透传＋Windows 一键发布包</p>
+                <p class="drop-caveat">核验边界：提示词透传可保证输入链路一致，最终画面人物稳定性仍受底层视频模型本身上限制约。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/FlashML-org/FreeVideo/releases/tag/v0.6.28" target="_blank" rel="noopener noreferrer">FreeVideo v0.6.28 GitHub 官方发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-15.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-15.webp" alt="HyperFrames v0.10.42+ 上线多 Worker 并行 WebM 编码与静态模糊预渲染" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#15</span>
+                  <span class="drop-tag">代码剪辑 · 10.4 万星</span>
+                  <span class="drop-date">2026-12-13</span>
+                </div>
+                <h3 class="drop-title">HyperFrames v0.10.42+ 上线多 Worker 并行 WebM 编码与静态模糊预渲染</h3>
+                <p class="drop-summary">爆火的代码级开源视频渲染框架 HyperFrames（104,548★，Apache-2.0）接连发布 v0.10.42 至 v0.10.45，新增 JSON 预检、多 Worker 分段并行 WebM 编码、软件捕获时静态大 CSS 模糊预渲染以及时间线导入能力。</p>
+                <p class="drop-metric">一手硬数据：项目热度：104,548★（12-14 GitHub 日榜第 1）｜许可：Apache-2.0｜核心升级：多 Worker 并行分段编码＋静态模糊层预渲染</p>
+                <p class="drop-caveat">核验边界：不同硬件与动画复杂度下提速幅度差异较大，建议用自家常用工程实测后再定是否切换。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.42" target="_blank" rel="noopener noreferrer">HyperFrames v0.10.42 GitHub 官方发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-16.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-16.webp" alt="llama.cpp b13256 优化高通 Adreno GPU：微批复用显存暂存区，Gemma 4 飙至 1,415 tok/s" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#16</span>
+                  <span class="drop-tag">端侧推理 · 13.9 万星</span>
+                  <span class="drop-date">2026-12-13</span>
+                </div>
+                <h3 class="drop-title">llama.cpp b13256 优化高通 Adreno GPU：微批复用显存暂存区，Gemma 4 飙至 1,415 tok/s</h3>
+                <p class="drop-summary">llama.cpp 发布 b13256 合入 PR #34509，针对高通 Adreno OpenCL 后端跨调用复用 xmem GEMM 暂存缓冲区，大幅减少重复内存分配开销。</p>
+                <p class="drop-metric">一手硬数据：项目热度：139,171★｜实测平台：Adreno X2-90 + Gemma 4 E4B Q4_K_M｜`ub=512` 时 `pp512 d0` 由 1,225.1 → 1,415.6 tok/s（+15.5%）；`ub=256` 为 1,325.9 → 1,328.6 tok/s</p>
+                <p class="drop-caveat">核验边界：增益高度依赖具体硬件与微批配置，小微批 `ub=256` 下几乎无变化。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/ggml-org/llama.cpp/releases/tag/b13256" target="_blank" rel="noopener noreferrer">llama.cpp b13256 GitHub 官方发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-17.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-17.webp" alt="Grad v0.4.2 登上 Show HN：同一终端打通微调、部署、流式试聊与首字延迟计时" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#17</span>
+                  <span class="drop-tag">开源微调 · Show HN</span>
+                  <span class="drop-date">2026-12-14</span>
+                </div>
+                <h3 class="drop-title">Grad v0.4.2 登上 Show HN：同一终端打通微调、部署、流式试聊与首字延迟计时</h3>
+                <p class="drop-summary">MIT 开源工具 Grad 发布 v0.4.2，在 `grad deploy` 命令中内置交互式终端试聊界面，实时显示首字延迟（TTFT）与生成吞吐，同时提供 `--non-interactive` 方便接进自动化脚本。</p>
+                <p class="drop-metric">一手硬数据：热度：639★（MIT）｜Show HN 约 181 点｜核心新增：`grad deploy` TUI 试聊＋实时 TTFT/吞吐监控</p>
+                <p class="drop-caveat">核验边界：仍处早期 Beta，托管试玩部分依赖账号登录，本地开发者宜先关注其自托管路线。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/Gradiated/grad/releases/tag/v0.4.2" target="_blank" rel="noopener noreferrer">Grad v0.4.2 GitHub 官方发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-18.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-18.webp" alt="Impeccable Chrome 扩展 v1.5.2：侧栏独立绑定当前标签页，自动抓 hover 布局抖动" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#18</span>
+                  <span class="drop-tag">前端利器 · 12.6 万星</span>
+                  <span class="drop-date">2026-12-13</span>
+                </div>
+                <h3 class="drop-title">Impeccable Chrome 扩展 v1.5.2：侧栏独立绑定当前标签页，自动抓 hover 布局抖动</h3>
+                <p class="drop-summary">12.6 万星前端设计审查神器 Impeccable 发布 Chrome 扩展 v1.5.2，工具栏打开的侧栏改为严格绑定当前标签页不再跨页乱串，同时修复焦点描边误报并新增自动标记 hover 引发的布局位移（CLS）问题。</p>
+                <p class="drop-metric">一手硬数据：项目热度：126,238★｜版本：ext-v1.5.2｜核心亮点：单标签页侧栏隔离＋hover 布局抖动实时标出</p>
+                <p class="drop-caveat">核验边界：仅针对 Chromium/Chrome 扩展侧栏形态更新。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/pbakaus/impeccable/releases/tag/ext-v1.5.2" target="_blank" rel="noopener noreferrer">Impeccable Extension v1.5.2 GitHub 发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-19.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-19.webp" alt="llmfit v1.1.26 冲上 GitHub 热门：几十 GB 权重开下之前，先一键查清自家显卡装不装得下" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#19</span>
+                  <span class="drop-tag">本地神器 · 4.08 万星</span>
+                  <span class="drop-date">2026-12-14</span>
+                </div>
+                <h3 class="drop-title">llmfit v1.1.26 冲上 GitHub 热门：几十 GB 权重开下之前，先一键查清自家显卡装不装得下</h3>
+                <p class="drop-summary">MIT 开源本地模型硬件适配工具 llmfit（40,812★）发布 v1.1.26，新增多模型分配到同一集群的规划能力；同时其最受普通玩家欢迎的本机自动探测功能，可在下载几十 GB 权重前先算出各量化档位的显存占用与推荐档位。</p>
+                <p class="drop-metric">一手硬数据：项目热度：40,812★（MIT）｜支持 Windows x64 免安装压缩包直跑｜本次新增：同集群多模型规划</p>
+                <p class="drop-caveat">核验边界：显存估算值为理论参考，实际占用仍受上下文长度、并发槽数与具体推理引擎参数影响。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/AlexsJones/llmfit/releases/tag/v1.1.26" target="_blank" rel="noopener noreferrer">llmfit v1.1.26 GitHub 官方发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep04-20.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep04-20.webp" alt="G20 场边释放罕见信号：美方称愿仅与中国探讨互认 AI 安全护栏，拒绝宽泛全球监管" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#20</span>
+                  <span class="drop-tag">地缘风向 · G20 现场</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">G20 场边释放罕见信号：美方称愿仅与中国探讨互认 AI 安全护栏，拒绝宽泛全球监管</h3>
+                <p class="drop-summary">据《印度教徒报》等国际媒体 12 月 16 日报道，美国总统特朗普在 G20 峰会期间会晤多国领导人后表态，称华盛顿拒绝宽泛的全球多边 AI 监管框架，但如果中国同意共同遵守对等标准，美方对与中方探讨双边 AI 安全护栏持开放态度。</p>
+                <p class="drop-metric">一手硬数据：核心立场：拒绝宽泛全球监管 vs 对「中美双边互认安全护栏」释放开放信号｜同期多国领导人在 G20 对前沿 AI 失控风险表达关切</p>
+                <p class="drop-caveat">核验边界：目前仅属峰会现场口头表态，尚无正式双边工作组或书面框架协议落地。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.thehindu.com/news/international/trump-open-to-ai-guardrails-but-only-with-china-as-other-leaders-voice-concerns/article71821428.ece" target="_blank" rel="noopener noreferrer">The Hindu G20 国际报道原文（2026-12-16） ↗</a></div>
+              </div>
+            </article>
+            </div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/zh/ep05/"><span class="p-dir">← 更新一期</span><span class="p-ttl">2026-12-19 · Ep#05：机械手弹琴、1 亿科研资助、Mistral 5</span></a><a href="https://halfinsider.github.io/drops/zh/qwen4-5090/" style="text-align:right"><span class="p-dir">更早一期 →</span><span class="p-ttl">2026-12-13 · Qwen4-35B 单卡 5090 实测（43 组）</span></a></nav>
+
+    <footer>
+      <span>半个内行 Half Insider (@halfinsider) · 一手验真前沿科技与开源实测</span>
+      <span>零追踪脚本 · GitHub Pages 静态托管</span>
+    </footer>
+  </main>
+  
+</body>
+</html>

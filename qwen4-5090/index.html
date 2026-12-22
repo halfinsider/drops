@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen4-35B on 1× RTX 5090 (43 Configs) | Half Insider Drops</title>
+  <meta name="description" content="3 Windows engines at 1M context, 4-bit vs 8-bit 616-Q proof, copy-ready Basalt flags, AI Agent auto-deploy prompt, and all 13 community fine-tune rankings.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/qwen4-5090/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/qwen4-5090/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/qwen4-5090/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/qwen4-5090/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Qwen4-35B on 1× RTX 5090 (43 Configs) | Half Insider Drops">
+  <meta property="og:description" content="3 Windows engines at 1M context, 4-bit vs 8-bit 616-Q proof, copy-ready Basalt flags, AI Agent auto-deploy prompt, and all 13 community fine-tune rankings.">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/qwen4-5090/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/qwen4-thumb.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qwen4-35B on 1× RTX 5090 (43 Configs) | Half Insider Drops">
+  <meta name="twitter:description" content="3 Windows engines at 1M context, 4-bit vs 8-bit 616-Q proof, copy-ready Basalt flags, AI Agent auto-deploy prompt, and all 13 community fine-tune rankings.">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/qwen4-thumb.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Qwen4-35B on 1× RTX 5090: 43 Setups, Clean Flags & 13 Community Fine-Tunes", "description": "3 Windows engines at 1M context, 4-bit vs 8-bit 616-Q proof, copy-ready Basalt flags, AI Agent auto-deploy prompt, and all 13 community fine-tune rankings.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "en", "image": "https://halfinsider.github.io/drops/assets/img/qwen4-thumb.webp", "author": {"@type": "Organization", "name": "Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/">HALF INSIDER<span>DROPS</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/">All Drops</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://x.com/halfinsiderlab" target="_blank" rel="noopener noreferrer">X</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">Douyin</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><span class="active">EN</span><a href="https://halfinsider.github.io/drops/zh/qwen4-5090/" title="Chinese version (ZH)">ZH</a></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill lime">DEC 13, 2026 · #05 · HANDS-ON BENCHMARK</span>
+<h1>Qwen4-35B-A3B on 1× RTX 5090: 43 Setups, Clean Flags &amp; 13 Community Fine-Tunes</h1>
+<p class="lead">Two full days of native Windows testing on a single RTX 5090 32GB (96 GB rig): 43 configs across 3 engines (5 failed to load), 1M context prefill in 49.6 seconds, 0.115s Turn-2 follow-ups, copy-paste flags, and a 13-model blind leaderboard.</p>
+<div class="watch-bar"><span class="wl-lbl">Watch this video:</span><a class="watch-btn" href="https://youtu.be/cfw8C4vCKmE" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7718489707281206536" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7718490251370433843" target="_blank" rel="noopener noreferrer">Douyin ↗</a></div>
+<div class="gallery hero-first">
+  <figure class="shot"><a href="../assets/img/qwen4-thumb.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/img/qwen4-thumb.webp" alt="Qwen4-35B-A3B official release visual"></a><figcaption>Qwen4-35B-A3B native multimodal MoE — 57B on disk (35B MoE / 3B active + ~20B lookup table + 2B MTP) with 1M context.</figcaption></figure>
+  <figure class="shot"><a href="../assets/img/qwen4-bench.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/img/qwen4-bench.webp" alt="Qwen4 Frontier List benchmark comparison"></a><figcaption>Official Frontier List benchmark overview across Terminal-Bench, AutomationBench, DeepSWE, and HealthBench.</figcaption></figure>
+  <figure class="shot"><a href="../assets/img/qwen4-arch.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/img/qwen4-arch.webp" alt="Qwen4 architecture diagram"></a><figcaption>Architecture diagram illustrating sparse MoE routing and multimodal vision/video ingestion.</figcaption></figure>
+</div>
+<div class="stats">
+  <div class="stat"><div class="stat-k">1M Cold Prefill</div><div class="stat-v">49.6s (21.1k/s)</div></div>
+  <div class="stat"><div class="stat-k">Turn-2 TTFT (1M)</div><div class="stat-v">0.115s</div></div>
+  <div class="stat"><div class="stat-k">1M Peak VRAM</div><div class="stat-v">27.8 GiB</div></div>
+  <div class="stat"><div class="stat-k">Top Community IQ</div><div class="stat-v">560 / 616 (Shockem)</div></div>
+</div>
+<h2>1. Copy-Paste RTX 5090 Launch Flags (Basalt v0.7.2 · MIT)</h2>
+<div class="prompt-box"><div class="prompt-head"><strong>Verified RTX 5090 1M Low-RAM Launch Command</strong><button class="copy-btn" type="button" data-copy-target="q4-cmd">Copy Flags</button></div><pre id="q4-cmd">basalt.exe \
+  --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
+  --kv nvfp4 \
+  --max-context 1048576 \
+  --vision dynamic \
+  --video-max-tokens 229376 \
+  --ple-io direct \
+  --mmap-experts \
+  --ram-reserve-mib 14336 \
+  --drafter dflash2 \
+  --max-running 2 \
+  --temperature 1.0 --top-p 0.95 --top-k 20 --presence-penalty 0</pre></div>
+<div class="prompt-box"><div class="prompt-head"><strong>One-Paste Auto-Deploy Prompt for Claude Code / Codex / Cursor</strong><button class="copy-btn" type="button" data-copy-target="q4-agent">Copy Prompt</button></div><pre id="q4-agent">Deploy Qwen4-35B-A3B locally on my Windows machine using this verified RTX 5090 setup:
+1. Check GPU model first (must be RTX 50-series Blackwell; if 4090, stop and switch to community Seppia + Seal4 configs) and system RAM (use --max-running 2 for &gt;=64GB RAM, or 1 for tighter RAM).
+2. Download Basalt v0.7.2 Windows x64 from github.com/jesdga95/basalt and place CUDA 13 runtime + FFmpeg 9.1 shared DLLs alongside basalt.exe (required so MP4 video doesn&#x27;t return HTTP 400).
+3. Download the NVFP4 Basalt weights (jesdga/Qwen4-35B-A3B-Basalt, or community Shockem/Parasyte/shoemoney) into a large local drive.
+4. Create a clean launch script with these exact flags:
+   --host 127.0.0.1 --port 8080 --kv nvfp4 --max-context 1048576
+   --vision dynamic --video-max-tokens 229376 --ple-io direct
+   --mmap-experts --ram-reserve-mib 14336 --drafter dflash2 --max-running 2
+   --temperature 1.0 --top-p 0.95 --top-k 20 --presence-penalty 0
+   (Never pass --resident-budget-gib 0; Basalt rejects it.)
+5. Verify GET /health returns loaded=true, run a short code + chat streaming speed check, verify VRAM and free RAM, and add a clean stop script that returns VRAM to 0 MiB.</pre></div>
+<div class="caveat"><strong>RTX 4090 Note:</strong> Basalt is Blackwell-only (RTX 50-series) and will not boot on 4090. Community 4090 setups use Seppia + Seal4 4-bit KV, but note our full 1M Seppia run peaked at 29.4 GiB — trim context/quant for 24 GB VRAM.</div>
+<h2>2. Three Windows Engines at 1M Context (43 Configs · 5 Failed to Load)</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Engine / License</th><th>Weights / KV</th><th>Peak VRAM</th><th>1M Prefill</th><th>1M Decode</th><th>Turn-2</th><th>Native MP4</th><th>Verdict</th></tr></thead><tbody>
+<tr class="hl"><td><strong>Basalt v0.7.2 (MIT)</strong></td><td>NVFP4 / NVFP4</td><td><strong>27.8 GiB</strong></td><td><strong>49.6s (21.1k)</strong></td><td>254 tok/s</td><td>0.115s</td><td><strong>Yes (6/7–7/7)</strong></td><td><strong>#1 on 5090</strong></td></tr>
+<tr><td>Seppia v0.6.4 (BUSL-1.1)</td><td>UD-Q4_K_XL / Seal4</td><td>29.4 GiB</td><td>1m 43s (10.2k)</td><td><strong>292 tok/s</strong></td><td><strong>0.085s</strong></td><td>HTTP 400</td><td>Fast decode; 503 @ 8x</td></tr>
+<tr class="warn"><td>Strata v0.2.29</td><td>Ultra / int8</td><td>31.1 GiB</td><td>9m 14s (1.9k)</td><td>40 tok/s</td><td>0.370s</td><td>Silent drop (0/7)</td><td>5–11× slower; skip</td></tr>
+</tbody></table></div>
+<h2>3. 4-Bit vs 8-Bit Proof (616 Questions · Basalt 1M)</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Quant</th><th>616-Q Score</th><th>Code Peak</th><th>1M Cold Prefill</th><th>Peak VRAM</th><th>Verdict</th></tr></thead><tbody>
+<tr class="hl"><td><strong>NVFP4 (4-bit)</strong></td><td><strong>552 / 616</strong></td><td><strong>610 tok/s</strong></td><td><strong>21,117 tok/s</strong></td><td><strong>27.8 GiB</strong></td><td><strong>Winner (0 IQ loss)</strong></td></tr>
+<tr><td>UD-Q4_K_XL</td><td>551 / 616</td><td>509 tok/s</td><td>14,693 tok/s</td><td>30.7 GiB</td><td>44% slower prefill</td></tr>
+<tr class="warn"><td>Q8_0 (8-bit)</td><td>551 / 616</td><td>201 tok/s</td><td>6,396 tok/s</td><td>30.7 GiB</td><td>Spills to RAM; 3.3× slower</td></tr>
+</tbody></table></div>
+<h2>4. 13 Community Fine-Tunes Blind Leaderboard (Same Basalt 1M Rig)</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Track</th><th>Author / Variant</th><th>Quant</th><th>616-Q</th><th>200-Q</th><th>Code Peak</th><th>1M Prefill</th><th>1M Needle</th><th>Takeaway</th></tr></thead><tbody>
+<tr><td>Base</td><td><strong>Official Qwen4</strong></td><td>NVFP4</td><td>552</td><td>176</td><td>610</td><td>21.1k</td><td>Full</td><td>Official reference</td></tr>
+<tr class="hl"><td>General #1</td><td><strong>Shockem</strong></td><td>NVFP4</td><td><strong>560</strong></td><td><strong>185</strong></td><td>515</td><td>20.1k</td><td><strong>Full</strong></td><td><strong>Daily winner (+8 vs base)</strong></td></tr>
+<tr><td>General #2</td><td>orcarouter</td><td>NVFP4</td><td>551</td><td>182</td><td>526</td><td>19.9k</td><td>Full</td><td>Balanced runner-up</td></tr>
+<tr><td>General</td><td>Heretic</td><td>Q4_K_M</td><td>550</td><td>185</td><td>516</td><td>12.9k</td><td>Full</td><td>Strong 200-Q; slower Q4</td></tr>
+<tr><td>General</td><td>OpenUncensored</td><td>NVFP4</td><td>545</td><td>184</td><td>488</td><td>15.9k</td><td>Full</td><td>Solid all-rounder</td></tr>
+<tr><td>General</td><td>AtomicChat</td><td>Q4_K_M</td><td>543</td><td>183</td><td>474</td><td>14.7k</td><td>Full</td><td>Higher VRAM (30.1 GiB)</td></tr>
+<tr><td>General</td><td>dealignai</td><td>Q4_K_M</td><td>543</td><td>183</td><td>493</td><td>13.0k</td><td>Full</td><td>Strong vision (11/12)</td></tr>
+<tr><td>General</td><td>SC117</td><td>NVFP4</td><td>540</td><td>182</td><td>552</td><td>18.5k</td><td>Full</td><td>Fast decode, lower 616-Q</td></tr>
+<tr class="hl"><td>Creative #1</td><td><strong>Parasyte</strong></td><td>NVFP4</td><td>549</td><td>179</td><td>552</td><td>18.8k</td><td>4/6</td><td><strong>Creative blind winner (37:20 / 40:18)</strong></td></tr>
+<tr class="hl"><td>Creative #2</td><td><strong>shoemoney</strong></td><td>Q4_K_M</td><td><strong>556</strong></td><td>182</td><td>549</td><td>12.6k</td><td><strong>Full</strong></td><td><strong>Best long-context creative pick</strong></td></tr>
+<tr><td>Creative</td><td>Unbound</td><td>NVFP4</td><td>547</td><td>179</td><td>551</td><td>18.5k</td><td>Full</td><td>Fast NVFP4 creative option</td></tr>
+<tr><td>Creative</td><td>StyleTune</td><td>Q4_K_M</td><td>543</td><td>182</td><td>498</td><td>13.0k</td><td>Full</td><td>Strip 5 GGUF keys to convert</td></tr>
+<tr><td>Creative</td><td>Jumping-Omni</td><td>Q4_K_M</td><td>536</td><td>180</td><td><strong>640</strong></td><td>13.0k</td><td>5/6</td><td>Fastest code burst; slight IQ drop</td></tr>
+<tr class="warn"><td>Avoid</td><td>RP-Uncensored</td><td>Q4_K_M</td><td><strong>528</strong></td><td><strong>173</strong></td><td>511</td><td>13.0k</td><td>4/6</td><td><strong>Skip (-24 pts vs base)</strong></td></tr>
+</tbody></table></div>
+<h2>5. Four Real-World Pitfalls</h2>
+<ul class="clean">
+  <li><strong>610 tok/s is code-only:</strong> Same setup hits 610 tok/s on greedy code, 329 on English chat, and 251 on Chinese chat.</li>
+  <li><strong>Prefix cache requires exact match:</strong> Appending inside the same message causes a 55s recompute; starting a new turn replies in 0.115s.</li>
+  <li><strong>Use 2 slots (<code>--max-running 2</code>):</strong> Keeps background title calls from evicting your long session cache (99.97% hit across 53,133 tokens).</li>
+  <li><strong>HTTP 200 ≠ video read:</strong> Strata silently drops MP4 (0/7); Basalt HTTP 400 is fixed by placing FFmpeg 9.1 shared DLLs + CUDA 13 runtime beside <code>basalt.exe</code>.</li>
+</ul>
+<h2>6. All 12 Verified Official &amp; Community Links</h2>
+<div class="drop-links"><a class="src-pill" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">Official Qwen4-35B-A3B Card ↗</a><a class="src-pill" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener noreferrer">Basalt Engine (MIT) ↗</a><a class="src-pill" href="https://github.com/jesdga95/basalt/blob/v0.7.2/docs/models/qwen4-35b-a3b.md" target="_blank" rel="noopener noreferrer">Basalt Qwen4 Docs ↗</a><a class="src-pill" href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt" target="_blank" rel="noopener noreferrer">Basalt Official Weights ↗</a><a class="src-pill" href="https://github.com/sfumato-ai/seppia" target="_blank" rel="noopener noreferrer">Seppia Engine (BUSL-1.1) ↗</a><a class="src-pill" href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener noreferrer">Strata Engine ↗</a><a class="src-pill" href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener noreferrer">Unsloth Qwen4 GGUF ↗</a><a class="src-pill" href="https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2" target="_blank" rel="noopener noreferrer">RadixArk DFlash2 Drafter ↗</a><a class="src-pill" href="https://huggingface.co/Shockem/Qwen4-35B-A3B-Uncensored-NVFP4-Basalt" target="_blank" rel="noopener noreferrer">General Winner: Shockem ↗</a><a class="src-pill" href="https://huggingface.co/johnlockejrr/orcarouter-Qwen4-35B-A3B-abliterated-Basalt" target="_blank" rel="noopener noreferrer">General #2: orcarouter ↗</a><a class="src-pill" href="https://huggingface.co/Plaguekind/Qwen4-35B-A3B-Parasyte-basalt" target="_blank" rel="noopener noreferrer">Creative Winner: Parasyte ↗</a><a class="src-pill" href="https://huggingface.co/shoemoney/qwen4-35b-a3b-shoemoney-ai-gguf-uncensored-nsfw" target="_blank" rel="noopener noreferrer">Long-Context Creative: shoemoney ↗</a></div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/ep04/"><span class="p-dir">← Newer Drop</span><span class="p-ttl">2026-12-17 · Ep#04: OpenAI Skydive, $37B Unlock &amp; $8.6B CPU Deal</span></a><a href="https://halfinsider.github.io/drops/gpt63-astra/" style="text-align:right"><span class="p-dir">Older Drop →</span><span class="p-ttl">2026-12-12 · GPT-6.3 Astra Audit (4.3× Cheaper + 3 Catches)</span></a></nav>
+    <footer>
+      <span>Half Insider (@halfinsider) · Verified Primary Links &amp; Reproducible Benchmarks</span>
+      <span>Zero trackers · Static GitHub Pages</span>
+    </footer>
+  </main>
+  <script>
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    try {
+      await navigator.clipboard.writeText(el.textContent || '');
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Selected (Ctrl+C)';
+    }
+  });
+});
+</script>
+</body>
+</html>

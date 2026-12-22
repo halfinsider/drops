@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ep#01：双巨头踩刹车 ＋ 停 8 分钟贵 25 倍｜半个内行资料库</title>
+  <meta name="description" content="11.30–12.02 全员一手核验 13 条真料：双巨头同日踩刹车、Meta $299 胸针、亚马逊 1.1T Ergo、网飞 GlowNet、停 8 分钟贵 25 倍、MIT 抠图 BEN3 与 nvdriver 避坑。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/zh/ep01/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/ep01/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/ep01/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/ep01/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ep#01：双巨头踩刹车 ＋ 停 8 分钟贵 25 倍｜半个内行资料库">
+  <meta property="og:description" content="11.30–12.02 全员一手核验 13 条真料：双巨头同日踩刹车、Meta $299 胸针、亚马逊 1.1T Ergo、网飞 GlowNet、停 8 分钟贵 25 倍、MIT 抠图 BEN3 与 nvdriver 避坑。">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/zh/ep01/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/ep01-01.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ep#01：双巨头踩刹车 ＋ 停 8 分钟贵 25 倍｜半个内行资料库">
+  <meta name="twitter:description" content="11.30–12.02 全员一手核验 13 条真料：双巨头同日踩刹车、Meta $299 胸针、亚马逊 1.1T Ergo、网飞 GlowNet、停 8 分钟贵 25 倍、MIT 抠图 BEN3 与 nvdriver 避坑。">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/ep01-01.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ep#01｜双巨头同日踩刹车 ＋ 停 8 分钟贵 25 倍 ＋ 开源抠图新王（13 条图文资料）", "description": "11.30–12.02 全员一手核验 13 条真料：双巨头同日踩刹车、Meta $299 胸针、亚马逊 1.1T Ergo、网飞 GlowNet、停 8 分钟贵 25 倍、MIT 抠图 BEN3 与 nvdriver 避坑。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "zh-Hans", "image": "https://halfinsider.github.io/drops/assets/img/ep01-01.webp", "author": {"@type": "Organization", "name": "半个内行 Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/zh/">半个内行<span>资料库</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/zh/">全部资料</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">B站</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">抖音</a>
+        <a href="https://www.zhihu.com/people/halfinsider" target="_blank" rel="noopener noreferrer">知乎</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><a href="https://halfinsider.github.io/drops/ep01/" title="Switch to English">EN</a><span class="active">中文</span></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill">2026-12-03 · #01 · Ep#01 · 13 条图文资料</span>
+<h1>Ep#01｜双巨头同日踩刹车 ＋ 停 8 分钟贵 25 倍 ＋ 开源抠图新王（13 条图文资料）</h1>
+<p class="lead">11.30–12.02 全员一手核验 13 条真料：双巨头同日踩刹车、Meta $299 胸针、亚马逊 1.1T Ergo、网飞 GlowNet、停 8 分钟贵 25 倍、MIT 抠图 BEN3 与 nvdriver 避坑。</p>
+<div class="watch-bar"><span class="wl-lbl">观看本期原片：</span><a class="watch-btn" href="https://youtube.com/shorts/Xut26hARBEA" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7714994918820728082" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.bilibili.com/video/BV1yqkrz7EDZ/" target="_blank" rel="noopener noreferrer">B站 ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7714986045644852514" target="_blank" rel="noopener noreferrer">抖音 ↗</a></div>
+<h2>本期全部 13 条验真资料与一手直链</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-01.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-01.webp" alt="Anthropic 与 OpenAI 两大 CEO 同日齐踩刹车：前沿训练推迟 6 周 ＋ 呼吁人类守住控制权" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#01</span>
+                  <span class="drop-tag">双巨头同日踩刹车</span>
+                  <span class="drop-date">2026-11-30</span>
+                </div>
+                <h3 class="drop-title">Anthropic 与 OpenAI 两大 CEO 同日齐踩刹车：前沿训练推迟 6 周 ＋ 呼吁人类守住控制权</h3>
+                <p class="drop-summary">11 月 30 日，Anthropic CEO 宣布将新前沿模型训练推迟 6 周至明年 1 月以留出安全冷却期；同一天 OpenAI CEO 与总裁联合发文呼吁限制超级智能风险、守住人类控制权。</p>
+                <p class="drop-metric">一手硬数据：Anthropic 前沿训练推迟 6 周｜OpenAI 同日发布《人类必须掌握未来控制权》</p>
+                <p class="drop-caveat">核验边界：均为头部实验室单方面公开承诺，并非具备强制力的监管法案。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener noreferrer">Dario Amodei 个人官网原文 ↗</a><a class="src-pill" href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener noreferrer">OpenAI 官方博客原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-02.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-02.webp" alt="Meta 正式开卖 299 美元胸针式 AI 穿戴硬件「Muse Charm」：不戴眼镜夹衣领就能用" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#02</span>
+                  <span class="drop-tag">穿戴硬件 · $299 胸针</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">Meta 正式开卖 299 美元胸针式 AI 穿戴硬件「Muse Charm」：不戴眼镜夹衣领就能用</h3>
+                <p class="drop-summary">Meta 正式发售 $299 的胸针式 AI 随身硬件 Muse Charm，主打无需佩戴眼镜、直接夹在衣领即可语音对话。</p>
+                <p class="drop-metric">一手硬数据：售价：$299｜形态：无眼镜夹领式随身 AI 硬件</p>
+                <p class="drop-caveat">核验边界：具体首发区域、续航与收音隐私指示灯规格以 Meta 官方帮助页为准。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.meta.com/help/muse-charm/3600515920108260" target="_blank" rel="noopener noreferrer">Meta 官方帮助中心页面 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-03.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-03.webp" alt="亚马逊首发首个 1.1 万亿参数开放权重超级模型「Amazon Ergo」（55B 激活 / 1M 上下文）" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#03</span>
+                  <span class="drop-tag">亚马逊首发 · 1.1T 开源</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">亚马逊首发首个 1.1 万亿参数开放权重超级模型「Amazon Ergo」（55B 激活 / 1M 上下文）</h3>
+                <p class="drop-summary">亚马逊推出史上首个开放权重超大模型 Amazon Ergo：1.1 万亿总参、550 亿激活参数、100 万上下文，面向企业私有化自建。</p>
+                <p class="drop-metric">一手硬数据：1.1T 总参 / 55B 激活｜1M 上下文｜支持企业自托管</p>
+                <p class="drop-caveat">核验边界：虽仅激活 55B，但 1.1T 总权重仍需多卡集群部署，不适合单卡个人电脑。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer">Amazon 官方 Ergo 发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-04.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-04.webp" alt="AWS 扩大 OpenAI 合作，并史上首次把 Claude 搬进企业本地私有数据中心" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#04</span>
+                  <span class="drop-tag">企业私有云 · 首次落地</span>
+                  <span class="drop-date">2026-12-01~02</span>
+                </div>
+                <h3 class="drop-title">AWS 扩大 OpenAI 合作，并史上首次把 Claude 搬进企业本地私有数据中心</h3>
+                <p class="drop-summary">AWS re:Invent 2026 双重重磅：OpenAI 宣布扩大 AWS 算力合作，同时 AWS 史上首次允许企业把 Claude 直接部署进自家本地私有数据中心。</p>
+                <p class="drop-metric">一手硬数据：史上首次企业本地私有化 Claude ＋ OpenAI × AWS 扩大合作</p>
+                <p class="drop-caveat">核验边界：本地化 Claude 面向采购专用 AWS 硬件的受监管大型企业。</p>
+                <div class="drop-links"><a class="src-pill" href="https://openai.com/index/openai-aws-reinvent-2026" target="_blank" rel="noopener noreferrer">OpenAI 官方合作公告 ↗</a><a class="src-pill" href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/" target="_blank" rel="noopener noreferrer">TechCrunch 报道（Claude 本地化） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-05.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-05.webp" alt="网飞公开 AI 救画质神器 GlowNet：8-bit 糊片直修 16-bit 4K HDR，职业调色师盲测第 1" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#05</span>
+                  <span class="drop-tag">画质修复 · 4K HDR</span>
+                  <span class="drop-date">2026-11-30</span>
+                </div>
+                <h3 class="drop-title">网飞公开 AI 救画质神器 GlowNet：8-bit 糊片直修 16-bit 4K HDR，职业调色师盲测第 1</h3>
+                <p class="drop-summary">Netflix 拆成结构/场景/色彩三引擎分开训练，把 8-bit 压缩低清片一键修成 16-bit 场景参考 ACES 4K HDR，避免修压缩块与调色打架，在职业调色师盲测中拿第 1。</p>
+                <p class="drop-metric">一手硬数据：8-bit SDR → 16-bit 场景参考 ACES 4K HDR｜职业调色师盲测第 1</p>
+                <p class="drop-caveat">核验边界：属 Netflix 内部影视工业管线技术分享，未开放开源权重。</p>
+                <div class="drop-links"><a class="src-pill" href="https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da" target="_blank" rel="noopener noreferrer">Netflix TechBlog 原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-06.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-06.webp" alt="30 天真实 AI 账单曝光：聊一半停 8 分钟刷手机，单次提问成本暴涨 25 倍（$0.04 → $1.05）" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#06</span>
+                  <span class="drop-tag">真实账单 · 贵 25 倍</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">30 天真实 AI 账单曝光：聊一半停 8 分钟刷手机，单次提问成本暴涨 25 倍（$0.04 → $1.05）</h3>
+                <p class="drop-summary">Requesty 公布 30 天实测账单：按量调用 5 分钟 TTL 缓存模型时，中途停 8 分钟刷手机会让缓存彻底过期，下一句提问从 $0.04 直接跳到 $1.05——同一件事最好 5 分钟内一口气聊完。</p>
+                <p class="drop-metric">一手硬数据：单次提问成本：$0.04（命中缓存）→ $1.05（停 8 分钟失效，暴涨 25 倍）</p>
+                <p class="drop-caveat">核验边界：针对按量计费 API 与 5 分钟默认缓存档位；固定月费网页版订阅用户不会按次扣费。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener noreferrer">Requesty 官方成本分析原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-07.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-07.webp" alt="开源项目 RoboHome 上线：传张普通家庭户型图，自动生成带家具 3D 物理环境训练机器人" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#07</span>
+                  <span class="drop-tag">开源仿真 · 户型变 3D</span>
+                  <span class="drop-date">2026-11-30</span>
+                </div>
+                <h3 class="drop-title">开源项目 RoboHome 上线：传张普通家庭户型图，自动生成带家具 3D 物理环境训练机器人</h3>
+                <p class="drop-summary">开源项目 RoboHome 支持直接上传普通 2D 家庭户型图，自动生成带物理碰撞和家具的 3D 家居环境，大幅降低家用机器人仿真场景搭建成本。</p>
+                <p class="drop-metric">一手硬数据：2D 户型图 → 带家具 3D 物理仿真环境｜GitHub 开源</p>
+                <p class="drop-caveat">核验边界：生成的 3D 场景需配合机器人物理仿真器进行策略训练。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/Roboparty/RoboHome" target="_blank" rel="noopener noreferrer">GitHub 开源仓 Roboparty/RoboHome ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-08.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-08.webp" alt="MIT 开源抠图新王 BEN3 发布：照片视频发丝级通吃，网页直接免费试玩" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#08</span>
+                  <span class="drop-tag">开源抠图 · MIT 网页试玩</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">MIT 开源抠图新王 BEN3 发布：照片视频发丝级通吃，网页直接免费试玩</h3>
+                <p class="drop-summary">PramaLLC 基于 Meta DINOv3 开源全新抠图模型 BEN3（MIT 协议），照片和视频发丝级边缘通吃，并直接提供在线网页试玩与 Hugging Face 权重。</p>
+                <p class="drop-metric">一手硬数据：MIT 协议｜照片＋视频发丝级抠图｜自带浏览器试玩</p>
+                <p class="drop-caveat">核验边界：商业二次分发前建议一并核对上游 DINOv3 底座许可条款。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/PramaLLC/BEN3" target="_blank" rel="noopener noreferrer">GitHub 官方仓 PramaLLC/BEN3 ↗</a><a class="src-pill" href="https://huggingface.co/PramaLLC/BEN3" target="_blank" rel="noopener noreferrer">Hugging Face 模型卡 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-09.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-09.webp" alt="谷歌 DeepMind 开源抗癌大模型 CellGemma：基于 5.64 亿细胞状态预测新药反应（Apache 2.0）" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#09</span>
+                  <span class="drop-tag">抗癌科研 · DeepMind 开源</span>
+                  <span class="drop-date">2026-12-01</span>
+                </div>
+                <h3 class="drop-title">谷歌 DeepMind 开源抗癌大模型 CellGemma：基于 5.64 亿细胞状态预测新药反应（Apache 2.0）</h3>
+                <p class="drop-summary">DeepMind 以 Apache 2.0 协议开源 CellGemma，覆盖 5.64 亿细胞状态数据，用于预测细胞对候选抗癌药物的真实反应。</p>
+                <p class="drop-metric">一手硬数据：5.64 亿细胞状态｜Apache 2.0 协议｜候选药物反应预测</p>
+                <p class="drop-caveat">核验边界：属计算生物学研究模型，药物预测结论须经湿实验与临床验证。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener noreferrer">Google DeepMind 官方博客 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-10.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-10.webp" alt="ComfyUI v0.47.0 正式发版：原生支持 Kling 4.0 4K HDR 视频模型与 MiniMax H3 融合节点" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#10</span>
+                  <span class="drop-tag">本地神器 · 4K HDR</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">ComfyUI v0.47.0 正式发版：原生支持 Kling 4.0 4K HDR 视频模型与 MiniMax H3 融合节点</h3>
+                <p class="drop-summary">本地生图视频主力神器 ComfyUI 发布 v0.47.0，新增原生 4K HDR 视频支持（含 Kling 4.0）及 MiniMax H3 模型融合节点。</p>
+                <p class="drop-metric">一手硬数据：v0.47.0 正式版｜原生 4K HDR 视频 ＋ MiniMax H3 模型融合节点</p>
+                <p class="drop-caveat">核验边界：大版本升级前建议先备份现有 custom_nodes 与工作流。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0" target="_blank" rel="noopener noreferrer">ComfyUI v0.47.0 官方发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-11.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-11.webp" alt="Hugging Face《2026 秋季开源报告》：平台突破 300 万模型，中国开源实验室霸榜最受欢迎榜" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#11</span>
+                  <span class="drop-tag">开源报告 · 破 300 万</span>
+                  <span class="drop-date">2026-11-30</span>
+                </div>
+                <h3 class="drop-title">Hugging Face《2026 秋季开源报告》：平台突破 300 万模型，中国开源实验室霸榜最受欢迎榜</h3>
+                <p class="drop-summary">Hugging Face 发布秋季开源生态报告：全站托管模型突破 300 万大关，中国开源实验室在全球点赞与下载榜上占据霸榜位置。</p>
+                <p class="drop-metric">一手硬数据：全站模型破 300 万｜中国开源实验室领跑全球热门榜</p>
+                <p class="drop-caveat">核验边界：数据统计口径为 Hugging Face 开源社区点赞与下载量，不含闭源商用 API。</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026" target="_blank" rel="noopener noreferrer">Hugging Face 官方秋季报告 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-12.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-12.webp" alt="Take-Two 一夜重拳出击：批量下架 GitHub 近 7,800 个《GTA 6》PC 移植代码仓库" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#12</span>
+                  <span class="drop-tag">版权重拳 · 7,800 仓下架</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">Take-Two 一夜重拳出击：批量下架 GitHub 近 7,800 个《GTA 6》PC 移植代码仓库</h3>
+                <p class="drop-summary">Take-Two 发动大规模版权清理，一夜之间通过 DMCA 下架 GitHub 上近 7,800 个《GTA 6》PC 移植与逆向代码仓（HN 271 分）。</p>
+                <p class="drop-metric">一手硬数据：一夜下架近 7,800 个仓库｜HN 271 分</p>
+                <p class="drop-caveat">核验边界：被下架的近 7,800 个仓库中绝大多数为少数核心项目的衍生 Fork 与镜像。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.ithome.com/1/035/396.htm" target="_blank" rel="noopener noreferrer">IT之家报道原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep01-13.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep01-13.webp" alt="开源 Rust 版 NVIDIA 显卡内核驱动「nvdriver」5 天飙破 5,148★，但目前仅老卡 V100 验过" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#13</span>
+                  <span class="drop-tag">压轴避坑 · 仅 V100 实测</span>
+                  <span class="drop-date">2026-11-27 / 12-01</span>
+                </div>
+                <h3 class="drop-title">开源 Rust 版 NVIDIA 显卡内核驱动「nvdriver」5 天飙破 5,148★，但目前仅老卡 V100 验过</h3>
+                <p class="drop-summary">纯 Rust 净室重写的 NVIDIA Linux 内核驱动 5 天冲破 5,148★ 登顶 HN，但实核仓库支持矩阵目前仅在老卡 V100 上跑通，主力机千万别急着换。</p>
+                <p class="drop-metric">一手硬数据：5 天 5,148★｜当前真机验过范围：仅 Tesla V100</p>
+                <p class="drop-caveat">核验边界：极早期内核驱动项目，切勿在日常主力机或生产服务器替换官方驱动。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/QuixiAI/nvdriver" target="_blank" rel="noopener noreferrer">GitHub 开源仓 QuixiAI/nvdriver ↗</a></div>
+              </div>
+            </article>
+            </div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/zh/ep02/"><span class="p-dir">← 更新一期</span><span class="p-ttl">2026-12-04 · Ep#02：NSA 后量子警报 ＋ Qwen4 本地直跑</span></a></nav>
+
+    <footer>
+      <span>半个内行 Half Insider (@halfinsider) · 一手验真前沿科技与开源实测</span>
+      <span>零追踪脚本 · GitHub Pages 静态托管</span>
+    </footer>
+  </main>
+  
+</body>
+</html>

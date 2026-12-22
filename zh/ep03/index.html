@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ep#03：谷歌 AI 眼镜、DeepSeek 估值、450 亿停建｜半个内行资料库</title>
+  <meta name="description" content="正片 9 条重磅头条（谷歌三星 AI 眼镜 / DeepSeek 估值 / Nscale 450 亿停建 / HappyWan 45 秒 / Nano Banana 3 / iDroid）＋ 11 条安全与开源加餐，全 20 条图文原链。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/zh/ep03/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/ep03/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/ep03/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/ep03/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ep#03：谷歌 AI 眼镜、DeepSeek 估值、450 亿停建｜半个内行资料库">
+  <meta property="og:description" content="正片 9 条重磅头条（谷歌三星 AI 眼镜 / DeepSeek 估值 / Nscale 450 亿停建 / HappyWan 45 秒 / Nano Banana 3 / iDroid）＋ 11 条安全与开源加餐，全 20 条图文原链。">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/zh/ep03/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/ep03-01.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ep#03：谷歌 AI 眼镜、DeepSeek 估值、450 亿停建｜半个内行资料库">
+  <meta name="twitter:description" content="正片 9 条重磅头条（谷歌三星 AI 眼镜 / DeepSeek 估值 / Nscale 450 亿停建 / HappyWan 45 秒 / Nano Banana 3 / iDroid）＋ 11 条安全与开源加餐，全 20 条图文原链。">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/ep03-01.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ep#03｜谷歌三星 AI 眼镜开卖 ＋ DeepSeek 2500 亿估值 ＋ 450 亿算力停建（20 条图文资料）", "description": "正片 9 条重磅头条（谷歌三星 AI 眼镜 / DeepSeek 估值 / Nscale 450 亿停建 / HappyWan 45 秒 / Nano Banana 3 / iDroid）＋ 11 条安全与开源加餐，全 20 条图文原链。", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "zh-Hans", "image": "https://halfinsider.github.io/drops/assets/img/ep03-01.webp", "author": {"@type": "Organization", "name": "半个内行 Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/zh/">半个内行<span>资料库</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/zh/">全部资料</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">B站</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">抖音</a>
+        <a href="https://www.zhihu.com/people/halfinsider" target="_blank" rel="noopener noreferrer">知乎</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><a href="https://halfinsider.github.io/drops/ep03/" title="Switch to English">EN</a><span class="active">中文</span></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill">2026-12-11 · #03 · Ep#03 · 20 条图文资料</span>
+<h1>Ep#03｜谷歌三星 AI 眼镜开卖 ＋ DeepSeek 2500 亿估值 ＋ 450 亿算力停建（20 条图文资料）</h1>
+<p class="lead">正片 9 条重磅头条（谷歌三星 AI 眼镜 / DeepSeek 估值 / Nscale 450 亿停建 / HappyWan 45 秒 / Nano Banana 3 / iDroid）＋ 11 条安全与开源加餐，全 20 条图文原链。</p>
+<div class="watch-bar"><span class="wl-lbl">观看本期原片：</span><a class="watch-btn" href="https://www.youtube.com/shorts/MFh0gzSwkwg" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7717992469887225106" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7717991970538392832" target="_blank" rel="noopener noreferrer">抖音 ↗</a></div>
+<h2>一、本期视频正片精讲（9 条核弹头条）</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-01.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-01.webp" alt="谷歌 × 三星 Gemini AI 智能眼镜「Intelligent Eyewear」全球开售" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#01</span>
+                  <span class="drop-tag">消费硬件 · 正式开售</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">谷歌 × 三星 Gemini AI 智能眼镜「Intelligent Eyewear」全球开售</h3>
+                <p class="drop-summary">谷歌联手三星并引入潮牌 Gentle Monster 与 Warby Parker，于 12 月 10 日正式开售首批 30 款无屏轻量 AI 智能眼镜，首发美国与韩国市场。整机舍弃厚重光波导屏幕，走「日常潮框＋语音交互＋第一视角相机」路线，全面接入 Google Gemini 多模态能力。</p>
+                <p class="drop-metric">一手硬数据：重量约 41 克｜12MP HDR 相机（最高 3K 视频＋隐私提示灯）｜高通 Snapdragon AR1 + Android XR｜70+ 语种实时翻译｜单次续航 9 小时（充电盒总计 72 小时）｜Warby Parker $395 起、Gentle Monster $449–$489</p>
+                <p class="drop-caveat">核验边界：首发仅限美韩，国内暂未官宣行货；无镜片内显，全部交互依赖开放式扬声器与语音。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/" target="_blank" rel="noopener noreferrer">Google 官方博客（10 项开售玩法） ↗</a><a class="src-pill" href="https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world" target="_blank" rel="noopener noreferrer">Samsung 全球新闻室官方通稿 ↗</a><a class="src-pill" href="https://www.youtube.com/watch?v=I2sij2iuXrc" target="_blank" rel="noopener noreferrer">Android 官方发布演示视频 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-02.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-02.webp" alt="路透独家：DeepSeek 拟以约 2,500 亿美元估值冲刺上交所科创板 IPO" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#02</span>
+                  <span class="drop-tag">资本震动 · 外媒独家</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">路透独家：DeepSeek 拟以约 2,500 亿美元估值冲刺上交所科创板 IPO</h3>
+                <p class="drop-summary">路透社 12 月 10 日引述两位知情人士独家披露，中国大模型领军企业 DeepSeek 正评估在上海证券交易所科创板启动首次公开募股，目标估值高达约 2,500 亿美元（约合人民币 1.67 万亿元），计划最晚于 2027 年 2 月 6 日前递交上市材料，并力争 2027 年年中挂牌。</p>
+                <p class="drop-metric">一手硬数据：目标估值 ~$250B｜对比 2026 年 6 月融资（$7.4B / 估值 ~$52B）翻近 5 倍｜对比 10 月融资（超千亿元 / 估值 ~$90B）涨近 3 倍｜节点：最晚 2027-02-06 递表、2027 年中挂牌</p>
+                <p class="drop-caveat">核验边界：【重要口径】截至 12-10 DeepSeek 官方尚未回应，亦未正式递表；信源明确强调估值与时间表未定稿、随市况变动，严禁当作投资建议。</p>
+                <div class="drop-links"><a class="src-pill" href="https://maccus.fr/en/deepseek-ipo-250-billion/" target="_blank" rel="noopener noreferrer">路透独家要点全文整理（MACCUS） ↗</a><a class="src-pill" href="https://news.ycombinator.com/item?id=50842707" target="_blank" rel="noopener noreferrer">Hacker News 339 分高热讨论原帖 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-03.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-03.webp" alt="Nscale 紧急叫停 Anthropic 450 亿美元算力中心 ＋ 马斯克称「AI 债务危机已来」" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#03</span>
+                  <span class="drop-tag">算力警报 · 市场动荡</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Nscale 紧急叫停 Anthropic 450 亿美元算力中心 ＋ 马斯克称「AI 债务危机已来」</h3>
+                <p class="drop-summary">英国高增长算力云服务商（neocloud）Nscale 宣布，因项目融资受阻与信贷市场收紧，暂停位于美国西弗吉尼亚州的旗舰园区 Monarch Compute Campus 施工——该园区原为核心承载与 Anthropic 的 6 年 450 亿美元算力协议。同时 Nscale 取消了 16.5 亿美元收购 Anyscale 的交易并推迟 IPO。消息一出，网友在 X 追问马斯克是否迎来 AI 算力债务危机，马斯克直接回复「It&#x27;s already here」。</p>
+                <p class="drop-metric">一手硬数据：涉及算力大单：$45B（6 年）｜取消收购 Anyscale：$1.65B｜预期重启融资目标：2027 Q1｜当日 CoreWeave、Nebius 等美股算力板块集体承压</p>
+                <p class="drop-caveat">核验边界：Nscale 表示为阶段性缓建而非永久取消，仍计划在 2027 年第一季度完成融资后复工。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.siliconrepublic.com/business/nscale-halts-data-centre-build-for-anthropic-amid-cash-troubles" target="_blank" rel="noopener noreferrer">Silicon Republic 完整事件报道 ↗</a><a class="src-pill" href="https://www.youtube.com/watch?v=-v743m1zgeQ" target="_blank" rel="noopener noreferrer">Bloomberg Tech 官方新闻播报视频 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-04.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-04.webp" alt="《时代》评 Anthropic CEO 为年度人物 ＋ 直呛黄仁勋扎克伯格 ＋ 自训练风险升档" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#04</span>
+                  <span class="drop-tag">巨头交锋 · 风险升档</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">《时代》评 Anthropic CEO 为年度人物 ＋ 直呛黄仁勋扎克伯格 ＋ 自训练风险升档</h3>
+                <p class="drop-summary">《时代》周刊 12 月 10 日正式将 Anthropic 联合创始人兼 CEO Dario Amodei 评为「2026 年度人物」，称其为兼具前沿推进与风险预警的「AI 时代先知」。同一周，Amodei 在专访中公开点名批评黄仁勋、扎克伯格等传统芯片与软件领袖，认为他们把前沿 AI 安全简单等同于传统软件「修 bug」，低估了前沿模型的不可预测性；与此同时，Anthropic 正式更新风险报告，将「AI 自动化研发/自我训练下一代模型」的灾难风险由「低」上调至「不确定」。</p>
+                <p class="drop-metric">一手硬数据：AI 自动化研发灾难风险：由 Low（低）→ Uncertain（不确定）｜失配（Misalignment）风险：维持 Low 但明确标注「较 8 月上升」｜应对：新前沿模型预训练推迟至明年 1 月并加严集群管控</p>
+                <p class="drop-caveat">核验边界：Anthropic 明确指出将风险评为「不确定」不等于「中/高风险」，当前尚无实际安全事故发生。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener noreferrer">Anthropic 官方风险评估更新原文 ↗</a><a class="src-pill" href="https://www.youtube.com/watch?v=owfR2IAV-dk" target="_blank" rel="noopener noreferrer">TIME 官方 2026 年度人物专题视频 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-05.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-05.webp" alt="微软总裁 Brad Smith 严厉警告：水、粮、电网或 60 天内遭 AI 网络冲击" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#05</span>
+                  <span class="drop-tag">安全预警 · 高管发声</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">微软总裁 Brad Smith 严厉警告：水、粮、电网或 60 天内遭 AI 网络冲击</h3>
+                <p class="drop-summary">微软总裁布拉德·史密斯（Brad Smith）12 月 10 日发布 65 页 AI 安全白皮书并接受《财富》与 CNBC 专访，罕见给出具体时间窗口警告：前沿 AI 能力失控演进的速度已经快过人类建立控制机制的速度，近期最可能率先发生的安全事故，是供水、食品供应链与电网等关键民生基础设施遭自动化 AI 网络攻击，甚至可能在未来 60 天内出现。</p>
+                <p class="drop-metric">一手硬数据：安全白皮书体量：65 页｜点名高危领域：供水、粮食供应链、电力网格｜预警窗口：未来 60 天内｜主张：对高危前沿 AI 引入类似核技术级别的强制安全监管</p>
+                <p class="drop-caveat">核验边界：【重要口径】此表述为微软总裁的风险预警判断，并非已经发生的真实基础设施中断事件。</p>
+                <div class="drop-links"><a class="src-pill" href="https://fortune.com/2026/12/10/microsoft-brad-smith-interview-ai-safety-accident-risk/" target="_blank" rel="noopener noreferrer">Fortune 12-10 独家专访全文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-06.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-06.webp" alt="谷歌官宣首份商用实体量子计算机合同：直接搬进 MIT 校园" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#06</span>
+                  <span class="drop-tag">量子计算 · 首单落地</span>
+                  <span class="drop-date">2026-12-09</span>
+                </div>
+                <h3 class="drop-title">谷歌官宣首份商用实体量子计算机合同：直接搬进 MIT 校园</h3>
+                <p class="drop-summary">Google Quantum AI 创始人兼副总裁 Hartmut Neven 宣布，谷歌与麻省理工学院（MIT）签下首份多年期商业合同——不再局限于圣巴巴拉机房的纯云端访问，而是首次把一台实体最先进超导量子计算系统直接交付安装到 MIT 剑桥校区新建的 Quantum Systems Laboratory（Building 39）。</p>
+                <p class="drop-metric">一手硬数据：装机启动：2027 年｜实验室全面投运：2028 年｜合约亮点：内置持续硬件升级条款，随谷歌下一代量子芯片演进同步换代｜用途：强关联量子系统、材料化学、清洁能源与量子纠错</p>
+                <p class="drop-caveat">核验边界：系统面向科研机构专用，离大规模通用容错量子计算仍有数年工程路线要走。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/" target="_blank" rel="noopener noreferrer">Google 官方博客（Hartmut Neven 署名公告） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-07.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-07.webp" alt="阿里发布视频大模型 HappyWan：单次直出 45 秒一镜到底＋70 个参考素材" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#07</span>
+                  <span class="drop-tag">视频大模型 · 45 秒直出</span>
+                  <span class="drop-date">2026-12-08</span>
+                </div>
+                <h3 class="drop-title">阿里发布视频大模型 HappyWan：单次直出 45 秒一镜到底＋70 个参考素材</h3>
+                <p class="drop-summary">阿里巴巴 ATH 多模态生成实验室（整合原 Wan 与 HappyHorse 团队）正式发布新一代全模态视频大模型 HappyWan。它突破行业普遍 5–10 秒的生成上限，支持单次直出最长 45 秒连续多镜视频，同时原生生成同步对白、配乐与环境音效，并支持最多 70 个图文音视频参考输入。</p>
+                <p class="drop-metric">一手硬数据：单次时长：2–45 秒（较 Wan 3.0 提升 50%）｜参考上限：70 个（50 张图 + 10 段视频 + 10 段音频）｜语种与方言：30+ 种原生口型同步｜画质：480p / 720p / 1080p 多比例｜接入：阿里云 Model Studio、ComfyUI、fal.ai、Runway</p>
+                <p class="drop-caveat">核验边界：当前 HappyWan 以云端 API 与平台托管为主，暂未像早期 Wan 系列那样开放开源权重。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.alibabacloud.com/help/en/model-studio/happywan" target="_blank" rel="noopener noreferrer">阿里云 Model Studio 官方模型文档 ↗</a><a class="src-pill" href="https://www.youtube.com/watch?v=bXCyc3V1hOw" target="_blank" rel="noopener noreferrer">HappyWan AI 官方发布影片 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-08.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-08.webp" alt="谷歌 Nano Banana 3 正式上线：单图秒拆图层、按色号换色、按字体名改字" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#08</span>
+                  <span class="drop-tag">AI 设计革新 · 原生图层</span>
+                  <span class="drop-date">2026-12-08</span>
+                </div>
+                <h3 class="drop-title">谷歌 Nano Banana 3 正式上线：单图秒拆图层、按色号换色、按字体名改字</h3>
+                <p class="drop-summary">谷歌正式推出新一代图像模型 Nano Banana 3，直击 AI 生图最大痛点——「想改一个角落就得整张重画」。新模型原生支持对象隔离编辑与自动图层拆分（背景、主体、文字完全分离），可按精准 Hex 色号改色、按指定字体名替换文字、输出透明底 PNG 与可编辑 SVG，并支持升至 4K/8K。</p>
+                <p class="drop-metric">一手硬数据：原生分辨率：1K / 2K，可升至 4K / 8K｜输出格式：透明底 PNG、可编辑 SVG 与分层元素｜安全标识：内置 SynthID + C2PA｜落地生态：Gemini App、Adobe、Figma Weave、ComfyUI、Unreal 与 API</p>
+                <p class="drop-caveat">核验边界：不同谷歌产品与订阅档位开放的高级编辑能力存在差异；HN 社区盲投 60% 偏好 v3 属网友样本而非官方跑分。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Google 官方发布博客全文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-09.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-09.webp" alt="开源黑马 iDroid 两天狂飙 5,200+★：安卓装 App 不刷机一分钟跑原版 iOS" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#09</span>
+                  <span class="drop-tag">极客爆款 · 跨生态黑科技</span>
+                  <span class="drop-date">2026-12-09</span>
+                </div>
+                <h3 class="drop-title">开源黑马 iDroid 两天狂飙 5,200+★：安卓装 App 不刷机一分钟跑原版 iOS</h3>
+                <p class="drop-summary">知名 Android 底层开发者 tiann 开源项目 iDroid，发布两天内在 GitHub 暴涨超 5,200 星。只需在安卓手机上安装一个普通 App，无需解锁 Bootloader、无需刷机、无需 root，不到 1 分钟即可启动完整未修改版 iOS 桌面，甚至直接运行《Sneaky Sasquatch》等苹果游戏。</p>
+                <p class="drop-metric">一手硬数据：热度：发布 2 天突破 5,200+ GitHub Stars｜启动耗时：&lt; 1 分钟进 iOS 主屏｜门槛：0 刷机、0 root｜状态：早期实验性开发版本</p>
+                <p class="drop-caveat">核验边界：【安全提醒】作者明确提示项目尚处早期开发阶段，存在兼容性与数据稳定性风险，切勿在日常主力手机上尝试。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/tiann/iDroid" target="_blank" rel="noopener noreferrer">GitHub 官方开源仓库 tiann/iDroid ↗</a></div>
+              </div>
+            </article>
+            </div><h2>二、视频时长有限未讲完的加餐猛料（11 条）</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-10.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-10.webp" alt="TeamViewer 爆出满分 10.0 远程代码执行漏洞（TV-2026-1017）" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#10</span>
+                  <span class="drop-tag">必看安全 · CVSS 10.0</span>
+                  <span class="drop-date">2026-12-07</span>
+                </div>
+                <h3 class="drop-title">TeamViewer 爆出满分 10.0 远程代码执行漏洞（TV-2026-1017）</h3>
+                <p class="drop-summary">远程桌面巨头 TeamViewer 发布最高级安全通告 TV-2026-1017（CVE-2026-125690），披露其客户端存在高危漏洞链，攻击者可经网络直接在受害者电脑上执行任意代码，CVSS 评分打满 10.0 分。</p>
+                <p class="drop-metric">一手硬数据：CVSS 危级：10.0 / 10.0（满分严重）｜官方安全修复版本：桌面客户端 15.84.7 及以上｜移动端：前往应用商店升最新版｜现状：暂未发现大规模野外利用</p>
+                <p class="drop-caveat">核验边界：请务必从官方客户端更新入口或官网下载升级，切勿点击来路不明的第三方补丁链接。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener noreferrer">TeamViewer 官方安全通告 TV-2026-1017 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-11.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-11.webp" alt="GitHub 复盘 5 月大安全事件：恶意扩展盗走 4,300 个内部仓、波及签名私钥" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#11</span>
+                  <span class="drop-tag">安全复盘 · 供应链入侵</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">GitHub 复盘 5 月大安全事件：恶意扩展盗走 4,300 个内部仓、波及签名私钥</h3>
+                <p class="drop-summary">GitHub 12 月 10 日发布 2026 年 5 月安全事件完整复盘：起因是一名员工笔记本误装恶意版本的 Nx Console v18.95.0 扩展，导致 GitHub CLI OAuth 令牌被窃；攻击者随后拷走约 4,300 个 GitHub 内部仓库，并在 11 个内部仓跑未授权 Actions 抽取密钥，波及 GitHub Enterprise Server（GHES）更新包签名私钥。</p>
+                <p class="drop-metric">一手硬数据：被拷走内部仓：约 4,300 个｜未授权 Actions：11 个内部仓｜自动检出耗时：约 85 分钟｜企业客户排查重点：Nx Console v18.95.0 与 GHES GPG 公钥轮换</p>
+                <p class="drop-caveat">核验边界：GitHub 确认所有外部客户的企业、组织及代码仓库均未被访问，少量涉及运营联系信息的企业客户已获单独通知。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/" target="_blank" rel="noopener noreferrer">GitHub 官方安全博客复盘全文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-12.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-12.webp" alt="Zyphra 开源 ZAYA1.5-8B-Diffusion：仅激活 1.3B 追平 3–4 倍大模型、快 2.1×" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#12</span>
+                  <span class="drop-tag">开源架构 · 扩散语言模型</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Zyphra 开源 ZAYA1.5-8B-Diffusion：仅激活 1.3B 追平 3–4 倍大模型、快 2.1×</h3>
+                <p class="drop-summary">Zyphra 开源自投机扩散语言模型 ZAYA1.5-8B-Diffusion（Apache-2.0 商用友好）：在一个前向计算中先用 masked diffusion 起草整块 token，再用因果注意力自回归校验提交，既保留自回归质量分布又成倍提速，vLLM Day-0 原生支持。</p>
+                <p class="drop-metric">一手硬数据：总参 8.8B / 激活仅 1.3B｜SWE-bench Verified 61.1%（追平大 3–4 倍竞品）｜LiveCodeBench v6 77.3%｜B200 单请求 ~1,200 tok/s｜1–64 并发较自回归提速 1.7–2.1×（128 并发 25,000+ tok/s）</p>
+                <p class="drop-caveat">核验边界：2.1× 加速为同权重下自投机对比自回归的官方口径；官方暂未公布消费级 4090/5090 实测速度。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion" target="_blank" rel="noopener noreferrer">Zyphra 官方发布页与 16 项基准表 ↗</a><a class="src-pill" href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" target="_blank" rel="noopener noreferrer">Hugging Face 官方开源权重卡 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-13.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-13.webp" alt="英伟达开源 Nemotron 25 万亿 token 训练数据：72 个数据集＋五年投 260 亿美元" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#13</span>
+                  <span class="drop-tag">真·全开源 · 训练数据</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">英伟达开源 Nemotron 25 万亿 token 训练数据：72 个数据集＋五年投 260 亿美元</h3>
+                <p class="drop-summary">英伟达在 Hugging Face 放出重磅开源：不只是放权重，而是把 Nemotron 3/3.5 家族背后的 72 个完整训练数据集全部公开（含 17 项预训练、67 项后训练/Agent 工具调用与 32 项 NeMo Gym 强化学习数据），成为 Mozilla 复盘 16 个主流发布中唯一放出完整训练数据的模型家族。</p>
+                <p class="drop-metric">一手硬数据：数据集总数：72 个 HF 数据集｜训练量：Nano/Super 各约 25 万亿 token、Ultra 约 20 万亿 token｜Artificial Analysis 开放度得分：83 / 100｜生态投入规划：5 年 260 亿美元</p>
+                <p class="drop-caveat">核验边界：各子数据集许可协议随对应 dataset card 而异，图像数据采用标注＋指针方式放出，商用前需逐卡核对。</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models" target="_blank" rel="noopener noreferrer">Hugging Face 英伟达官方技术博客 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-14.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-14.webp" alt="OpenAI 今日正式退役旧版标准/高级语音模式，全量切换全双工 Live 语音" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#14</span>
+                  <span class="drop-tag">产品变局 · 今日生效</span>
+                  <span class="drop-date">2026-12-11</span>
+                </div>
+                <h3 class="drop-title">OpenAI 今日正式退役旧版标准/高级语音模式，全量切换全双工 Live 语音</h3>
+                <p class="drop-summary">OpenAI 宣布于 2026 年 12 月 11 日正式下线 ChatGPT 沿用多时的 Standard Voice 与 Advanced Voice 模式，所有用户自动统一迁移至基于全双工架构的 Live 实时语音体验（GPT-Live），支持自然打断插话、更低延迟与实时情绪感知。</p>
+                <p class="drop-metric">一手硬数据：正式退役日期：2026-12-11（今日生效）｜迁移范围：ChatGPT 全平台语音入口｜核心升级：全双工随时插话打断、统一语音底座</p>
+                <p class="drop-caveat">核验边界：部分区域与旧版客户端可能分批完成界面切换，请更新至最新 ChatGPT App。</p>
+                <div class="drop-links"><a class="src-pill" href="https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI 官方帮助中心退役公告 ↗</a><a class="src-pill" href="https://www.techradar.com/ai-platforms-assistants/openai-retires-chatgpt-standard-and-advanced-voice-tomorrow-here-is-everything-you-need-to-know" target="_blank" rel="noopener noreferrer">TechRadar 12-10 完整变化解读 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-15.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-15.webp" alt="特斯拉 2026 圣诞大更新推送：FSD v15「Reality View」＋ Grok 下放老款车" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#15</span>
+                  <span class="drop-tag">智能车大更 · 圣诞特辑</span>
+                  <span class="drop-date">2026-12-09</span>
+                </div>
+                <h3 class="drop-title">特斯拉 2026 圣诞大更新推送：FSD v15「Reality View」＋ Grok 下放老款车</h3>
+                <p class="drop-summary">特斯拉正式揭晓并开始推送年度重头戏 2026 Holiday Update（版本号 2026.44.25.5 等），核心包含面向 HW4 车型的 FSD v15 全新 3D 实景可视化界面「Reality View」，以及把 xAI 旗下的 Grok 语音车机助手正式下放给搭载老款 Intel 芯片的 Model 3 / Model Y 车主。</p>
+                <p class="drop-metric">一手硬数据：核心大件：FSD v15 + Reality View 实景渲染（HW4）｜老车主福利：Intel 芯片 Model 3 / Y 解锁 Grok 语音助手｜另含自定义车身贴花与新版圣诞模式</p>
+                <p class="drop-caveat">核验边界：FSD v15 与 Grok 车机功能因各地区法规与硬件版本（HW3/HW4）存在分批推送差异。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.notateslaapp.com/news/5156/tesla-announces-2026-holiday-update-fsd-v15-grok-on-intel-car-decals-more" target="_blank" rel="noopener noreferrer">Not a Tesla App 2026 圣诞更新完整清单 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-16.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-16.webp" alt="Meta 开源通用脑信号模型 Universal Brain ＋ 个人 AI「Muse」接入 Messenger" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#16</span>
+                  <span class="drop-tag">前沿交互 · 脑机＋社交 AI</span>
+                  <span class="drop-date">2026-12-09</span>
+                </div>
+                <h3 class="drop-title">Meta 开源通用脑信号模型 Universal Brain ＋ 个人 AI「Muse」接入 Messenger</h3>
+                <p class="drop-summary">Meta 本周双线齐发：研究侧开源 Universal Brain Model，首次用单一统一编码器同时处理 EEG、MEG、iEEG、fMRI、fNIRS 五种不同脑信号，预训练 11.3 万小时脑数据；消费侧宣布个人 AI 智能体 Muse 在登陆 WhatsApp 与 Instagram 后，正式全面接入 Facebook 与 Messenger 聊天。</p>
+                <p class="drop-metric">一手硬数据：脑模型训练数据：113,000 小时｜NeuralBench 74 项任务 60 模型全设备第一｜参数档位：1.6M–85M（308M 待发）｜代码 MIT / 权重 CC BY-NC 4.0 非商用</p>
+                <p class="drop-caveat">核验边界：Universal Brain 权重仅限非商业研究使用（CC BY-NC 4.0），代码为 MIT 协议。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener noreferrer">Meta Universal Brain 官方 GitHub 仓库 ↗</a><a class="src-pill" href="https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/" target="_blank" rel="noopener noreferrer">TechCrunch：Meta Muse 登陆 Messenger 报道 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-17.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-17.webp" alt="谷歌升级 SynthID Detector ＋ Verify AI API 正式商用：一站查多厂 AI 水印" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#17</span>
+                  <span class="drop-tag">内容防伪 · 全网通查</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">谷歌升级 SynthID Detector ＋ Verify AI API 正式商用：一站查多厂 AI 水印</h3>
+                <p class="drop-summary">谷歌宣布升级内容真实性核验工具 SynthID Detector，现可同时检测不可见 SynthID 数字水印与行业标准 C2PA Content Credentials，覆盖图片、视频与音频；更关键的是打破单一厂商壁垒，支持合并识别 OpenAI、NVIDIA、Apple、Kakao 及新加入伙伴 HeyGen 的 AI 标识，同时 Google Cloud Verify AI API 正式 GA。</p>
+                <p class="drop-metric">一手硬数据：支持范围：Google + OpenAI + NVIDIA + Apple + Kakao + HeyGen｜核验维度：隐形水印 + C2PA 凭证双查｜API 状态：Verify AI API 正式商用（目前限图片）</p>
+                <p class="drop-caveat">核验边界：Verify AI API 目前仅支持图片检测，视频与音频暂限于网页端；且「未检出水印」仅代表无有效标识，不绝对等同于实拍。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/" target="_blank" rel="noopener noreferrer">Google 官方博客 SynthID Detector 更新原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-18.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-18.webp" alt="谷歌发布 Gemini Transcribe 1 &amp; Live 1：8 小时录音一次转完＋88 语种实时字幕" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#18</span>
+                  <span class="drop-tag">语音工具 · 超长转写</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">谷歌发布 Gemini Transcribe 1 &amp; Live 1：8 小时录音一次转完＋88 语种实时字幕</h3>
+                <p class="drop-summary">谷歌一口气推出两款专用语音转写模型：批量版 Gemini Transcribe 1 专攻超长录音，单次可吞下最长 8 小时完整音频并支持 93 种语言与精准说话人分离；实时流式版 Transcribe Live 1 则覆盖 88 种语言低延迟实时出字，直面 Whisper 与各大语音 API。</p>
+                <p class="drop-metric">一手硬数据：单次音频上限：8 小时（Transcribe 1）｜语种覆盖：批量 93 种 / 实时 88 种（Live 1）｜说话人分离：15 分钟内录音可准确区分最多 8 人</p>
+                <p class="drop-caveat">核验边界：注意区分：8 小时与 93 语种属于 Transcribe 1，88 语种实时字幕属于姊妹模型 Transcribe Live 1。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener noreferrer">Google 官方 Gemini Transcribe 1 博客原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-19.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-19.webp" alt="OpenRouter《State of AI 2026》年报：79% AI 流量已是智能体自己跑的" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#19</span>
+                  <span class="drop-tag">行业年报 · 真实用量</span>
+                  <span class="drop-date">2026-12-08</span>
+                </div>
+                <h3 class="drop-title">OpenRouter《State of AI 2026》年报：79% AI 流量已是智能体自己跑的</h3>
+                <p class="drop-summary">全球最大多模型聚合路由平台 OpenRouter 发布 2026 年度实测报告，基于 3.13 千万亿 token、2,090 亿次真实调用揭示惊人拐点：11 月平台上 79% 的 token 消耗已来自自主运行的 AI Agent 而非人类手打对话；开源权重用量一周内冲上 78%，但闭源模型仍拿走约 75% 的实际付费收入。</p>
+                <p class="drop-metric">一手硬数据：年总吞吐：3.13 千万亿 token（同比暴涨 25×）｜Agent 占比：79%（单请求 86,200 token vs 人类 3,500）｜新模型迭代：84% 流量涌向发布不足 3 个月的新模型｜同模型 50 家供应商价差高达 17×</p>
+                <p class="drop-caveat">核验边界：样本来自 OpenRouter 开发者聚合平台，偏向极客与企业 API 调用结构，不代表全网消费级 App 占比。</p>
+                <div class="drop-links"><a class="src-pill" href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener noreferrer">OpenRouter《State of AI 2026》官方完整报告 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep03-20.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep03-20.webp" alt="英国 AI 安全研究所（UK AISI）实测：国产开源 Kimi K3.1 Pro 网络攻防追平闭源 Claude" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#20</span>
+                  <span class="drop-tag">攻防实测 · 开源追平闭源</span>
+                  <span class="drop-date">2026-12-08</span>
+                </div>
+                <h3 class="drop-title">英国 AI 安全研究所（UK AISI）实测：国产开源 Kimi K3.1 Pro 网络攻防追平闭源 Claude</h3>
+                <p class="drop-summary">英国政府下属 AI 安全研究所（UK AISI）公布全新高难度网络攻防靶场实测结果：中国开源权重模型 Kimi K3.1 Pro 在 Doing Life 与 Advanced 靶场上的整体表现已与闭源前沿标杆 Claude Mythos 5 相当，且无需任何越狱或修改权重、全程零拒答。同期 DeepMind 也联合 EMBL-EBI 放出 1.5 亿条 AlphaFold 人类细胞激酶开关预测。</p>
+                <p class="drop-metric">一手硬数据：Doing Life 靶场：Kimi 3/10 次解出（均步 20/23）vs Claude 2/10 次（19/23）｜DL Advanced：Kimi 1/10 vs Claude 0/10｜Zero Energy：两者 12 次均 0 解｜单次成功攻击 API 均价：约 $42｜开闭源差距：约 4–7 个月</p>
+                <p class="drop-caveat">核验边界：每个靶场仅跑 10–12 次尝试且环境无真人防守，AISI 结论为「成绩相当（comparable）」，严禁夸大为全面碾压。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener noreferrer">UK AISI 官方靶场评测报告全文 ↗</a></div>
+              </div>
+            </article>
+            </div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/zh/gpt63-astra/"><span class="p-dir">← 更新一期</span><span class="p-ttl">2026-12-12 · GPT-6.3 Astra 核验（省 4.3 倍＋3 隐患）</span></a><a href="https://halfinsider.github.io/drops/zh/ep02/" style="text-align:right"><span class="p-dir">更早一期 →</span><span class="p-ttl">2026-12-04 · Ep#02：NSA 后量子警报 ＋ Qwen4 本地直跑</span></a></nav>
+
+    <footer>
+      <span>半个内行 Half Insider (@halfinsider) · 一手验真前沿科技与开源实测</span>
+      <span>零追踪脚本 · GitHub Pages 静态托管</span>
+    </footer>
+  </main>
+  
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen4-35B 单卡 5090 实测（43 组）｜半个内行资料库</title>
+  <meta name="description" content="三引擎 1M 横评、4-bit vs 8-bit 616 题实证、一键复制 Basalt 参数、AI Agent 自动部署提示词与 13 个社区微调盲测榜。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/zh/qwen4-5090/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/qwen4-5090/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/qwen4-5090/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/qwen4-5090/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Qwen4-35B 单卡 5090 实测（43 组）｜半个内行资料库">
+  <meta property="og:description" content="三引擎 1M 横评、4-bit vs 8-bit 616 题实证、一键复制 Basalt 参数、AI Agent 自动部署提示词与 13 个社区微调盲测榜。">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/zh/qwen4-5090/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/qwen4-thumb.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qwen4-35B 单卡 5090 实测（43 组）｜半个内行资料库">
+  <meta name="twitter:description" content="三引擎 1M 横评、4-bit vs 8-bit 616 题实证、一键复制 Basalt 参数、AI Agent 自动部署提示词与 13 个社区微调盲测榜。">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/qwen4-thumb.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Qwen4-35B 单卡 RTX 5090 实测：43 组配置、抄作业参数与 13 社区微调榜", "description": "三引擎 1M 横评、4-bit vs 8-bit 616 题实证、一键复制 Basalt 参数、AI Agent 自动部署提示词与 13 个社区微调盲测榜。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "zh-Hans", "image": "https://halfinsider.github.io/drops/assets/img/qwen4-thumb.webp", "author": {"@type": "Organization", "name": "半个内行 Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/zh/">半个内行<span>资料库</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/zh/">全部资料</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">B站</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">抖音</a>
+        <a href="https://www.zhihu.com/people/halfinsider" target="_blank" rel="noopener noreferrer">知乎</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><a href="https://halfinsider.github.io/drops/qwen4-5090/" title="Switch to English">EN</a><span class="active">中文</span></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill lime">2026-12-13 · #05 · 单卡 5090 深度实测</span>
+<h1>Qwen4-35B-A3B 单卡 RTX 5090 实测指南：43 组配置、抄作业参数与 13 社区微调榜</h1>
+<p class="lead">两天一夜单张 RTX 5090 32GB 原生 Windows 真机实测：跑完 43 组三引擎配置（5 组加载直接失败）、1M 上下文 49.6 秒冷预填、追问 0.115 秒秒回，附一键抄作业参数、AI Agent 自动部署提示词与 13 个社区微调盲测红黑榜。</p>
+<div class="watch-bar"><span class="wl-lbl">观看本期原片：</span><a class="watch-btn" href="https://youtu.be/cfw8C4vCKmE" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7718489707281206536" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7718490251370433843" target="_blank" rel="noopener noreferrer">抖音 ↗</a></div>
+<div class="gallery hero-first">
+  <figure class="shot"><a href="../../assets/img/qwen4-thumb.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/img/qwen4-thumb.webp" alt="Qwen4-35B-A3B 官方主图"></a><figcaption>Qwen4-35B-A3B 硬盘实占 57B（35B MoE/激活 3B + ~20B n-gram 查表 + 2B MTP），加 <code>--mmap-experts</code> 后 64GB 内存即可稳跑 1M。</figcaption></figure>
+  <figure class="shot"><a href="../../assets/img/qwen4-bench.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/img/qwen4-bench.webp" alt="Qwen4 官方前沿基准对比"></a><figcaption>官方 Frontier List 多维度基准对比（Terminal-Bench / AutomationBench / DeepSWE / HealthBench）。</figcaption></figure>
+  <figure class="shot"><a href="../../assets/img/qwen4-arch.webp" target="_blank" rel="noopener noreferrer"><img src="../../assets/img/qwen4-arch.webp" alt="Qwen4 架构图"></a><figcaption>Qwen4-35B-A3B 原生多模态稀疏 MoE 架构示意图。</figcaption></figure>
+</div>
+<div class="stats">
+  <div class="stat"><div class="stat-k">1M 冷预填</div><div class="stat-v">49.6s (21.1k/s)</div></div>
+  <div class="stat"><div class="stat-k">1M 二轮首字</div><div class="stat-v">0.115 秒</div></div>
+  <div class="stat"><div class="stat-k">1M 显存峰值</div><div class="stat-v">27.8 GiB</div></div>
+  <div class="stat"><div class="stat-k">综合冠军</div><div class="stat-v">560 / 616 (Shockem)</div></div>
+</div>
+<h2>1. RTX 5090 一键抄作业启动参数（Basalt v0.7.2 · MIT）</h2>
+<div class="prompt-box"><div class="prompt-head"><strong>实测最稳 1M 低内存启动命令</strong><button class="copy-btn" type="button" data-copy-target="q4-cmd">复制命令</button></div><pre id="q4-cmd">basalt.exe \
+  --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
+  --kv nvfp4 \
+  --max-context 1048576 \
+  --vision dynamic \
+  --video-max-tokens 229376 \
+  --ple-io direct \
+  --mmap-experts \
+  --ram-reserve-mib 14336 \
+  --drafter dflash2 \
+  --max-running 2 \
+  --temperature 1.0 --top-p 0.95 --top-k 20 --presence-penalty 0</pre></div>
+<div class="prompt-box"><div class="prompt-head"><strong>直接发给 Claude Code / Codex / Cursor 的一键自动部署提示词</strong><button class="copy-btn" type="button" data-copy-target="q4-agent">复制提示词</button></div><pre id="q4-agent">请帮我在本机 Windows 上部署 Qwen4-35B-A3B（RTX 5090 单卡方案），严格按以下已验证的最佳配置执行：
+1. 先检查本机 NVIDIA GPU 型号（必须为 RTX 50 系 Blackwell，若为 4090 请停止并改用社区 Seppia + Seal4 方案）与系统可用内存（建议 &gt;=64GB，若 &gt;=64GB 用 2 路并发，若仅 32-48GB 改用 1 路并发）。
+2. 从官方 GitHub (jesdga95/basalt) 下载 Basalt v0.7.2 Windows x64，并检查补齐 CUDA 13 运行库与 FFmpeg 9.1 shared DLL（放同目录，否则 MP4 视频输入会报 HTTP 400）。
+3. 从 Hugging Face 下载官方 NVFP4 Basalt 包（jesdga/Qwen4-35B-A3B-Basalt，或按需换 Shockem/Parasyte/shoemoney 社区版）到我指定的大空间磁盘目录。
+4. 编写一键启动脚本，参数强制包含：
+   --host 127.0.0.1 --port 8080 --kv nvfp4 --max-context 1048576
+   --vision dynamic --video-max-tokens 229376 --ple-io direct
+   --mmap-experts --ram-reserve-mib 14336 --drafter dflash2 --max-running 2
+   --temperature 1.0 --top-p 0.95 --top-k 20 --presence-penalty 0
+   （切勿使用 --resident-budget-gib 0，该参数会被引擎拒绝。）
+5. 启动后依次验证：GET /health 返回 loaded=true、发一条短文本与一条 Python 代码流式请求测速、核对显存占用与系统可用内存，并写一个对应的关闭释放脚本确保停机后显存归 0。</pre></div>
+<div class="caveat"><strong>关于 RTX 4090：</strong>Basalt 仅支持 50 系 Blackwell，4090 无法启动；社区 4090 主流走 Seppia + Seal4 4-bit KV，但同套 1M 配置在 5090 上峰值吃 29.4 GiB，24G 显存请适当降一档上下文或量化，勿直接照抄 5090 参数。</div>
+<h2>2. 三家 Windows 引擎 1M 同台横评（43 组精华 · 5 组起不来）</h2>
+<div class="tbl-wrap"><table><thead><tr><th>引擎（许可）</th><th>权重 / KV</th><th>显存峰值</th><th>1M 冷预填</th><th>1M 续写</th><th>二轮首字</th><th>原生 MP4</th><th>结论</th></tr></thead><tbody>
+<tr class="hl"><td><strong>Basalt v0.7.2 (MIT)</strong></td><td>NVFP4 / NVFP4</td><td><strong>27.8 GiB</strong></td><td><strong>49.6s (21.1k)</strong></td><td>254 tok/s</td><td>0.115s</td><td><strong>唯一支持（6/7–7/7）</strong></td><td><strong>5090 首选</strong></td></tr>
+<tr><td>Seppia v0.6.4 (BUSL)</td><td>UD-Q4_K_XL / Seal4</td><td>29.4 GiB</td><td>1m 43s (10.2k)</td><td><strong>292 tok/s</strong></td><td><strong>0.085s</strong></td><td>HTTP 400</td><td>续写快；8 路 503</td></tr>
+<tr class="warn"><td>Strata v0.2.29</td><td>Ultra / int8</td><td>31.1 GiB</td><td>9m 14s (1.9k)</td><td>40 tok/s</td><td>0.370s</td><td>假 200 丢视频 (0/7)</td><td>慢 5–11× 淘汰</td></tr>
+</tbody></table></div>
+<h2>3. 4-bit vs 8-bit 616 题实证（Basalt 1M）</h2>
+<div class="tbl-wrap"><table><thead><tr><th>权重格式</th><th>616 题得分</th><th>短代码峰值</th><th>1M 冷预填</th><th>显存峰值</th><th>结论</th></tr></thead><tbody>
+<tr class="hl"><td><strong>NVFP4 (4-bit)</strong></td><td><strong>552 / 616</strong></td><td><strong>610 tok/s</strong></td><td><strong>21,117 tok/s</strong></td><td><strong>27.8 GiB</strong></td><td><strong>主力推荐（0 可测掉智）</strong></td></tr>
+<tr><td>UD-Q4_K_XL</td><td>551 / 616</td><td>509 tok/s</td><td>14,693 tok/s</td><td>30.7 GiB</td><td>同智但预填慢 44%</td></tr>
+<tr class="warn"><td>Q8_0 (8-bit)</td><td>551 / 616</td><td>201 tok/s</td><td>6,396 tok/s</td><td>30.7 GiB</td><td>溢出到内存慢 3.3× 淘汰</td></tr>
+</tbody></table></div>
+<h2>4. 13 个社区热门微调盲测排行榜（同底座 Basalt 1M）</h2>
+<div class="tbl-wrap"><table><thead><tr><th>组别</th><th>作者 / 候选</th><th>量化</th><th>616 题</th><th>200 题</th><th>代码峰值</th><th>1M 预填</th><th>1M 找针</th><th>实测结论</th></tr></thead><tbody>
+<tr><td>基准</td><td><strong>Qwen4 官方原版</strong></td><td>NVFP4</td><td>552</td><td>176</td><td>610</td><td>21.1k</td><td>满分</td><td>原版对照</td></tr>
+<tr class="hl"><td>通用 #1</td><td><strong>Shockem</strong></td><td>NVFP4</td><td><strong>560</strong></td><td><strong>185</strong></td><td>515</td><td>20.1k</td><td><strong>满分</strong></td><td><strong>综合冠军（反超官方 8 分）</strong></td></tr>
+<tr><td>通用 #2</td><td>orcarouter</td><td>NVFP4</td><td>551</td><td>182</td><td>526</td><td>19.9k</td><td>满分</td><td>通用均衡强备选</td></tr>
+<tr><td>通用向</td><td>Heretic</td><td>Q4_K_M</td><td>550</td><td>185</td><td>516</td><td>12.9k</td><td>满分</td><td>200 题强；Q4 预填偏慢</td></tr>
+<tr><td>通用向</td><td>OpenUncensored</td><td>NVFP4</td><td>545</td><td>184</td><td>488</td><td>15.9k</td><td>满分</td><td>综合稳定</td></tr>
+<tr><td>通用向</td><td>AtomicChat</td><td>Q4_K_M</td><td>543</td><td>183</td><td>474</td><td>14.7k</td><td>满分</td><td>显存略高（30.1 GiB）</td></tr>
+<tr><td>通用向</td><td>dealignai</td><td>Q4_K_M</td><td>543</td><td>183</td><td>493</td><td>13.0k</td><td>满分</td><td>识图 11/12 强</td></tr>
+<tr><td>通用向</td><td>SC117</td><td>NVFP4</td><td>540</td><td>182</td><td>552</td><td>18.5k</td><td>满分</td><td>解码快，616 题略低</td></tr>
+<tr class="hl"><td>创作 #1</td><td><strong>Parasyte</strong></td><td>NVFP4</td><td>549</td><td>179</td><td>552</td><td>18.8k</td><td>4/6</td><td><strong>创作盲比冠军（37:20 / 40:18）</strong></td></tr>
+<tr class="hl"><td>创作 #2</td><td><strong>shoemoney</strong></td><td>Q4_K_M</td><td><strong>556</strong></td><td>182</td><td>549</td><td>12.6k</td><td><strong>满分</strong></td><td><strong>长文创作最稳</strong></td></tr>
+<tr><td>创作向</td><td>Unbound</td><td>NVFP4</td><td>547</td><td>179</td><td>551</td><td>18.5k</td><td>满分</td><td>NVFP4 快且稳</td></tr>
+<tr><td>创作向</td><td>StyleTune</td><td>Q4_K_M</td><td>543</td><td>182</td><td>498</td><td>13.0k</td><td>满分</td><td>转包需清 5 个 GGUF 键</td></tr>
+<tr><td>创作向</td><td>Jumping-Omni</td><td>Q4_K_M</td><td>536</td><td>180</td><td><strong>640</strong></td><td>13.0k</td><td>5/6</td><td>代码最快但智力略掉</td></tr>
+<tr class="warn"><td>避坑警示</td><td>RP-Uncensored</td><td>Q4_K_M</td><td><strong>528</strong></td><td><strong>173</strong></td><td>511</td><td>13.0k</td><td>4/6</td><td><strong>踩雷（掉 24 分且创作垫底）</strong></td></tr>
+</tbody></table></div>
+<h2>5. 四个实操避坑清单</h2>
+<ul class="clean">
+  <li><strong>610 tok/s 仅限写代码：</strong>同配置下写代码 610 tok/s，英文聊天 329，中文聊天仅 251（草稿模型猜代码更准）。</li>
+  <li><strong>前缀缓存只认原样前缀：</strong>同消息末尾追字会重算 55 秒，新开一轮追问 0.115 秒秒回。</li>
+  <li><strong>必改 <code>--max-running 2</code>：</strong>防止编程工具中途小请求冲掉长会话缓存（实测 5.3 万 token 命中 99.97%）。</li>
+  <li><strong>返回 200 不等于看了视频：</strong>Strata 静默丢视频（0/7）；Basalt 报 400 需把 FFmpeg 9.1 共享 DLL ＋ CUDA 13 运行库放进同目录。</li>
+</ul>
+<h2>6. 12 条官方与社区开源直链（全部实测 HTTP 200）</h2>
+<div class="drop-links"><a class="src-pill" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B 官方模型卡 ↗</a><a class="src-pill" href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener noreferrer">Basalt 推理引擎（MIT） ↗</a><a class="src-pill" href="https://github.com/jesdga95/basalt/blob/v0.7.2/docs/models/qwen4-35b-a3b.md" target="_blank" rel="noopener noreferrer">Basalt Qwen4 官方配置文档 ↗</a><a class="src-pill" href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt" target="_blank" rel="noopener noreferrer">Basalt 官方原版权重（NVFP4 / MXFP8） ↗</a><a class="src-pill" href="https://github.com/sfumato-ai/seppia" target="_blank" rel="noopener noreferrer">Seppia 推理引擎（BUSL-1.1） ↗</a><a class="src-pill" href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener noreferrer">Strata 推理引擎 ↗</a><a class="src-pill" href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener noreferrer">Unsloth Qwen4 GGUF 仓 ↗</a><a class="src-pill" href="https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2" target="_blank" rel="noopener noreferrer">RadixArk DFlash2 草稿模型 ↗</a><a class="src-pill" href="https://huggingface.co/Shockem/Qwen4-35B-A3B-Uncensored-NVFP4-Basalt" target="_blank" rel="noopener noreferrer">社区通用向冠军 Shockem ↗</a><a class="src-pill" href="https://huggingface.co/johnlockejrr/orcarouter-Qwen4-35B-A3B-abliterated-Basalt" target="_blank" rel="noopener noreferrer">社区通用向备选 orcarouter ↗</a><a class="src-pill" href="https://huggingface.co/Plaguekind/Qwen4-35B-A3B-Parasyte-basalt" target="_blank" rel="noopener noreferrer">社区创作向冠军 Parasyte ↗</a><a class="src-pill" href="https://huggingface.co/shoemoney/qwen4-35b-a3b-shoemoney-ai-gguf-uncensored-nsfw" target="_blank" rel="noopener noreferrer">社区长文创作稳选 shoemoney ↗</a></div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/zh/ep04/"><span class="p-dir">← 更新一期</span><span class="p-ttl">2026-12-17 · Ep#04：Skydive 接管 Mac、370 亿解禁、86 亿 CPU 单</span></a><a href="https://halfinsider.github.io/drops/zh/gpt63-astra/" style="text-align:right"><span class="p-dir">更早一期 →</span><span class="p-ttl">2026-12-12 · GPT-6.3 Astra 核验（省 4.3 倍＋3 隐患）</span></a></nav>
+    <footer>
+      <span>半个内行 Half Insider (@halfinsider) · 一手验真前沿科技与开源实测</span>
+      <span>零追踪脚本 · GitHub Pages 静态托管</span>
+    </footer>
+  </main>
+  <script>
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    try {
+      await navigator.clipboard.writeText(el.textContent || '');
+      const prev = btn.textContent;
+      btn.textContent = '已复制!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = '已选中 (Ctrl+C)';
+    }
+  });
+});
+</script>
+</body>
+</html>

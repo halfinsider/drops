@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ep#03: Google AI Glasses, DeepSeek IPO &amp; $45B Halt | Half Insider Drops</title>
+  <meta name="description" content="9 headline stories (Google AI Glasses, DeepSeek IPO report, Nscale $45B halt, HappyWan 45s video, Nano Banana 3, iDroid) plus 11 verified security &amp; open-source bonus drops.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/ep03/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/ep03/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/ep03/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/ep03/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ep#03: Google AI Glasses, DeepSeek IPO &amp; $45B Halt | Half Insider Drops">
+  <meta property="og:description" content="9 headline stories (Google AI Glasses, DeepSeek IPO report, Nscale $45B halt, HappyWan 45s video, Nano Banana 3, iDroid) plus 11 verified security &amp; open-source bonus drops.">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/ep03/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/ep03-01.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ep#03: Google AI Glasses, DeepSeek IPO &amp; $45B Halt | Half Insider Drops">
+  <meta name="twitter:description" content="9 headline stories (Google AI Glasses, DeepSeek IPO report, Nscale $45B halt, HappyWan 45s video, Nano Banana 3, iDroid) plus 11 verified security &amp; open-source bonus drops.">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/ep03-01.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ep#03: Google × Samsung AI Glasses + DeepSeek $250B IPO + $45B AI Hub Halted (20 Drops)", "description": "9 headline stories (Google AI Glasses, DeepSeek IPO report, Nscale $45B halt, HappyWan 45s video, Nano Banana 3, iDroid) plus 11 verified security & open-source bonus drops.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "en", "image": "https://halfinsider.github.io/drops/assets/img/ep03-01.webp", "author": {"@type": "Organization", "name": "Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/">HALF INSIDER<span>DROPS</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/">All Drops</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://x.com/halfinsiderlab" target="_blank" rel="noopener noreferrer">X</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">Douyin</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><span class="active">EN</span><a href="https://halfinsider.github.io/drops/zh/ep03/" title="Chinese version (ZH)">ZH</a></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill">2026-12-11 · #03 · EP #03 · 20 VERIFIED DROPS</span>
+<h1>Ep#03: Google × Samsung AI Glasses + DeepSeek $250B IPO + $45B AI Hub Halted (20 Drops)</h1>
+<p class="lead">9 headline stories (Google AI Glasses, DeepSeek IPO report, Nscale $45B halt, HappyWan 45s video, Nano Banana 3, iDroid) plus 11 verified security &amp; open-source bonus drops.</p>
+<div class="watch-bar"><span class="wl-lbl">Watch this video:</span><a class="watch-btn" href="https://www.youtube.com/shorts/MFh0gzSwkwg" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7717992469887225106" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7717991970538392832" target="_blank" rel="noopener noreferrer">Douyin ↗</a></div>
+<h2>1. Covered in the Video (9 Headline Drops)</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-01.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-01.webp" alt="Google x Samsung Gemini AI Glasses &#x27;Intelligent Eyewear&#x27; Launch in 30 Styles" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#01</span>
+                  <span class="drop-tag">Hardware · On Sale</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Google x Samsung Gemini AI Glasses &#x27;Intelligent Eyewear&#x27; Launch in 30 Styles</h3>
+                <p class="drop-summary">Google, Samsung, Gentle Monster, and Warby Parker began selling 30 screen-free lightweight AI glasses in the US and South Korea, combining a 41g frame, POV camera, open speakers, and Gemini multimodal AI.</p>
+                <p class="drop-metric">Key numbers: ~41g | 12MP HDR (3K video + privacy LED) | Snapdragon AR1 + Android XR | 70+ language translation | 9h battery (72h w/ case) | $395-$489</p>
+                <p class="drop-caveat">Caveat: Initial launch covers US &amp; South Korea only; no lens display (audio + voice + camera interaction only).</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/" target="_blank" rel="noopener noreferrer">Google Official Blog (10 Features) ↗</a><a class="src-pill" href="https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world" target="_blank" rel="noopener noreferrer">Samsung Global Newsroom ↗</a><a class="src-pill" href="https://www.youtube.com/watch?v=I2sij2iuXrc" target="_blank" rel="noopener noreferrer">Android Official Launch Video ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-02.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-02.webp" alt="Reuters: DeepSeek Weighs ~$250B Valuation IPO on Shanghai STAR Market" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#02</span>
+                  <span class="drop-tag">Markets · Reuters Exclusive</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Reuters: DeepSeek Weighs ~$250B Valuation IPO on Shanghai STAR Market</h3>
+                <p class="drop-summary">Reuters reported citing two sources that DeepSeek is evaluating a Shanghai STAR Market IPO targeting a ~$250B valuation, aiming to file by Feb 6, 2027 for a mid-2027 listing.</p>
+                <p class="drop-metric">Key numbers: ~$250B target (~5x June 2026 ~$52B round; ~3x Oct ~$90B round) | Target filing by 2027-02-06</p>
+                <p class="drop-caveat">Caveat: Unconfirmed by DeepSeek with no formal filing yet; valuation and timeline remain fluid. Not financial advice.</p>
+                <div class="drop-links"><a class="src-pill" href="https://maccus.fr/en/deepseek-ipo-250-billion/" target="_blank" rel="noopener noreferrer">Reuters Summary (MACCUS) ↗</a><a class="src-pill" href="https://news.ycombinator.com/item?id=50842707" target="_blank" rel="noopener noreferrer">Hacker News Discussion (339 pts) ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-03.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-03.webp" alt="Nscale Halts $45B Anthropic Datacenter Build; Musk Says AI Debt Crisis &#x27;Is Already Here&#x27;" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#03</span>
+                  <span class="drop-tag">Compute · Debt Crunch</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Nscale Halts $45B Anthropic Datacenter Build; Musk Says AI Debt Crisis &#x27;Is Already Here&#x27;</h3>
+                <p class="drop-summary">Neocloud provider Nscale paused construction on its West Virginia Monarch Compute Campus tied to a 6-year $45B Anthropic deal, canceled its $1.65B Anyscale acquisition, and delayed its IPO amid financing tightness.</p>
+                <p class="drop-metric">Key numbers: $45B 6-year compute deal paused | $1.65B Anyscale buyout canceled | Financing restart targeted for Q1 2027</p>
+                <p class="drop-caveat">Caveat: Nscale describes this as a temporary pause rather than cancellation, aiming to resume after Q1 2027 financing.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.siliconrepublic.com/business/nscale-halts-data-centre-build-for-anthropic-amid-cash-troubles" target="_blank" rel="noopener noreferrer">Silicon Republic Report ↗</a><a class="src-pill" href="https://www.youtube.com/watch?v=-v743m1zgeQ" target="_blank" rel="noopener noreferrer">Bloomberg Tech News Clip ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-04.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-04.webp" alt="TIME Names Anthropic CEO Person of the Year as Risk Report Upgrades AI Self-R&amp;D to &#x27;Uncertain&#x27;" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#04</span>
+                  <span class="drop-tag">Frontier Risk · TIME</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">TIME Names Anthropic CEO Person of the Year as Risk Report Upgrades AI Self-R&amp;D to &#x27;Uncertain&#x27;</h3>
+                <p class="drop-summary">TIME named Dario Amodei 2026 Person of the Year the same week Anthropic raised catastrophic AI-automated R&amp;D risk from Low to Uncertain and delayed its next frontier pre-training run to January.</p>
+                <p class="drop-metric">Key numbers: AI R&amp;D catastrophic risk: Low -&gt; Uncertain | Misalignment: Low (explicitly higher since Aug) | Pre-training delayed to Jan</p>
+                <p class="drop-caveat">Caveat: Anthropic emphasizes &#x27;Uncertain&#x27; does not mean Medium/High risk and no actual safety incident has occurred.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener noreferrer">Anthropic Risk Report Updates ↗</a><a class="src-pill" href="https://www.youtube.com/watch?v=owfR2IAV-dk" target="_blank" rel="noopener noreferrer">TIME 2026 Person of the Year Video ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-05.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-05.webp" alt="Microsoft President Brad Smith Warns Water, Food &amp; Power Grids Face AI Cyber Risk Within 60 Days" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#05</span>
+                  <span class="drop-tag">Cyber Warning · Exec</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Microsoft President Brad Smith Warns Water, Food &amp; Power Grids Face AI Cyber Risk Within 60 Days</h3>
+                <p class="drop-summary">Publishing a 65-page AI safety whitepaper, Microsoft President Brad Smith warned that frontier AI offense is outpacing defenses and critical infrastructure could see AI-driven cyber incidents within 60 days.</p>
+                <p class="drop-metric">Key numbers: 65-page whitepaper | Water, food supply &amp; power grids flagged | Calls for nuclear-grade frontier regulation</p>
+                <p class="drop-caveat">Caveat: Executive risk forecast, not a report of an active infrastructure outage.</p>
+                <div class="drop-links"><a class="src-pill" href="https://fortune.com/2026/12/10/microsoft-brad-smith-interview-ai-safety-accident-risk/" target="_blank" rel="noopener noreferrer">Fortune Exclusive Interview (2026-12-10) ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-06.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-06.webp" alt="Google Signs First Commercial On-Premises Quantum Computer Contract with MIT" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#06</span>
+                  <span class="drop-tag">Quantum · First Deal</span>
+                  <span class="drop-date">2026-12-09</span>
+                </div>
+                <h3 class="drop-title">Google Signs First Commercial On-Premises Quantum Computer Contract with MIT</h3>
+                <p class="drop-summary">Google Quantum AI signed its first multi-year commercial contract to install a physical superconducting quantum system directly inside MIT&#x27;s new Building 39 Quantum Systems Laboratory.</p>
+                <p class="drop-metric">Key numbers: Installation starts 2027 | Full lab operations 2028 | Includes ongoing hardware chip upgrade clauses</p>
+                <p class="drop-caveat">Caveat: Dedicated research instrument for materials, chemistry, and error correction — years away from general fault-tolerant scale.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/" target="_blank" rel="noopener noreferrer">Google Official Announcement (Hartmut Neven) ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-07.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-07.webp" alt="Alibaba Unveils HappyWan: 45-Second Single-Take Video + Up to 70 Reference Inputs" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#07</span>
+                  <span class="drop-tag">AI Video · 45s Single Shot</span>
+                  <span class="drop-date">2026-12-08</span>
+                </div>
+                <h3 class="drop-title">Alibaba Unveils HappyWan: 45-Second Single-Take Video + Up to 70 Reference Inputs</h3>
+                <p class="drop-summary">Alibaba&#x27;s ATH lab (combining Wan &amp; HappyHorse teams) launched HappyWan, generating 2-45s continuous multi-shot video with native dialogue, music, SFX, and up to 70 multimodal references.</p>
+                <p class="drop-metric">Key numbers: 2-45s (+50% vs Wan 3.0) | 70 refs (50 img + 10 vid + 10 audio) | 30+ languages/dialects | 480p-1080p | ComfyUI/fal/Runway</p>
+                <p class="drop-caveat">Caveat: Hosted cloud/API model for now — open weights have not been released unlike earlier Wan checkpoints.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.alibabacloud.com/help/en/model-studio/happywan" target="_blank" rel="noopener noreferrer">Alibaba Cloud Model Studio Docs ↗</a><a class="src-pill" href="https://www.youtube.com/watch?v=bXCyc3V1hOw" target="_blank" rel="noopener noreferrer">HappyWan Official Launch Film ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-08.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-08.webp" alt="Google Launches Nano Banana 3: Auto-Split Layers, Exact Hex Recoloring &amp; Font Edits" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#08</span>
+                  <span class="drop-tag">AI Design · Native Layers</span>
+                  <span class="drop-date">2026-12-08</span>
+                </div>
+                <h3 class="drop-title">Google Launches Nano Banana 3: Auto-Split Layers, Exact Hex Recoloring &amp; Font Edits</h3>
+                <p class="drop-summary">Nano Banana 3 tackles AI design&#x27;s biggest headache by separating background, subject, and text into editable layers with exact Hex recoloring, named font swaps, transparent PNGs, and editable SVGs.</p>
+                <p class="drop-metric">Key numbers: 1K/2K native -&gt; 4K/8K upscale | Transparent PNG &amp; editable SVG | SynthID + C2PA | Gemini, Adobe, Figma, ComfyUI, Unreal</p>
+                <p class="drop-caveat">Caveat: Feature access varies by plan and partner app; HN 60% preference poll reflects community feedback, not an official benchmark.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Google Official Blog: Nano Banana 3 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-09.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-09.webp" alt="Open-Source iDroid Hits 5,200+ Stars in 2 Days: Boot Unmodified iOS on Android Without Root" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#09</span>
+                  <span class="drop-tag">Mobile Hack · 5,200+ Stars</span>
+                  <span class="drop-date">2026-12-09</span>
+                </div>
+                <h3 class="drop-title">Open-Source iDroid Hits 5,200+ Stars in 2 Days: Boot Unmodified iOS on Android Without Root</h3>
+                <p class="drop-summary">Android systems developer tiann open-sourced iDroid, booting an unmodified iOS home screen and Apple games inside a regular Android app in under a minute without unlocking bootloaders or rooting.</p>
+                <p class="drop-metric">Key numbers: 5,200+ GitHub stars in 48h | &lt;1 min boot | Zero root / zero bootloader unlock | Early experimental build</p>
+                <p class="drop-caveat">Caveat: Early development release with compatibility and stability risks — do not run on your daily driver phone.</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/tiann/iDroid" target="_blank" rel="noopener noreferrer">GitHub: tiann/iDroid ↗</a></div>
+              </div>
+            </article>
+            </div><h2>2. Bonus Verified Drops Not in the Video (11 Extra Drops)</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-10.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-10.webp" alt="TeamViewer Discloses Maximum-Severity CVSS 10.0 Remote Code Execution Flaw (TV-2026-1017)" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#10</span>
+                  <span class="drop-tag">Security · CVSS 10.0</span>
+                  <span class="drop-date">2026-12-07</span>
+                </div>
+                <h3 class="drop-title">TeamViewer Discloses Maximum-Severity CVSS 10.0 Remote Code Execution Flaw (TV-2026-1017)</h3>
+                <p class="drop-summary">TeamViewer issued bulletin TV-2026-1017 (CVE-2026-125690) warning of a CVSS 10.0 vulnerability chain enabling remote code execution over the network; users should update immediately.</p>
+                <p class="drop-metric">Key numbers: CVSS 10.0 / 10.0 | Patched in Desktop 15.84.7+ | Update mobile apps via official stores | No mass exploitation observed yet</p>
+                <p class="drop-caveat">Caveat: Update only through official client updaters or teamviewer.com; ignore third-party patch links.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener noreferrer">TeamViewer Security Bulletin TV-2026-1017 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-11.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-11.webp" alt="GitHub Details May 2026 Incident: Poisoned IDE Plugin Exposed 4,300 Internal Repos" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#11</span>
+                  <span class="drop-tag">Security · Postmortem</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">GitHub Details May 2026 Incident: Poisoned IDE Plugin Exposed 4,300 Internal Repos</h3>
+                <p class="drop-summary">GitHub&#x27;s postmortem traced its May breach to a malicious Nx Console v18.95.0 extension stealing a CLI OAuth token, leading to exfiltration of ~4,300 internal repos and GHES update signing keys.</p>
+                <p class="drop-metric">Key numbers: ~4,300 internal repos copied | 11 repos ran unauthorized Actions | Auto-detected in ~85 min | Rotate GHES GPG keys</p>
+                <p class="drop-caveat">Caveat: GitHub confirmed zero external customer repos or org code were accessed.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/" target="_blank" rel="noopener noreferrer">GitHub Official Security Postmortem ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-12.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-12.webp" alt="Zyphra Open-Sources ZAYA1.5-8B-Diffusion: 1.3B Active Matches 3-4x Larger Models at 2.1x Speed" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#12</span>
+                  <span class="drop-tag">Open Architecture · Apache-2.0</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Zyphra Open-Sources ZAYA1.5-8B-Diffusion: 1.3B Active Matches 3-4x Larger Models at 2.1x Speed</h3>
+                <p class="drop-summary">Zyphra released Apache-2.0 self-speculative diffusion LLM ZAYA1.5-8B-Diffusion, drafting full token blocks via masked diffusion and verifying autoregressively with Day-0 vLLM support.</p>
+                <p class="drop-metric">Key numbers: 8.8B total / 1.3B active | SWE-bench Verified 61.1% | LiveCodeBench v6 77.3% | ~1,200 tok/s on B200 (1.7-2.1x faster)</p>
+                <p class="drop-caveat">Caveat: 2.1x speedup is same-weight self-speculative vs autoregressive on datacenter GPUs; consumer 4090/5090 speeds not yet published.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion" target="_blank" rel="noopener noreferrer">Zyphra Official Post &amp; 16 Benchmarks ↗</a><a class="src-pill" href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" target="_blank" rel="noopener noreferrer">Hugging Face: ZAYA1.5-8B-Diffusion ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-13.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-13.webp" alt="NVIDIA Open-Sources 72 Nemotron Training Datasets (25 Trillion Tokens)" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#13</span>
+                  <span class="drop-tag">True Open Data · 25T</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">NVIDIA Open-Sources 72 Nemotron Training Datasets (25 Trillion Tokens)</h3>
+                <p class="drop-summary">NVIDIA published all 72 training datasets behind Nemotron 3/3.5 on Hugging Face — spanning pre-training, post-training, and NeMo Gym RL — alongside a 5-year $26B open-ecosystem pledge.</p>
+                <p class="drop-metric">Key numbers: 72 HF datasets | ~25T tokens (Nano/Super), ~20T (Ultra) | Artificial Analysis Openness: 83/100 | $26B 5-yr commitment</p>
+                <p class="drop-caveat">Caveat: Individual dataset licenses vary per card; image data ships as annotations + pointers.</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models" target="_blank" rel="noopener noreferrer">NVIDIA Open Data Blog on Hugging Face ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-14.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-14.webp" alt="OpenAI Retires Legacy Standard &amp; Advanced Voice Modes in Favor of Full-Duplex Live" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#14</span>
+                  <span class="drop-tag">Product Shift · Live Today</span>
+                  <span class="drop-date">2026-12-11</span>
+                </div>
+                <h3 class="drop-title">OpenAI Retires Legacy Standard &amp; Advanced Voice Modes in Favor of Full-Duplex Live</h3>
+                <p class="drop-summary">Effective Dec 11, 2026, OpenAI retired ChatGPT&#x27;s legacy Standard and Advanced Voice modes, migrating all users to full-duplex interruptible Live voice (GPT-Live).</p>
+                <p class="drop-metric">Key numbers: Retirement date: 2026-12-11 | All ChatGPT platforms | Native interruption &amp; unified full-duplex stack</p>
+                <p class="drop-caveat">Caveat: UI rollout may stagger across older app builds; update to the latest ChatGPT client.</p>
+                <div class="drop-links"><a class="src-pill" href="https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI Help Center Notice ↗</a><a class="src-pill" href="https://www.techradar.com/ai-platforms-assistants/openai-retires-chatgpt-standard-and-advanced-voice-tomorrow-here-is-everything-you-need-to-know" target="_blank" rel="noopener noreferrer">TechRadar Breakdown ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-15.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-15.webp" alt="Tesla 2026 Holiday Update Rolls Out FSD v15 &#x27;Reality View&#x27; + Grok for Legacy Intel Cars" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#15</span>
+                  <span class="drop-tag">Auto Tech · Holiday Update</span>
+                  <span class="drop-date">2026-12-09</span>
+                </div>
+                <h3 class="drop-title">Tesla 2026 Holiday Update Rolls Out FSD v15 &#x27;Reality View&#x27; + Grok for Legacy Intel Cars</h3>
+                <p class="drop-summary">Tesla began pushing its 2026 Holiday Update bringing 3D &#x27;Reality View&#x27; FSD v15 visuals to HW4 vehicles while extending xAI&#x27;s Grok voice assistant to older Intel-chip Model 3 and Model Y owners.</p>
+                <p class="drop-metric">Key numbers: HW4: FSD v15 + Reality View | Legacy Intel Model 3/Y: Grok voice assistant + custom car decals</p>
+                <p class="drop-caveat">Caveat: Availability varies by region, regulation, and HW3/HW4 hardware revision.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.notateslaapp.com/news/5156/tesla-announces-2026-holiday-update-fsd-v15-grok-on-intel-car-decals-more" target="_blank" rel="noopener noreferrer">Not a Tesla App Full Changelog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-16.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-16.webp" alt="Meta Open-Sources Universal Brain Model (113k Hours) &amp; Brings Muse AI to Messenger" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#16</span>
+                  <span class="drop-tag">BCI &amp; Social AI · Meta</span>
+                  <span class="drop-date">2026-12-09</span>
+                </div>
+                <h3 class="drop-title">Meta Open-Sources Universal Brain Model (113k Hours) &amp; Brings Muse AI to Messenger</h3>
+                <p class="drop-summary">Meta open-sourced a unified neural encoder spanning EEG, MEG, iEEG, fMRI, and fNIRS trained on 113,000 hours of brain data, while expanding its Muse AI assistant into Facebook and Messenger.</p>
+                <p class="drop-metric">Key numbers: 113,000h neural data | #1 across 74 NeuralBench tasks (60 models) | 1.6M-85M params | Code MIT / Weights CC BY-NC 4.0</p>
+                <p class="drop-caveat">Caveat: Universal Brain weights are non-commercial research only (CC BY-NC 4.0).</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/facebookresearch/universal-brain" target="_blank" rel="noopener noreferrer">GitHub: facebookresearch/universal-brain ↗</a><a class="src-pill" href="https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/" target="_blank" rel="noopener noreferrer">TechCrunch: Meta Muse in Messenger ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-17.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-17.webp" alt="Google Expands SynthID Detector + Verify AI API GA to Check Multi-Vendor AI Watermarks" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#17</span>
+                  <span class="drop-tag">Provenance · Multi-Vendor</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Google Expands SynthID Detector + Verify AI API GA to Check Multi-Vendor AI Watermarks</h3>
+                <p class="drop-summary">SynthID Detector now verifies both invisible SynthID watermarks and C2PA credentials across Google, OpenAI, NVIDIA, Apple, Kakao, and HeyGen, alongside general availability of Verify AI API.</p>
+                <p class="drop-metric">Key numbers: Cross-vendor: Google, OpenAI, NVIDIA, Apple, Kakao, HeyGen | SynthID + C2PA | Verify AI API GA (images)</p>
+                <p class="drop-caveat">Caveat: API currently covers images only (video/audio via web tool); no watermark found does not guarantee authentic camera capture.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/" target="_blank" rel="noopener noreferrer">Google Official SynthID Detector Blog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-18.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-18.webp" alt="Google Launches Gemini Transcribe 1 (8-Hour Audio) &amp; Live 1 (88-Language Realtime)" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#18</span>
+                  <span class="drop-tag">Speech ASR · 8-Hour Audio</span>
+                  <span class="drop-date">2026-12-10</span>
+                </div>
+                <h3 class="drop-title">Google Launches Gemini Transcribe 1 (8-Hour Audio) &amp; Live 1 (88-Language Realtime)</h3>
+                <p class="drop-summary">Google debuted batch Gemini Transcribe 1 supporting up to 8-hour uncut recordings in 93 languages with speaker diarization, paired with streaming Transcribe Live 1 across 88 languages.</p>
+                <p class="drop-metric">Key numbers: Up to 8h single recording (Transcribe 1, 93 langs) | 88-lang live streaming (Live 1) | Up to 8 speakers (&lt;=15m clips)</p>
+                <p class="drop-caveat">Caveat: Note model split: 8h/93-lang batch is Transcribe 1; 88-lang live streaming is Transcribe Live 1.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener noreferrer">Google Official Gemini Transcribe 1 Blog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-19.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-19.webp" alt="OpenRouter State of AI 2026: 79% of All Token Volume Now Comes from Autonomous Agents" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#19</span>
+                  <span class="drop-tag">Industry Report · 3.13Q</span>
+                  <span class="drop-date">2026-12-08</span>
+                </div>
+                <h3 class="drop-title">OpenRouter State of AI 2026: 79% of All Token Volume Now Comes from Autonomous Agents</h3>
+                <p class="drop-summary">Analyzing 3.13 quadrillion tokens and 209B calls, OpenRouter found autonomous agents drove 79% of November token usage (86.2k avg tokens/request vs 3.5k human) while 84% of traffic goes to models &lt;3 months old.</p>
+                <p class="drop-metric">Key numbers: 3.13Q tokens (+25x YoY) | 79% agent traffic | 78% open-weight volume vs ~75% closed revenue | Up to 17x provider price spread</p>
+                <p class="drop-caveat">Caveat: Reflects OpenRouter developer API traffic rather than consumer chatbot web apps.</p>
+                <div class="drop-links"><a class="src-pill" href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener noreferrer">OpenRouter State of AI 2026 Full Report ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep03-20.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep03-20.webp" alt="UK AI Security Institute: Open-Weight Kimi K3.1 Pro Matches Closed Claude Mythos 5 in Cyber Ranges" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#20</span>
+                  <span class="drop-tag">Cyber Eval · UK AISI</span>
+                  <span class="drop-date">2026-12-08</span>
+                </div>
+                <h3 class="drop-title">UK AI Security Institute: Open-Weight Kimi K3.1 Pro Matches Closed Claude Mythos 5 in Cyber Ranges</h3>
+                <p class="drop-summary">The UK government&#x27;s AI Security Institute tested unmodified open-weight Kimi K3.1 Pro on new cyber ranges and found performance comparable to frontier closed model Claude Mythos 5 with zero refusals.</p>
+                <p class="drop-metric">Key numbers: Doing Life: Kimi 3/10 vs Claude 2/10 | DL Advanced: Kimi 1/10 vs 0/10 | Zero Energy: 0/12 both | ~$42 avg API cost/solve | ~4-7 mo open/closed lag</p>
+                <p class="drop-caveat">Caveat: Small 10-12 trial runs with no human defenders; AISI classifies performance as &#x27;comparable&#x27;, not dominant.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener noreferrer">UK AISI Official Cyber Range Evaluation ↗</a></div>
+              </div>
+            </article>
+            </div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/gpt63-astra/"><span class="p-dir">← Newer Drop</span><span class="p-ttl">2026-12-12 · GPT-6.3 Astra Audit (4.3× Cheaper + 3 Catches)</span></a><a href="https://halfinsider.github.io/drops/ep02/" style="text-align:right"><span class="p-dir">Older Drop →</span><span class="p-ttl">2026-12-04 · Ep#02: NSA Quantum Alert &amp; Qwen4 Local</span></a></nav>
+
+    <footer>
+      <span>Half Insider (@halfinsider) · Verified Primary Links &amp; Reproducible Benchmarks</span>
+      <span>Zero trackers · Static GitHub Pages</span>
+    </footer>
+  </main>
+  
+</body>
+</html>

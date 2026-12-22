@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://halfinsider.github.io/drops/sitemap.xml

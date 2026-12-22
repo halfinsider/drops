@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ep#05: Robot Piano, $100M Bio Grants &amp; Mistral 5 | Half Insider Drops</title>
+  <meta name="description" content="9 headline AI &amp; robotics drops from Dec 15–18 plus 11 bonus verified briefings — every entry paired with official visuals, hard numbers, caveats, and live primary links.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/ep05/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/ep05/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/ep05/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/ep05/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ep#05: Robot Piano, $100M Bio Grants &amp; Mistral 5 | Half Insider Drops">
+  <meta property="og:description" content="9 headline AI &amp; robotics drops from Dec 15–18 plus 11 bonus verified briefings — every entry paired with official visuals, hard numbers, caveats, and live primary links.">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/ep05/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/ep05-01.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ep#05: Robot Piano, $100M Bio Grants &amp; Mistral 5 | Half Insider Drops">
+  <meta name="twitter:description" content="9 headline AI &amp; robotics drops from Dec 15–18 plus 11 bonus verified briefings — every entry paired with official visuals, hard numbers, caveats, and live primary links.">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/ep05-01.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ep#05: Robot Plays Piano (93→0 Mistakes) + $100M AI Bio Grants + Mistral 5 (20 Drops)", "description": "9 headline AI & robotics drops from Dec 15–18 plus 11 bonus verified briefings — every entry paired with official visuals, hard numbers, caveats, and live primary links.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "image": "https://halfinsider.github.io/drops/assets/img/ep05-01.webp", "author": {"@type": "Organization", "name": "Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/">HALF INSIDER<span>DROPS</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/">All Drops</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://x.com/halfinsiderlab" target="_blank" rel="noopener noreferrer">X</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">Douyin</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><span class="active">EN</span><a href="https://halfinsider.github.io/drops/zh/ep05/" title="Chinese version (ZH)">ZH</a></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill">2026-12-19 · #07 · EP #05 · 20 VERIFIED DROPS</span>
+<h1>Ep#05: Robot Plays Piano (93→0 Mistakes) + $100M AI Bio Grants + Mistral 5 (20 Drops)</h1>
+<p class="lead">9 headline AI &amp; robotics drops from Dec 15–18 plus 11 bonus verified briefings — every entry paired with official visuals, hard numbers, caveats, and live primary links.</p>
+<div class="watch-bar"><span class="wl-lbl">Watch this video:</span><a class="watch-btn" href="https://youtube.com/shorts/_eKMuEUWxkc" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7720675433922006280" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7720675429492837658" target="_blank" rel="noopener noreferrer">Douyin ↗</a></div>
+<h2>1. Covered in the Video (9 Headline Drops)</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-01.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-01.webp" alt="Persim Labs Robotic Hands Play &#x27;Fur Elise&#x27; Live: Mistakes Cut from 93 to 0" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#01</span>
+                  <span class="drop-tag">Embodied AI · Piano</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Persim Labs Robotic Hands Play &#x27;Fur Elise&#x27; Live: Mistakes Cut from 93 to 0</h3>
+                <p class="drop-summary">Persim Labs demonstrated dual dexterous hands playing &#x27;Fur Elise&#x27; on a real piano. Feeding real-hardware errors back into simulation loops drove wrong and extra notes down to zero in five full-song runs.</p>
+                <p class="drop-metric">Key numbers: 5-run mistake curve: 93 -&gt; 21 -&gt; 5 -&gt; 1 -&gt; 0 | Policy updates happened strictly in simulation between real runs</p>
+                <p class="drop-caveat">Caveat: Official benchmark is five full runs of the same piece using sim-in-the-loop tuning, not zero-shot sight-reading of arbitrary music.</p>
+                <div class="drop-links"><a class="src-pill" href="https://persimlabs.ai/blog/announcement/" target="_blank" rel="noopener noreferrer">Persim Labs Official Announcement ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-02.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-02.webp" alt="Anthropic Launches Claude Conjectures: 2 Months of Agent Genome Mining + $100M Wet-Lab Grants" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#02</span>
+                  <span class="drop-tag">AI Science · $100M Grants</span>
+                  <span class="drop-date">2026-12-17</span>
+                </div>
+                <h3 class="drop-title">Anthropic Launches Claude Conjectures: 2 Months of Agent Genome Mining + $100M Wet-Lab Grants</h3>
+                <p class="drop-summary">Anthropic opened Claude Conjectures after running Claude agents across public genomics and protein databases for two months. Human scientists vetted hundreds of hypotheses and Anthropic pledged up to $100M for university and nonprofit wet-lab validation, plus open-sourced VIA-align.</p>
+                <p class="drop-metric">Key numbers: 2-month agent scan -&gt; hundreds of vetted hypotheses | Up to $100M grants | Open-source anthropics/via-align</p>
+                <p class="drop-caveat">Caveat: Anthropic explicitly labels entries as computationally supported hypotheses awaiting independent wet-lab proof.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Anthropic Claude Conjectures ↗</a><a class="src-pill" href="https://github.com/anthropics/via-align" target="_blank" rel="noopener noreferrer">GitHub: anthropics/via-align ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-03.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-03.webp" alt="Mistral 5 Preview Drops Nano (95B / 7B Active) &amp; Flash (422B / 24B Active)" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#03</span>
+                  <span class="drop-tag">Open Weights · MoE</span>
+                  <span class="drop-date">2026-12-17</span>
+                </div>
+                <h3 class="drop-title">Mistral 5 Preview Drops Nano (95B / 7B Active) &amp; Flash (422B / 24B Active)</h3>
+                <p class="drop-summary">Mistral AI, NVIDIA, and the Nemotron coalition released Mistral 5 preview open-weight multimodal MoE models (codenamed NemoChonks), focusing on price-performance and cyber-defense safety.</p>
+                <p class="drop-metric">Key numbers: Mistral 5 Nano: ~95B total / 7B active (fits 1x NVIDIA Hopper GPU) | Mistral 5 Flash: ~422B total / 24B active</p>
+                <p class="drop-caveat">Caveat: Despite the &#x27;Nano&#x27; label, 95B weights still demand heavy memory capacity; commercial use requires reviewing Mistral&#x27;s custom license.</p>
+                <div class="drop-links"><a class="src-pill" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">Mistral 5 Official Post ↗</a><a class="src-pill" href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" target="_blank" rel="noopener noreferrer">Hugging Face: NemoChonk-Nano-95B-A7B-Preview ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-04.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-04.webp" alt="Google DeepMind Unveils Gemini Live Duplex 1: Live Video + Interruptible Speech" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#04</span>
+                  <span class="drop-tag">Real-Time · Full Duplex</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Google DeepMind Unveils Gemini Live Duplex 1: Live Video + Interruptible Speech</h3>
+                <p class="drop-summary">Gemini Live Duplex 1 moves past turn-by-turn voice assistants, watching changing live video while listening and speaking simultaneously so users can interrupt or redirect mid-sentence.</p>
+                <p class="drop-metric">Key numbers: Simultaneous live video stream + full-duplex voice | Duplex 1 focuses on English; mobile rollout pairs with Gemini Live 1</p>
+                <p class="drop-caveat">Caveat: Duplex 1 is currently English-optimized; parity across other languages and broader rollout timelines remain pending.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">Google DeepMind Official Blog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-05.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-05.webp" alt="Tencent Hunyuan Releases Hy Image 3.5: Native Transparent PNG &amp; Consistent Sets" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#05</span>
+                  <span class="drop-tag">Multimodal · Alpha PNG</span>
+                  <span class="drop-date">2026-12-17</span>
+                </div>
+                <h3 class="drop-title">Tencent Hunyuan Releases Hy Image 3.5: Native Transparent PNG &amp; Consistent Sets</h3>
+                <p class="drop-summary">Tencent Hunyuan launched Hy Image 3.5 targeting two daily design pain points: native alpha-channel transparent PNG generation without post-matting, plus style-consistent multi-image sets.</p>
+                <p class="drop-metric">Key numbers: Launched 2026-12-17 02:56 UTC | Native transparent alpha PNG + consistent multi-image series</p>
+                <p class="drop-caveat">Caveat: Official showcase samples are curated; semi-transparent glass and fine hair edges should be tested on real assets.</p>
+                <div class="drop-links"><a class="src-pill" href="https://hunyuan.tencent.com/research/100154?langVersion=zh" target="_blank" rel="noopener noreferrer">Tencent Hunyuan Project Page ↗</a><a class="src-pill" href="https://x.com/TencentHunyuan/status/2133395826034794800" target="_blank" rel="noopener noreferrer">Tencent Hunyuan Official X Post ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-06.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-06.webp" alt="Cinetic v3.0 Ships Editable Timeline Projects Alongside Rendered Video" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#06</span>
+                  <span class="drop-tag">Open Video · MIT 3,000+</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Cinetic v3.0 Ships Editable Timeline Projects Alongside Rendered Video</h3>
+                <p class="drop-summary">MIT-licensed Leonxlnx/cinetic v3.0.0 lets coding agents output both rendered promo videos and editable timeline project files so creators can tweak copy or timing without re-rolling whole clips.</p>
+                <p class="drop-metric">Key numbers: 3,056 GitHub stars | MIT License | Dual output: final video + editable timeline project</p>
+                <p class="drop-caveat">Caveat: Release reel is a product showcase; verify cut-point drift on real multi-scene edits before production use.</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer">Cinetic v3.0.0 GitHub Release ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-07.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-07.webp" alt="Cohere Parse 5.1: Skewed Phone Photos Jump 62.7 -&gt; 88.4, Simplified Chinese 47.2 -&gt; 88.7" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#07</span>
+                  <span class="drop-tag">Document OCR · +41.5 pts</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Cohere Parse 5.1: Skewed Phone Photos Jump 62.7 -&gt; 88.4, Simplified Chinese 47.2 -&gt; 88.7</h3>
+                <p class="drop-summary">Cohere upgraded Parse 5.1 to handle tilted phone photos, dense layouts, and Chinese document parsing for invoices, contracts, and paper archives.</p>
+                <p class="drop-metric">Key numbers: MDPBench: Photo docs 62.7 -&gt; 88.4 (+25.7) | Simplified Chinese pages 47.2 -&gt; 88.7 (+41.5)</p>
+                <p class="drop-caveat">Caveat: Scores are vendor MDPBench subsets; always benchmark stamped contracts and dense financial tables on private samples.</p>
+                <div class="drop-links"><a class="src-pill" href="https://cohere.com/blog/parse-5-1" target="_blank" rel="noopener noreferrer">Cohere Parse 5.1 Blog ↗</a><a class="src-pill" href="https://docs.cohere.com/changelog/parse-v5-1" target="_blank" rel="noopener noreferrer">Parse v5.1 Changelog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-08.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-08.webp" alt="Meta Opens Muse Video 2 &amp; Image 2 API: Up to 30s 720p Single Shots with Native Audio" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#08</span>
+                  <span class="drop-tag">AI Video · 30s + Audio</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Meta Opens Muse Video 2 &amp; Image 2 API: Up to 30s 720p Single Shots with Native Audio</h3>
+                <p class="drop-summary">Meta launched Muse Image 2 and Muse Video 2 APIs for developers, generating 4-to-30-second 720p clips with synchronized native audio and multi-shot story assembly.</p>
+                <p class="drop-metric">Key numbers: 4-30s single clip | 720p resolution | Synchronized native audio + developer API live</p>
+                <p class="drop-caveat">Caveat: 720p stays conservative for large displays; multi-shot character consistency requires hands-on evaluation.</p>
+                <div class="drop-links"><a class="src-pill" href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" target="_blank" rel="noopener noreferrer">Meta Official Newsroom ↗</a><a class="src-pill" href="https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2?project_id=1661600634933790&team_id=2096920474558192" target="_blank" rel="noopener noreferrer">Meta Developer Launch Post ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-09.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-09.webp" alt="Physical Intelligence Unveils pi_1 Generalist Policy: Multi-Step Kitchen &amp; Grocery Runs" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#09</span>
+                  <span class="drop-tag">Robotics · ~7-Min Horizon</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Physical Intelligence Unveils pi_1 Generalist Policy: Multi-Step Kitchen &amp; Grocery Runs</h3>
+                <p class="drop-summary">Physical Intelligence released pi_1 with 1440p real-robot footage unpacking groceries and prepping food across long horizons, opening partner API testing.</p>
+                <p class="drop-metric">Key numbers: ~7-minute horizon (fitted 50% progress point vs expert teleop duration) | Partner API preview</p>
+                <p class="drop-caveat">Caveat: The ~7-minute figure is an internal 50% progress metric against teleop duration, not unattended 100% home reliability.</p>
+                <div class="drop-links"><a class="src-pill" href="https://x.com/physical_int/status/2133217799464165405" target="_blank" rel="noopener noreferrer">Physical Intelligence X Post ↗</a><a class="src-pill" href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener noreferrer">pi_1 Research Blog ↗</a></div>
+              </div>
+            </article>
+            </div><h2>2. Bonus Verified Drops Not in the Video (11 Extra Drops)</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-10.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-10.webp" alt="DEEP Robotics Launches LYNX P50 Heavy-Duty Industrial Wheel-Legged Robot" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#10</span>
+                  <span class="drop-tag">Robotics · Wheel-Legged</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">DEEP Robotics Launches LYNX P50 Heavy-Duty Industrial Wheel-Legged Robot</h3>
+                <p class="drop-summary">DEEP Robotics debuted the LYNX P50 flagship industrial wheel-legged robot combining fast wheeled flat-ground patrol with stair and rough-terrain climbing.</p>
+                <p class="drop-metric">Key numbers: Heavy-duty industrial wheel-legged platform for power plants, mines, and substations</p>
+                <p class="drop-caveat">Caveat: Payload, battery life, and ingress protection ratings depend on official operating envelope conditions.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.youtube.com/watch?v=O081qypcrVI" target="_blank" rel="noopener noreferrer">Official Launch Video ↗</a><a class="src-pill" href="https://www.deeprobotics.cn/products/detail/11.html" target="_blank" rel="noopener noreferrer">DEEP Robotics LYNX P50 Product Page ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-11.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-11.webp" alt="Google Releases EmbeddingGemma for Biomedicine" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#11</span>
+                  <span class="drop-tag">Health AI · Open</span>
+                  <span class="drop-date">2026-12-17</span>
+                </div>
+                <h3 class="drop-title">Google Releases EmbeddingGemma for Biomedicine</h3>
+                <p class="drop-summary">Google introduced specialized lightweight biomedical embeddings spanning clinical text, medical imaging, and biological datasets, with chest X-ray and retrieval demos.</p>
+                <p class="drop-metric">Key numbers: Cross-modal biomedical retrieval &amp; imaging classification | Google Health / DeepMind</p>
+                <p class="drop-caveat">Caveat: Research and retrieval model only — not a substitute for licensed clinical diagnosis.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener noreferrer">Google Health AI Blog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-12.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-12.webp" alt="Perplexity Open-Sources Hydra 1 Flash: Shared-Blackboard Multi-Agent Collaboration" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#12</span>
+                  <span class="drop-tag">Multi-Agent · Open Weights</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Perplexity Open-Sources Hydra 1 Flash: Shared-Blackboard Multi-Agent Collaboration</h3>
+                <p class="drop-summary">Perplexity released open-weight Hydra 1 Flash on Hugging Face, trained so identical research agents collaborate via a shared blackboard for higher accuracy and lower latency.</p>
+                <p class="drop-metric">Key numbers: WANDR high-compute: 1 -&gt; 4 agents lifts reward 65.5% -&gt; 80.6% (+15.1pp) &amp; cuts runtime 97m -&gt; 69.3m</p>
+                <p class="drop-caveat">Caveat: Benchmark uses high reasoning budgets; factor 4x concurrent token consumption into deployment cost.</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener noreferrer">Hugging Face: perplexity-ai/hydra-1-flash ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-13.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-13.webp" alt="Meta Opens Muse Realtime Voice to Developers with Native Speech-to-Speech Samples" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#13</span>
+                  <span class="drop-tag">Speech API · Native S2S</span>
+                  <span class="drop-date">2026-12-17</span>
+                </div>
+                <h3 class="drop-title">Meta Opens Muse Realtime Voice to Developers with Native Speech-to-Speech Samples</h3>
+                <p class="drop-summary">Meta Research opened its native end-to-end speech-to-speech Realtime Voice stack to API developers with multilingual demos including natural Mandarin samples.</p>
+                <p class="drop-metric">Key numbers: End-to-end Speech-to-Speech API | Multilingual samples live on project page</p>
+                <p class="drop-caveat">Caveat: Production pricing, latency jitter, and noisy-environment robustness still need live testing.</p>
+                <div class="drop-links"><a class="src-pill" href="https://research.meta.ai/blog/muse-realtime-voice" target="_blank" rel="noopener noreferrer">Meta Research Announcement &amp; Audio Samples ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-14.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-14.webp" alt="Cohere Launches North Code for Centralized Coding-Agent Governance" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#14</span>
+                  <span class="drop-tag">Enterprise · Governance</span>
+                  <span class="drop-date">2026-12-17</span>
+                </div>
+                <h3 class="drop-title">Cohere Launches North Code for Centralized Coding-Agent Governance</h3>
+                <p class="drop-summary">Cohere debuted North Code so enterprise IT and security teams can centrally manage allowed models, command approval gates, and departmental spend caps across coding agents.</p>
+                <p class="drop-metric">Key numbers: Dedicated infrastructure available now | On-premises deployment planned for 2027</p>
+                <p class="drop-caveat">Caveat: Targeted at mid-to-large regulated enterprises rather than solo developers.</p>
+                <div class="drop-links"><a class="src-pill" href="https://cohere.com/blog/introducing-north-code" target="_blank" rel="noopener noreferrer">Cohere North Code Announcement ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-15.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-15.webp" alt="LangChain Releases raven-1: Evaluates Long Agent Trajectories at $1.14 / 1,000 Runs" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#15</span>
+                  <span class="drop-tag">Agent Eval · 99% Cheaper</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">LangChain Releases raven-1: Evaluates Long Agent Trajectories at $1.14 / 1,000 Runs</h3>
+                <p class="drop-summary">LangChain introduced raven-1, pairing a 70M chunk scorer (128-token blocks) with a pruned Qwen3.6-35B-A3B judge so teams stop feeding 23K-token raw logs to flagship models.</p>
+                <p class="drop-metric">Key numbers: Input cut 23,300 -&gt; 1,400 tokens | 77.3 score at $1.14/1k runs (vs Opus 5.5 85.3 at $497/1k)</p>
+                <p class="drop-caveat">Caveat: Figures are LangChain internal eval estimates; validate miss rates on your own failure taxonomy.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener noreferrer">LangChain raven-1 Technical Blog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-16.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-16.webp" alt="Hugging Face Tokenizers 1.0 Releases with Major Rust CPU Encoding Speedups" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#16</span>
+                  <span class="drop-tag">Infra · Up to 50x CPU</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">Hugging Face Tokenizers 1.0 Releases with Major Rust CPU Encoding Speedups</h3>
+                <p class="drop-summary">Hugging Face shipped tokenizers 1.0.0 on PyPI with a deep Rust path overhaul delivering dramatic CPU tokenization speedups on multi-language pipelines.</p>
+                <p class="drop-metric">Key numbers: v1.0.0 | Up to ~50x faster CPU tokenization on official benchmarks | 99.99% token ID parity</p>
+                <p class="drop-caveat">Caveat: 50x speedup is hardware/input-specific; verify whether the 0.01% edge-case diff affects downstream hashes.</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/tokenizers-v1-release" target="_blank" rel="noopener noreferrer">Hugging Face Tokenizers 1.0 Blog ↗</a><a class="src-pill" href="https://pypi.org/pypi/tokenizers/1.0.0/json" target="_blank" rel="noopener noreferrer">PyPI: tokenizers 1.0.0 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-17.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-17.webp" alt="Google Ships ADK for Java 2.0: Strongly Typed Graph Workflows &amp; Human Approval" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#17</span>
+                  <span class="drop-tag">JVM · Google Official</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Google Ships ADK for Java 2.0: Strongly Typed Graph Workflows &amp; Human Approval</h3>
+                <p class="drop-summary">Google Developers released Agent Development Kit (ADK) for Java 2.0 with strongly typed workflow graphs, automatic retries, and pause/resume human-in-the-loop approvals.</p>
+                <p class="drop-metric">Key numbers: Requires Java 17+ | Typed Graph orchestration + retries + resumable human approval gates</p>
+                <p class="drop-caveat">Caveat: Legacy JDK 8/11 enterprise backends require runtime upgrades first.</p>
+                <div class="drop-links"><a class="src-pill" href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/" target="_blank" rel="noopener noreferrer">Google Developers Blog ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-18.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-18.webp" alt="Kagura AI Drops Waitlist and Opens Public Team Shared-Memory Cloud Trial" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#18</span>
+                  <span class="drop-tag">Agent Memory · Open Trial</span>
+                  <span class="drop-date">2026-12-16</span>
+                </div>
+                <h3 class="drop-title">Kagura AI Drops Waitlist and Opens Public Team Shared-Memory Cloud Trial</h3>
+                <p class="drop-summary">Kagura AI ended its invite-only phase, opening public cloud trials for shared cross-session, cross-teammate agent memory retrieval.</p>
+                <p class="drop-metric">Key numbers: Waitlist removed | Public cloud trial live for shared team agent context</p>
+                <p class="drop-caveat">Caveat: Fine-grained RBAC, data residency, and long-horizon memory decay still need independent testing.</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.kagura-ai.com/en/news/2026-12-16-official-launch/" target="_blank" rel="noopener noreferrer">Kagura AI Official Launch Post ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-19.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-19.webp" alt="Boston Dynamics &amp; Veho Pilot Spot Quadruped for Last-Yard Parcel Delivery" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#19</span>
+                  <span class="drop-tag">Robotics · Delivery Pilot</span>
+                  <span class="drop-date">2026-12-15</span>
+                </div>
+                <h3 class="drop-title">Boston Dynamics &amp; Veho Pilot Spot Quadruped for Last-Yard Parcel Delivery</h3>
+                <p class="drop-summary">Boston Dynamics partnered with Veho to test Spot in Greater Boston neighborhoods alongside human drivers, tackling stairs and porch drop-offs.</p>
+                <p class="drop-metric">Key numbers: Greater Boston residential pilot | Human driver + Spot collaborative last-yard delivery</p>
+                <p class="drop-caveat">Caveat: Early regional pilot only; unit delivery economics and national rollout timelines are undisclosed.</p>
+                <div class="drop-links"><a class="src-pill" href="https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/" target="_blank" rel="noopener noreferrer">Boston Dynamics x Veho Announcement ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../assets/img/ep05-20.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/img/ep05-20.webp" alt="GitHub Explains How Copilot Fusion Dynamically Routes Models by Task" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#20</span>
+                  <span class="drop-tag">Model Routing · GitHub</span>
+                  <span class="drop-date">2026-12-17</span>
+                </div>
+                <h3 class="drop-title">GitHub Explains How Copilot Fusion Dynamically Routes Models by Task</h3>
+                <p class="drop-summary">GitHub published a Copilot Day deep Q&amp;A explaining how Copilot Fusion automatically routes routine coding turns to fast low-cost models while escalating hard reasoning to frontier models.</p>
+                <p class="drop-metric">Key numbers: ~2/3 of outputs handled by lightweight models while maintaining pass rates and cutting energy</p>
+                <p class="drop-caveat">Caveat: Exact routing weights and escalation thresholds remain proprietary.</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/" target="_blank" rel="noopener noreferrer">GitHub Official Blog (2026-12-17) ↗</a></div>
+              </div>
+            </article>
+            </div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/voyager/"><span class="p-dir">← Newer Drop</span><span class="p-ttl">2026-12-22 · OpenAI Voyager &amp; GPT-Ada (3D Games)</span></a><a href="https://halfinsider.github.io/drops/ep04/" style="text-align:right"><span class="p-dir">Older Drop →</span><span class="p-ttl">2026-12-17 · Ep#04: OpenAI Skydive, $37B Unlock &amp; $8.6B CPU Deal</span></a></nav>
+
+    <footer>
+      <span>Half Insider (@halfinsider) · Verified Primary Links &amp; Reproducible Benchmarks</span>
+      <span>Zero trackers · Static GitHub Pages</span>
+    </footer>
+  </main>
+  
+</body>
+</html>

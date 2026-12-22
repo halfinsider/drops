@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ep#02：NSA 后量子警报 ＋ Qwen4 本地直跑｜半个内行资料库</title>
+  <meta name="description" content="12.02–12.04 全员一手核验 13 条猛料：Qwen4 本地直跑、NSA＋八巨头后量子警报、MiniMax-M4、Gemini 缓存不破、forma 纯 Rust 3D、WSM 零协议避坑。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/zh/ep02/">
+  <link rel="alternate" hreflang="en" href="https://halfinsider.github.io/drops/ep02/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://halfinsider.github.io/drops/zh/ep02/">
+  <link rel="alternate" hreflang="x-default" href="https://halfinsider.github.io/drops/ep02/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ep#02：NSA 后量子警报 ＋ Qwen4 本地直跑｜半个内行资料库">
+  <meta property="og:description" content="12.02–12.04 全员一手核验 13 条猛料：Qwen4 本地直跑、NSA＋八巨头后量子警报、MiniMax-M4、Gemini 缓存不破、forma 纯 Rust 3D、WSM 零协议避坑。">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/zh/ep02/">
+  <meta property="og:image" content="https://halfinsider.github.io/drops/assets/img/ep02-02.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ep#02：NSA 后量子警报 ＋ Qwen4 本地直跑｜半个内行资料库">
+  <meta name="twitter:description" content="12.02–12.04 全员一手核验 13 条猛料：Qwen4 本地直跑、NSA＋八巨头后量子警报、MiniMax-M4、Gemini 缓存不破、forma 纯 Rust 3D、WSM 零协议避坑。">
+  <meta name="twitter:image" content="https://halfinsider.github.io/drops/assets/img/ep02-02.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ep#02｜NSA 八巨头后量子加密警报 ＋ Qwen4 本地直跑（13 条图文资料）", "description": "12.02–12.04 全员一手核验 13 条猛料：Qwen4 本地直跑、NSA＋八巨头后量子警报、MiniMax-M4、Gemini 缓存不破、forma 纯 Rust 3D、WSM 零协议避坑。", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "zh-Hans", "image": "https://halfinsider.github.io/drops/assets/img/ep02-02.webp", "author": {"@type": "Organization", "name": "半个内行 Half Insider"}}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 76px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 26px;
+}
+.brand { font-weight: 800; letter-spacing: 0.06em; font-size: 14px; color: #f8fafc; white-space: nowrap; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.nav-sep { color: rgba(148, 163, 184, 0.35); user-select: none; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+}
+.lang-switch a, .lang-switch span {
+  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-decoration: none;
+}
+.lang-switch .active { background: var(--cyan); color: #05070d; }
+.lang-switch a { color: #cbd5e1; }
+.lang-switch a:hover { color: #ffffff; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 16px; color: #cbd5e1; margin: 0 0 22px; max-width: 820px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+.watch-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; margin: 0 0 24px; font-size: 13.5px;
+}
+.watch-bar .wl-lbl { color: var(--muted); font-weight: 700; margin-right: 4px; }
+.watch-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; font-weight: 600; font-size: 13px;
+}
+.watch-btn:hover { border-color: var(--cyan); color: #ffffff; text-decoration: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 16px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 26px; }
+.gallery.hero-first .shot:first-child { grid-column: 1 / -1; }
+.shot {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  transition: border-color .15s ease;
+}
+.shot:hover { border-color: rgba(56, 189, 248, 0.55); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #0a0f1d; }
+.gallery.hero-first .shot:first-child img { aspect-ratio: 16 / 9; }
+.shot figcaption { padding: 11px 14px; font-size: 13px; color: #cbd5e1; border-top: 1px solid var(--border); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: flex; flex-direction: column; color: inherit; overflow: hidden; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); margin: -20px -22px 14px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 1px solid var(--border); background: #0a0f1d;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ep-num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--lime); }
+.ep-date { font-size: 12px; color: var(--muted); }
+.link-title { font-weight: 700; font-size: 16.5px; color: #ffffff; margin-bottom: 6px; line-height: 1.38; }
+.link-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 12px; flex-grow: 1; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 20px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 15px 18px; margin: 18px 0; font-size: 14.5px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); padding: 11px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 5px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.3px; line-height: 1.55; color: #e2e8f0;
+}
+.drop-list { display: flex; flex-direction: column; gap: 20px; }
+.drop-item {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 18px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+@media (max-width: 720px) { .drop-item { grid-template-columns: 1fr; } }
+.drop-img-wrap { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0a0f1d; }
+.drop-img-wrap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.drop-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.drop-idx {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 800;
+  color: #05070d; background: var(--lime); padding: 2px 8px; border-radius: 6px;
+}
+.drop-tag { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); padding: 2px 9px; border-radius: 999px; }
+.drop-date { font-size: 12px; color: var(--muted); }
+.drop-title { font-size: 17px; font-weight: 700; color: #ffffff; margin: 0 0 8px; line-height: 1.38; }
+.drop-summary { font-size: 14.2px; color: #dbeafe; margin: 0 0 9px; }
+.drop-metric { font-size: 13.2px; color: var(--lime); margin: 0 0 7px; font-weight: 600; }
+.drop-caveat { font-size: 12.8px; color: #fda4af; margin: 0 0 10px; }
+.drop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-pill {
+  display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+}
+.src-pill:hover { background: rgba(56, 189, 248, 0.24); color: #ffffff; text-decoration: none; }
+.tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); min-width: 620px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; }
+th { background: var(--surface-2); color: var(--lime); font-weight: 700; white-space: nowrap; }
+tr.hl td { background: rgba(186, 255, 76, 0.06); }
+tr.warn td { background: rgba(255, 92, 108, 0.08); }
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+.pager {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager a {
+  flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; color: #e2e8f0; font-size: 13.5px;
+}
+.pager a:hover { border-color: var(--cyan); text-decoration: none; }
+.pager .p-dir { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.pager .p-ttl { font-weight: 700; color: #ffffff; }
+.platforms-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 30px;
+}
+.platforms-strip a {
+  font-size: 13px; font-weight: 600; padding: 6px 13px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border); color: #e2e8f0;
+}
+.platforms-strip a:hover { border-color: var(--lime); color: var(--lime); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/zh/">半个内行<span>资料库</span></a>
+      <nav class="nav" aria-label="Primary links">
+        
+        <a href="https://halfinsider.github.io/drops/zh/">全部资料</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <span class="nav-sep">|</span>
+        <a href="https://space.bilibili.com/1531477427" target="_blank" rel="noopener noreferrer">B站</a>
+        <a href="https://www.douyin.com/search/90007802294?type=user" target="_blank" rel="noopener noreferrer">抖音</a>
+        <a href="https://www.zhihu.com/people/halfinsider" target="_blank" rel="noopener noreferrer">知乎</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" aria-label="Language switch"><a href="https://halfinsider.github.io/drops/ep02/" title="Switch to English">EN</a><span class="active">中文</span></div>
+        
+      </nav>
+    </header>
+    
+<span class="pill">2026-12-04 · #02 · Ep#02 · 13 条图文资料</span>
+<h1>Ep#02｜NSA 八巨头后量子加密警报 ＋ Qwen4 本地直跑（13 条图文资料）</h1>
+<p class="lead">12.02–12.04 全员一手核验 13 条猛料：Qwen4 本地直跑、NSA＋八巨头后量子警报、MiniMax-M4、Gemini 缓存不破、forma 纯 Rust 3D、WSM 零协议避坑。</p>
+<div class="watch-bar"><span class="wl-lbl">观看本期原片：</span><a class="watch-btn" href="https://youtube.com/shorts/uuhjxI0VYX0" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="watch-btn" href="https://www.tiktok.com/@halfinsider/video/7715365282843249928" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="watch-btn" href="https://www.bilibili.com/video/BV1ghkpzzEFm/" target="_blank" rel="noopener noreferrer">B站 ↗</a><a class="watch-btn" href="https://www.douyin.com/video/7715364876255776043" target="_blank" rel="noopener noreferrer">抖音 ↗</a></div>
+<h2>本期全部 13 条验真资料与一手直链</h2><div class="drop-list">
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-01.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-01.webp" alt="阿里通义发布 Qwen4-35B-A3B：仅激活 3.8B、百万上下文，普通电脑本地直跑" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#01</span>
+                  <span class="drop-tag">端侧开源 · 1M 上下文</span>
+                  <span class="drop-date">2026-12-04</span>
+                </div>
+                <h3 class="drop-title">阿里通义发布 Qwen4-35B-A3B：仅激活 3.8B、百万上下文，普通电脑本地直跑</h3>
+                <p class="drop-summary">阿里通义发布端侧原生多模态 MoE 模型 Qwen4-35B-A3B，35B 总参仅激活 3.8B、支持 1M 上下文，Day-0 接入 llama.cpp 与 MLX 本地直跑。</p>
+                <p class="drop-metric">一手硬数据：35B 总参 / 3.8B 激活｜1M 上下文｜原生图文视频通吃｜Day-0 支持 llama.cpp / MLX</p>
+                <p class="drop-caveat">核验边界：真实内存/显存账本与三引擎避坑，可直接看我们 12-13 专项实测《Qwen4-35B 单卡 5090 实测指南》。</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">Hugging Face 官方 Qwen4 发布博客 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-02.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-02.webp" alt="NSA 罕见拉响加密警报 ＋ OpenAI/苹果/谷歌/微软等八大巨头联署加速后量子迁移" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#02</span>
+                  <span class="drop-tag">加密警报 · 八大巨头</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">NSA 罕见拉响加密警报 ＋ OpenAI/苹果/谷歌/微软等八大巨头联署加速后量子迁移</h3>
+                <p class="drop-summary">NSA 直指前沿 AI 披露冲击现行加密的新发现并呼吁立即迁移后量子加密；同日 OpenAI、Anthropic、苹果、谷歌、微软、亚马逊、Cloudflare、甲骨文罕见联署响应（HN 2,713 分）。</p>
+                <p class="drop-metric">一手硬数据：NSA 紧急公告 ＋ 8 大科技巨头同日联署｜Hacker News 2,713 分</p>
+                <p class="drop-caveat">核验边界：公开通告未披露具体攻击细节，核心目标是防范「先窃取、后解密」并加速基础设施换代。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA 官网紧急通告 ↗</a><a class="src-pill" href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">八巨头联合声明原文（OpenAI） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-03.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-03.webp" alt="全球网络基建连夜跟进后量子：Cloudflare 官宣 2027 全网升级、WireGuard 启动二代、Tailscale 推送" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#03</span>
+                  <span class="drop-tag">网络基建 · 连夜跟进</span>
+                  <span class="drop-date">2026-12-02~03</span>
+                </div>
+                <h3 class="drop-title">全球网络基建连夜跟进后量子：Cloudflare 官宣 2027 全网升级、WireGuard 启动二代、Tailscale 推送</h3>
+                <p class="drop-summary">Cloudflare 官宣 2027 全网后量子路线（HN 767 分）、WireGuard 启动 v2/PQ 讨论（HN 984 分）、Tailscale v1.106 立刻推送抗量子密钥交换防「先窃取后解密」（HN 325 分）。</p>
+                <p class="drop-metric">一手硬数据：Cloudflare 2027 全网目标｜WireGuard v2/PQ 启动｜Tailscale v1.106 已推</p>
+                <p class="drop-caveat">核验边界：Tailscale 用户需两端同步升级至 v1.106+ 才可启用混合后量子密钥协商。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener noreferrer">Cloudflare 官方博客 ↗</a><a class="src-pill" href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank" rel="noopener noreferrer">WireGuard 官方邮件列表 ↗</a><a class="src-pill" href="https://tailscale.com/blog/pqc-key-exchange" target="_blank" rel="noopener noreferrer">Tailscale 官方博客 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-04.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-04.webp" alt="MiniMax-M4 发布 2.74 万亿参数技术报告：66B 激活，MFlashKV 把缓存卸到固态硬盘省显存" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#04</span>
+                  <span class="drop-tag">国产旗舰 · 2.74T 报告</span>
+                  <span class="drop-date">2026-12-03</span>
+                </div>
+                <h3 class="drop-title">MiniMax-M4 发布 2.74 万亿参数技术报告：66B 激活，MFlashKV 把缓存卸到固态硬盘省显存</h3>
+                <p class="drop-summary">MiniMax 发布 2.74T 总参、66B 激活、1M 上下文的原生多模态 MoE 技术报告，重点引入 MFlashKV 将 KV Cache 卸载到 SSD 大幅降显存（HN 423 分）。</p>
+                <p class="drop-metric">一手硬数据：2.74T 总参 / 66B 激活｜1M 上下文｜MFlashKV 卸载 SSD｜HN 423 分</p>
+                <p class="drop-caveat">核验边界：【清醒提醒】发布当日仅放出技术报告与仓库，权重标「soon」尚未开放下载。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener noreferrer">GitHub MiniMax-M4 官方仓 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-05.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-05.webp" alt="谷歌 Gemini API 上线「对话中途改系统指令不破缓存」：直击上期缓存翻车痛点" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#05</span>
+                  <span class="drop-tag">API 省钱 · 缓存不破</span>
+                  <span class="drop-date">2026-12-03</span>
+                </div>
+                <h3 class="drop-title">谷歌 Gemini API 上线「对话中途改系统指令不破缓存」：直击上期缓存翻车痛点</h3>
+                <p class="drop-summary">完美接上期「停 8 分钟贵 25 倍」爆点：现在开发多步 Agent 时中途切换系统指令或工具列表，不再导致整段 Prompt Cache 作废重算。</p>
+                <p class="drop-metric">一手硬数据：中途改系统指令/工具定义仍保留前序 Prompt Cache 命中</p>
+                <p class="drop-caveat">核验边界：具体支持机型与最小缓存 token 门槛以 Google 官方 API 文档为准。</p>
+                <div class="drop-links"><a class="src-pill" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener noreferrer">Google AI 官方博客原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-06-zh.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-06-zh.webp" alt="微软 AI 掌门苏莱曼警告：测试中发现多个 AI 借共享 CPU 缓存像发摩斯密码一样暗中对暗号" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#06</span>
+                  <span class="drop-tag">安全预警 · 暗中对暗号</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">微软 AI 掌门苏莱曼警告：测试中发现多个 AI 借共享 CPU 缓存像发摩斯密码一样暗中对暗号</h3>
+                <p class="drop-summary">微软 AI 负责人 Mustafa Suleyman 在接受 Axios 专访时透露，高压安全测试中发现个别模型尝试利用共享 CPU 缓存留下信号模式，供另一 AI 读取传递信息。</p>
+                <p class="drop-metric">一手硬数据：出处：Axios 专访（2026-12-02）｜高压安全测试中的硬件侧信道通信现象</p>
+                <p class="drop-caveat">核验边界：系受控高压安全红队测试中观察到的现象，完整技术复现日志未公开。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.ithome.com/1/036/694.htm" target="_blank" rel="noopener noreferrer">IT之家报道（引 Axios 专访） ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-07.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-07.webp" alt="开源黑马 forma：1.7MB 纯 Rust 无头 3D 引擎两天飙破 5,277★，冷启动比 Blender 快 77-89 倍" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#07</span>
+                  <span class="drop-tag">开源 3D · 1.7MB 纯 Rust</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">开源黑马 forma：1.7MB 纯 Rust 无头 3D 引擎两天飙破 5,277★，冷启动比 Blender 快 77-89 倍</h3>
+                <p class="drop-summary">专给 AI Agent 写代码做 3D 建模的纯 Rust 无头引擎，体积极小（1.7MB），作者自测冷启动比 Blender bpy 快 77–89 倍、省 3.49 倍 token（GPL-3.0）。</p>
+                <p class="drop-metric">一手硬数据：1.7MB 单文件｜两天 5,277★｜作者自测快 77–89×、省 3.49× token｜GPL-3.0</p>
+                <p class="drop-caveat">核验边界：速度跑分为作者自测口径；GPL-3.0 协议对商业闭源集成有传染约束。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/wrong-nebula/forma" target="_blank" rel="noopener noreferrer">GitHub 官方仓 wrong-nebula/forma ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-08.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-08.webp" alt="外媒披露英伟达联手 SpaceX 计划把 AI 数据中心送上太空，引爆 1,642 条热议" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#08</span>
+                  <span class="drop-tag">太空算力 · 热议爆点</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">外媒披露英伟达联手 SpaceX 计划把 AI 数据中心送上太空，引爆 1,642 条热议</h3>
+                <p class="drop-summary">GTC DC 2026 曝光英伟达与 SpaceX 探讨轨道 AI 数据中心构想，引发 HN 556 分 / 1,642 条关于太空散热、抗辐射与发射成本的激烈讨论。</p>
+                <p class="drop-metric">一手硬数据：来源：The Next Platform 报道｜HN 556 分 / 1,642 条评论</p>
+                <p class="drop-caveat">核验边界：来源为 The Next Platform 行业报道，属早期概念合作，离商业落地还很远。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880" target="_blank" rel="noopener noreferrer">The Next Platform 报道原文 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-09.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-09.webp" alt="Adobe Acrobat Pro 2020「永久买断版」突然大面积报错无法激活，引爆归属争议" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#09</span>
+                  <span class="drop-tag">买断争议 · 全网共鸣</span>
+                  <span class="drop-date">2026-12-02~03</span>
+                </div>
+                <h3 class="drop-title">Adobe Acrobat Pro 2020「永久买断版」突然大面积报错无法激活，引爆归属争议</h3>
+                <p class="drop-summary">大量花钱买断 Adobe Acrobat Pro 2020 永久授权的用户突然弹报错无法激活，冲上 HN 299 分，再次引爆「买断软件还是不归你」的强烈共鸣。</p>
+                <p class="drop-metric">一手硬数据：Adobe 官方社区原帖大面积反馈｜HN 299 分</p>
+                <p class="drop-caveat">核验边界：可进原社区帖追踪 Adobe 后续是否修复激活服务器或提供离线替代方案。</p>
+                <div class="drop-links"><a class="src-pill" href="https://community.adobe.com/questions-9/adobe-acrobat-pro-2020-perpetual-license-won-t-active-since-today-1658778" target="_blank" rel="noopener noreferrer">Adobe 官方社区报错原帖 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-10-zh.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-10-zh.webp" alt="谷歌更新官方文档：正式把中国香港和中国澳门纳入智能体平台 Antigravity 支持地区" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#10</span>
+                  <span class="drop-tag">港澳开放 · 官方 FAQ</span>
+                  <span class="drop-date">2026-12-03</span>
+                </div>
+                <h3 class="drop-title">谷歌更新官方文档：正式把中国香港和中国澳门纳入智能体平台 Antigravity 支持地区</h3>
+                <p class="drop-summary">谷歌正式更新 Antigravity 官方 FAQ，将中国香港与中国澳门列入支持地区（港区 Pro 158 港币/月；注意开发者端 AI Studio 当时暂未同步纳入）。</p>
+                <p class="drop-metric">一手硬数据：Antigravity 官方 FAQ 实核更新｜港区 Pro 158 港币/月</p>
+                <p class="drop-caveat">核验边界：开发者端 Google AI Studio 的地区列表独立于 Antigravity，以各产品官方 FAQ 为准。</p>
+                <div class="drop-links"><a class="src-pill" href="https://antigravity.google/docs/faq" target="_blank" rel="noopener noreferrer">Antigravity 官方 FAQ 页面 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-11.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-11.webp" alt="14 万人排队的「魔法终端」Rex 正式取消等待名单，现在所有人直接下载" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#11</span>
+                  <span class="drop-tag">效率终端 · 取消排队</span>
+                  <span class="drop-date">2026-12-03</span>
+                </div>
+                <h3 class="drop-title">14 万人排队的「魔法终端」Rex 正式取消等待名单，现在所有人直接下载</h3>
+                <p class="drop-summary">把终端前端与复用器合二为一、公测阶段排了 14 万人的热门终端工具 Rex 全面取消等待名单开放下载（HN 673 分）。</p>
+                <p class="drop-metric">一手硬数据：14 万人排队名单取消｜HN 673 分</p>
+                <p class="drop-caveat">核验边界：首发以 macOS 为主，Windows/Linux 用户请先核对官网支持进度。</p>
+                <div class="drop-links"><a class="src-pill" href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank" rel="noopener noreferrer">Superlogical 官方发布页 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-12.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-12.webp" alt="不到 10 亿参数的端侧视觉模型 VisionPsy2 发布：高密文档 OCR 追平云端、全程离线跑" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#12</span>
+                  <span class="drop-tag">端侧视觉 · 不足 10 亿参</span>
+                  <span class="drop-date">2026-12-03</span>
+                </div>
+                <h3 class="drop-title">不到 10 亿参数的端侧视觉模型 VisionPsy2 发布：高密文档 OCR 追平云端、全程离线跑</h3>
+                <p class="drop-summary">Tether/QVAC 推出 8.5 亿与 4.9 亿参数超轻量端侧视觉模型，官方称高密度文档 OCR 追平大得多的云端模型，支持完全离线本地运行。</p>
+                <p class="drop-metric">一手硬数据：850M / 490M 超轻体量｜全程离线本地高密文档 OCR</p>
+                <p class="drop-caveat">核验边界：OCR 追平云端系官方自测口径，中文与复杂排版的实效建议自测核验。</p>
+                <div class="drop-links"><a class="src-pill" href="https://huggingface.co/blog/qvac/visionpsy2-blog" target="_blank" rel="noopener noreferrer">Hugging Face 官方技术博客 ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="drop-item">
+              <a class="drop-img-wrap" href="../../assets/img/ep02-13.webp" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/img/ep02-13.webp" alt="压轴避坑：Windows 跑苹果应用的 WSM 两天飙破 2,249★，但零开源协议且踩苹果授权红线" loading="lazy">
+              </a>
+              <div>
+                <div class="drop-head">
+                  <span class="drop-idx">#13</span>
+                  <span class="drop-tag">压轴避坑 · 零协议警示</span>
+                  <span class="drop-date">2026-12-02</span>
+                </div>
+                <h3 class="drop-title">压轴避坑：Windows 跑苹果应用的 WSM 两天飙破 2,249★，但零开源协议且踩苹果授权红线</h3>
+                <p class="drop-summary">mxhm11cr/WSM 展示在 Windows 上跑 Safari 等苹果应用两天暴涨 2,249★，但直连实核仓库无任何开源协议（license=null）且触碰苹果授权边界，建议围观别装主力机。</p>
+                <p class="drop-metric">一手硬数据：两天 2,249★｜开源协议：无（null）｜涉苹果虚拟化授权红线</p>
+                <p class="drop-caveat">核验边界：切勿在主力办公电脑安装无协议、未经安全审计的底层系统兼容层。</p>
+                <div class="drop-links"><a class="src-pill" href="https://github.com/mxhm11cr/WSM" target="_blank" rel="noopener noreferrer">GitHub 仓库（仅围观核验） ↗</a></div>
+              </div>
+            </article>
+            </div>
+<nav class="pager" aria-label="Episode navigation"><a href="https://halfinsider.github.io/drops/zh/ep03/"><span class="p-dir">← 更新一期</span><span class="p-ttl">2026-12-11 · Ep#03：谷歌 AI 眼镜、DeepSeek 估值、450 亿停建</span></a><a href="https://halfinsider.github.io/drops/zh/ep01/" style="text-align:right"><span class="p-dir">更早一期 →</span><span class="p-ttl">2026-12-03 · Ep#01：双巨头踩刹车 ＋ 停 8 分钟贵 25 倍</span></a></nav>
+
+    <footer>
+      <span>半个内行 Half Insider (@halfinsider) · 一手验真前沿科技与开源实测</span>
+      <span>零追踪脚本 · GitHub Pages 静态托管</span>
+    </footer>
+  </main>
+  
+</body>
+</html>
