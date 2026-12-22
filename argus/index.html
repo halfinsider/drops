@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argus v0.9.2 — Open-Source 30-Day History Task Manager Guide</title>
+  <meta name="description" content="Official GitHub downloads for Argus v0.9.2 (Rust, AGPL-3.0), 3-step PC lag troubleshooting checklist, 739ms vs 2970ms benchmarks, and read-only MCP notes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/argus/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Argus v0.9.2 — Open-Source 30-Day History Task Manager Guide">
+  <meta property="og:description" content="Official GitHub downloads for Argus v0.9.2 (Rust, AGPL-3.0), 3-step PC lag troubleshooting checklist, 739ms vs 2970ms benchmarks, and read-only MCP notes.">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/argus/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Argus v0.9.2 — Open-Source 30-Day History Task Manager Guide">
+  <meta name="twitter:description" content="Official GitHub downloads for Argus v0.9.2 (Rust, AGPL-3.0), 3-step PC lag troubleshooting checklist, 739ms vs 2970ms benchmarks, and read-only MCP notes.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Argus v0.9.2: Open-Source Rust Windows Task Manager with 30-Day History", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Half Insider"}, "url": "https://halfinsider.github.io/drops/argus/"}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 28px;
+}
+.brand { font-weight: 800; letter-spacing: 0.08em; font-size: 14px; color: #f8fafc; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.rose { background: rgba(255, 92, 108, 0.14); border-color: rgba(255, 92, 108, 0.5); color: #fda4af; }
+h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 17px; color: #cbd5e1; margin: 0 0 28px; max-width: 720px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: block; color: inherit; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.link-title { font-weight: 700; font-size: 16px; color: #ffffff; margin-bottom: 6px; }
+.link-desc { font-size: 14px; color: var(--muted); margin: 0; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); margin-top: 10px; word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 22px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 16px 20px; margin: 20px 0; font-size: 15px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: var(--surface-2); padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; line-height: 1.55; color: #e2e8f0;
+}
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/">HALF INSIDER<span>DROPS</span></a>
+      <nav class="nav" aria-label="Primary links">
+        <a href="https://halfinsider.github.io/drops/">All Drops</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+    
+<span class="pill lime">DEC 22, 2026 · OPEN-SOURCE LAB</span>
+<h1>Argus v0.9.2: Open-Source Rust Windows Task Manager with 30-Day History</h1>
+<p class="lead">Verified GitHub download links, our 3-step lag-hunting checklist, same-machine benchmark numbers, and local read-only MCP setup notes for Argus (AGPL-3.0, zero telemetry).</p>
+
+<div class="stats">
+  <div class="stat"><div class="stat-k">History Retention</div><div class="stat-v">30 Days (vs 60s)</div></div>
+  <div class="stat"><div class="stat-k">Cold Launch</div><div class="stat-v">739 ms (vs 2,970 ms)</div></div>
+  <div class="stat"><div class="stat-k">Tab Switch &amp; Sort</div><div class="stat-v">28–52 ms</div></div>
+  <div class="stat"><div class="stat-k">24h Rig Audit</div><div class="stat-v">34 Real Spikes</div></div>
+</div>
+
+<div class="caveat">
+  <strong>Honest Caveat:</strong> Argus only records history <em>after</em> you install it and keep background sampling active in the tray. It cannot retroactively inspect freezes that happened before installation.
+</div>
+
+<h2>1. Official Free Download Links</h2>
+<div class="grid">
+  <a class="card link-card" href="https://github.com/Ray-lea/Argus/releases/latest" target="_blank" rel="noopener noreferrer">
+    <div class="link-title">Argus Latest Release on GitHub (v0.9.2)</div>
+    <p class="link-desc">Installer and portable ZIP builds for Windows 10/11 (x64 &amp; ARM64). AGPL-3.0 open source, zero telemetry.</p>
+    <div class="link-url">github.com/Ray-lea/Argus/releases/latest</div>
+  </a>
+  <a class="card link-card" href="https://argustask.com/" target="_blank" rel="noopener noreferrer">
+    <div class="link-title">Official Argus Website &amp; Interactive Preview</div>
+    <p class="link-desc">Full feature overview, benchmark methodology, and changelog (v0.9.2 added per-network-adapter history).</p>
+    <div class="link-url">argustask.com/</div>
+  </a>
+</div>
+
+<h2>2. Three-Step Checklist to Find What Froze Your PC</h2>
+<ul class="clean">
+  <li><strong>Step 1 — Enable Tray Recording:</strong> Launch Argus and keep it minimized in the system tray (enable start-with-Windows if you want continuous 30-day local logs).</li>
+  <li><strong>Step 2 — Jump to the Lag Window:</strong> Open the <em>History</em> tab, choose 1-day, 3-day, or 7-day range, and click directly on the CPU, RAM, disk, network, or GPU spike.</li>
+  <li><strong>Step 3 — Pin &amp; Fix the Culprit:</strong> Read the busiest processes listed for that exact timestamp. For stuck files, drag the file straight into the Argus window to list holding handles; for port conflicts, search the port under <em>Connections</em>.</li>
+</ul>
+
+<h2>3. Optional Read-Only MCP for Local AI Queries</h2>
+<div class="prompt-box">
+  <div class="prompt-head">
+    <strong>Enable Local AI History Queries (Opt-In, Read-Only)</strong>
+    <button class="copy-btn" type="button" data-copy-target="argus-mcp">Copy Note</button>
+  </div>
+  <pre id="argus-mcp">Settings -> AI Access -> Enable read-only MCP server (disabled by default)
+Then point your local MCP client to: "C:\Program Files\Argus\argus.exe" --mcp
+Example question: "Check my Argus history and tell me what spiked RAM or CPU last night."</pre>
+</div>
+
+    <footer>
+      <span>Half Insider (@halfinsider) · Verified Primary Links &amp; Reproducible Tests</span>
+      <span>Zero trackers · Static GitHub Pages</span>
+    </footer>
+  </main>
+  <script>
+document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if (!el) return;
+    try {
+      await navigator.clipboard.writeText(el.textContent || '');
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Selected (Ctrl+C)';
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+build_drops_site.py
+*.bak*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Half Insider Drops — Verified AI Links &amp; Prompt Packs</title>
+  <meta name="description" content="Official primary links, copy-ready prompts, and reproducible open-source test notes from Half Insider (@halfinsider) videos.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halfinsider.github.io/drops/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Half Insider Drops — Verified AI Links &amp; Prompt Packs">
+  <meta property="og:description" content="Official primary links, copy-ready prompts, and reproducible open-source test notes from Half Insider (@halfinsider) videos.">
+  <meta property="og:url" content="https://halfinsider.github.io/drops/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Half Insider Drops — Verified AI Links &amp; Prompt Packs">
+  <meta name="twitter:description" content="Official primary links, copy-ready prompts, and reproducible open-source test notes from Half Insider (@halfinsider) videos.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Half Insider Drops", "url": "https://halfinsider.github.io/drops/"}</script>
+  <style>
+:root {
+  --bg: #05070d;
+  --surface: #0d1322;
+  --surface-2: #131c31;
+  --border: rgba(148, 163, 184, 0.22);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --lime: #baff4c;
+  --amber: #fbbf24;
+  --rose: #ff5c6c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 18% 0%, #0f1b33 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  border-top: 3px solid #f5f8ff; padding-top: 14px; margin-bottom: 28px;
+}
+.brand { font-weight: 800; letter-spacing: 0.08em; font-size: 14px; color: #f8fafc; }
+.brand span { color: var(--lime); margin-left: 8px; }
+.nav { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
+}
+.pill.lime { background: rgba(186, 255, 76, 0.12); border-color: rgba(186, 255, 76, 0.45); color: var(--lime); }
+.pill.rose { background: rgba(255, 92, 108, 0.14); border-color: rgba(255, 92, 108, 0.5); color: #fda4af; }
+h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 14px 0 12px; letter-spacing: -0.02em; }
+.lead { font-size: 17px; color: #cbd5e1; margin: 0 0 28px; max-width: 720px; }
+h2 { font-size: 21px; margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid var(--cyan); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: rgba(56, 189, 248, 0.55); }
+.link-card { display: block; color: inherit; }
+.link-card:hover { text-decoration: none; transform: translateY(-2px); }
+.link-title { font-weight: 700; font-size: 16px; color: #ffffff; margin-bottom: 6px; }
+.link-desc { font-size: 14px; color: var(--muted); margin: 0; }
+.link-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--cyan); margin-top: 10px; word-break: break-all; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-v { font-size: 22px; font-weight: 800; color: var(--lime); margin-top: 4px; }
+.caveat {
+  background: rgba(255, 92, 108, 0.09); border: 1px solid rgba(255, 92, 108, 0.45);
+  border-radius: 14px; padding: 16px 20px; margin: 20px 0; font-size: 15px; color: #ffe4e6;
+}
+.prompt-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  margin: 16px 0; overflow: hidden;
+}
+.prompt-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: var(--surface-2); padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+.prompt-head strong { font-size: 14px; color: #f8fafc; }
+.copy-btn {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+.copy-btn.copied { background: rgba(186, 255, 76, 0.2); border-color: var(--lime); color: var(--lime); }
+pre {
+  margin: 0; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; line-height: 1.55; color: #e2e8f0;
+}
+ul.clean { padding-left: 20px; margin: 10px 0; }
+ul.clean li { margin: 8px 0; color: #dbeafe; }
+footer {
+  margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="https://halfinsider.github.io/drops/">HALF INSIDER<span>DROPS</span></a>
+      <nav class="nav" aria-label="Primary links">
+        <a href="https://halfinsider.github.io/drops/">All Drops</a>
+        <a href="https://www.youtube.com/@halfinsider" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@halfinsider" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://github.com/halfinsider" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+    
+<span class="pill">VERIFIED RESOURCE HUB</span>
+<h1>Half Insider · Primary Links &amp; Prompt Packs</h1>
+<p class="lead">Every video's verified primary sources, copy-ready prompts, open-source download links, and real test numbers — zero clickbait, zero trackers.</p>
+
+<h2>Latest Drops</h2>
+<div class="grid">
+  <a class="card link-card" href="https://halfinsider.github.io/drops/voyager/">
+    <span class="pill">DEC 22 · S+ DEEP DIVE</span>
+    <div class="link-title" style="margin-top:10px;">OpenAI Voyager &amp; GPT-Ada</div>
+    <p class="link-desc">1.8GB CRITTERZ Mac &amp; Windows research preview link, Unreal Engine 5.9 600-object fracture recap, and all 3 verbatim 3D asset prompts.</p>
+    <div class="link-url">/drops/voyager/ →</div>
+  </a>
+  <a class="card link-card" href="https://halfinsider.github.io/drops/argus/">
+    <span class="pill lime">DEC 22 · OPEN-SOURCE LAB</span>
+    <div class="link-title" style="margin-top:10px;">Argus v0.9.2 (30-Day PC History)</div>
+    <p class="link-desc">Free Rust Windows Task Manager with 30-day spike logs, 739ms cold launch, file lock finder, and opt-in local AI MCP.</p>
+    <div class="link-url">/drops/argus/ →</div>
+  </a>
+</div>
+
+    <footer>
+      <span>Half Insider (@halfinsider) · Verified Primary Links &amp; Reproducible Tests</span>
+      <span>Zero trackers · Static GitHub Pages</span>
+    </footer>
+  </main>
+  
+</body>
+</html>
