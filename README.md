@@ -18,6 +18,6 @@
 - YouTube: https://www.youtube.com/@halfinsider
 - TikTok: https://www.tiktok.com/@halfinsider
 - Bilibili: https://space.bilibili.com/1531477427
-- Douyin: https://www.douyin.com/search/90007802294?type=user
+- Douyin: https://www.douyin.com/user/MS4wLjABAAAAmmkHXGlRJWa1QO8U6Co_d2fgV9d6dfOeHcalKue5BYwNvH5G8hfehE2rK44CCBKz
 - X: https://x.com/halfinsiderlab
 - GitHub: https://github.com/halfinsider
