@@ -5,6 +5,7 @@
 
 ## Published Archive (Newest First)
 
+- **2026-12-23 (#09)** — [Argus v0.9.2 (30-Day Task Manager)](https://halfinsider.github.io/drops/argus/) · [中文版](https://halfinsider.github.io/drops/zh/argus/)
 - **2026-12-22 (#08)** — [OpenAI Voyager & GPT-Ada (3D Games)](https://halfinsider.github.io/drops/voyager/) · [中文版](https://halfinsider.github.io/drops/zh/voyager/)
 - **2026-12-19 (#07)** — [Ep#05: Robot Piano, $100M Bio Grants & Mistral 5](https://halfinsider.github.io/drops/ep05/) · [中文版](https://halfinsider.github.io/drops/zh/ep05/)
 - **2026-12-17 (#06)** — [Ep#04: OpenAI Skydive, $37B Unlock & $8.6B CPU Deal](https://halfinsider.github.io/drops/ep04/) · [中文版](https://halfinsider.github.io/drops/zh/ep04/)
